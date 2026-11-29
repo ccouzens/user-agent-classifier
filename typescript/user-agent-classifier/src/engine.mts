@@ -21,6 +21,7 @@ export type Engine =
 	| { readonly name: "webkit"; readonly version: MinorVersion | null }
 	| { readonly name: "ladybird"; readonly version: PatchVersion | null }
 	| { readonly name: "servo"; readonly version: PatchVersion | null }
+	| { readonly name: "trident"; readonly major: number }
 	| { readonly name: "other" };
 
 /**
@@ -30,6 +31,7 @@ export function engineVersion(engine: Engine): PatchVersion | null {
 	switch (engine.name) {
 		case "blink":
 		case "gecko":
+		case "trident":
 			return [engine.major, 0, 0];
 		case "webkit":
 			return engine.version === null

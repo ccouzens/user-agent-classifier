@@ -16,7 +16,7 @@ directly as Prometheus labels) from **unbounded** fields (`browser.name`,
 
 ### Engine (`engine`)
 
-`Engine::as_str()` (ignoring its version fields) has **6** possible values:
+`Engine::as_str()` (ignoring its version fields) has **7** possible values:
 
 | Variant                   | `as_str()` / Label Value | Description                                                                                                                    |
 | :------------------------ | :----------------------- | :----------------------------------------------------------------------------------------------------------------------------- |
@@ -25,6 +25,7 @@ directly as Prometheus labels) from **unbounded** fields (`browser.name`,
 | `Engine::WebKit { .. }`   | `"webkit"`               | Apple WebKit rendering engine (`Safari`, `WKWebView`, and all iOS/iPadOS browsers including `CriOS`, `FxiOS`, `EdgiOS`, `GSA`) |
 | `Engine::Ladybird { .. }` | `"ladybird"`             | Ladybird browser (`Ladybird`)                                                                                                  |
 | `Engine::Servo { .. }`    | `"servo"`                | Servo rendering engine (`Servo`)                                                                                               |
+| `Engine::Trident { .. }`  | `"trident"`              | Internet Explorer Trident rendering engine (`Trident/4.0`–`Trident/7.0`)                                                       |
 | `Engine::Other`           | `"other"`                | Non-browser clients, bots without a rendering engine token, or unrecognised engines                                            |
 
 ### Reported Platform (`reported_platform`)

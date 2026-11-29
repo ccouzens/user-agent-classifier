@@ -1,10 +1,8 @@
 import type { Browser } from "./browser.mts";
 import type { Classification } from "./classification.mts";
+import { parseComment } from "./comment.mts";
 import type { Engine, MinorVersion, PatchVersion } from "./engine.mts";
-import {
-	type ReportedPlatform,
-	reportedPlatformFromToken,
-} from "./reported_platform.mts";
+import type { ReportedPlatform } from "./reported_platform.mts";
 import { Tokenizer } from "./tokenizer.mts";
 
 /**
@@ -24,6 +22,7 @@ export function parse(ua: string): Classification {
 	let chrome: PatchVersion | undefined;
 	let ladybird: PatchVersion | null | undefined;
 	let servo: PatchVersion | null | undefined;
+	let trident: number | undefined;
 	let version: MinorVersion | undefined;
 	let hasSafari = false;
 	let hasAppleWebKit = false;
@@ -37,70 +36,27 @@ export function parse(ua: string): Classification {
 	for (let token = tokens.next(); token !== undefined; token = tokens.next()) {
 		switch (token.kind) {
 			case "round_brackets": {
-				const segments = token.content.split(";").map((s) => s.trim());
-				let firstSegment: string | undefined;
-				let i = 0;
-				while (i < segments.length) {
-					const segment = segments[i];
-					i += 1;
-					if (segment === undefined) {
-						break;
-					}
-					if (firstSegment === undefined) {
-						firstSegment = segment;
-					}
-					if (segment === "Mobile") {
-						isMobile = true;
-					} else if (segment === "wv") {
-						sawWv = true;
-					} else if (segment === "compatible") {
-						isBot = true;
-						const next = segments[i];
-						if (next !== undefined) {
-							i += 1;
-							const browser = parseCommentBrowser(next);
-							if (browser !== undefined) {
-								botBrowser = browser;
-							}
-						}
-					} else if (
-						segment.startsWith("+http://") ||
-						segment.startsWith("+https://")
-					) {
-						isBot = true;
-						if (
-							botBrowser === undefined &&
-							firstSegment !== undefined &&
-							!firstSegment.startsWith("+http://") &&
-							!firstSegment.startsWith("+https://") &&
-							!firstSegment.startsWith("http://") &&
-							!firstSegment.startsWith("https://")
-						) {
-							botBrowser = parseCommentBrowser(firstSegment);
-						}
-					} else if (segment.startsWith("via ")) {
-						isBot = true;
-						const via = segment.slice(4);
-						const name = lastWhitespaceWord(via);
-						if (name !== undefined) {
-							botBrowser = { name, version: null };
-						}
-					} else {
-						const atBrowser = parseCommentAtBrowser(segment);
-						if (atBrowser !== undefined) {
-							specificBrowser = atBrowser;
-						} else {
-							for (const word of splitWhitespace(segment)) {
-								const platform = reportedPlatformFromToken(word);
-								if (
-									platform !== undefined &&
-									(reportedPlatform === "Other" || reportedPlatform === "Linux")
-								) {
-									reportedPlatform = platform;
-								}
-							}
-						}
-					}
+				const info = parseComment(token.content, {
+					parseVersion,
+					parseVersion3,
+				});
+				isMobile ||= info.is_mobile;
+				sawWv ||= info.is_webview;
+				isBot ||= info.is_bot;
+				if (info.trident !== undefined) {
+					trident = info.trident;
+				}
+				if (
+					info.reported_platform !== undefined &&
+					(reportedPlatform === "Other" || reportedPlatform === "Linux")
+				) {
+					reportedPlatform = info.reported_platform;
+				}
+				if (info.specific_browser !== undefined) {
+					specificBrowser = info.specific_browser;
+				}
+				if (info.bot_browser !== undefined) {
+					botBrowser = info.bot_browser;
 				}
 				break;
 			}
@@ -298,6 +254,8 @@ export function parse(ua: string): Classification {
 		engine = { name: "gecko", major: firefox[0] };
 	} else if (hasAppleWebKit) {
 		engine = { name: "webkit", version: version ?? null };
+	} else if (trident !== undefined) {
+		engine = { name: "trident", major: trident };
 	} else {
 		engine = { name: "other" };
 	}
@@ -326,39 +284,6 @@ export function parse(ua: string): Classification {
 	};
 }
 
-function parseCommentBrowser(segment: string): Browser | undefined {
-	const token = firstWhitespaceWord(segment);
-	if (token === undefined) {
-		return undefined;
-	}
-	const pair = splitOnce(token, "/");
-	if (pair === undefined) {
-		return { name: token, version: null };
-	}
-	return { name: pair[0], version: parseVersion3(pair[1]) ?? null };
-}
-
-function parseCommentAtBrowser(segment: string): Browser | undefined {
-	const spacePair = splitOnce(segment, " ");
-	if (spacePair === undefined) {
-		return undefined;
-	}
-	const [name, rest] = spacePair;
-	const atPair = splitOnce(rest, "@");
-	if (atPair === undefined) {
-		return undefined;
-	}
-	const [tag, versionStr] = atPair;
-	if (name.length === 0 || tag.length === 0 || hasWhitespace(versionStr)) {
-		return undefined;
-	}
-	const version = parseVersion3(versionStr);
-	if (version === undefined) {
-		return undefined;
-	}
-	return { name, version };
-}
-
 const BOT_SUFFIXES = [
 	"bot",
 	"Bot",
@@ -382,7 +307,7 @@ function isBotName(name: string): boolean {
 	return false;
 }
 
-function parseVersion(raw: string): MinorVersion | undefined {
+export function parseVersion(raw: string): MinorVersion | undefined {
 	const version =
 		raw.startsWith("v") || raw.startsWith("V") ? raw.slice(1) : raw;
 	const parts = version.split(".");
@@ -399,7 +324,7 @@ function parseVersion(raw: string): MinorVersion | undefined {
 	return [major, minor];
 }
 
-function parseVersion3(raw: string): PatchVersion | undefined {
+export function parseVersion3(raw: string): PatchVersion | undefined {
 	const version =
 		raw.startsWith("v") || raw.startsWith("V") ? raw.slice(1) : raw;
 	const parts = version.split(".");
@@ -444,73 +369,6 @@ function splitOnce(s: string, sep: string): [string, string] | undefined {
 		return undefined;
 	}
 	return [s.slice(0, idx), s.slice(idx + sep.length)];
-}
-
-function isWhitespaceCode(code: number): boolean {
-	return (
-		code === 0x20 ||
-		code === 0x09 ||
-		code === 0x0a ||
-		code === 0x0d ||
-		code === 0x0b ||
-		code === 0x0c
-	);
-}
-
-function hasWhitespace(s: string): boolean {
-	for (let i = 0; i < s.length; i++) {
-		if (isWhitespaceCode(s.charCodeAt(i))) {
-			return true;
-		}
-	}
-	return false;
-}
-
-function splitWhitespace(s: string): string[] {
-	const words: string[] = [];
-	let start = -1;
-	for (let i = 0; i < s.length; i++) {
-		if (isWhitespaceCode(s.charCodeAt(i))) {
-			if (start !== -1) {
-				words.push(s.slice(start, i));
-				start = -1;
-			}
-		} else if (start === -1) {
-			start = i;
-		}
-	}
-	if (start !== -1) {
-		words.push(s.slice(start));
-	}
-	return words;
-}
-
-function firstWhitespaceWord(s: string): string | undefined {
-	let start = -1;
-	for (let i = 0; i < s.length; i++) {
-		if (isWhitespaceCode(s.charCodeAt(i))) {
-			if (start !== -1) {
-				return s.slice(start, i);
-			}
-		} else if (start === -1) {
-			start = i;
-		}
-	}
-	return start === -1 ? undefined : s.slice(start);
-}
-
-function lastWhitespaceWord(s: string): string | undefined {
-	let end = -1;
-	for (let i = s.length - 1; i >= 0; i--) {
-		if (isWhitespaceCode(s.charCodeAt(i))) {
-			if (end !== -1) {
-				return s.slice(i + 1, end);
-			}
-		} else if (end === -1) {
-			end = i + 1;
-		}
-	}
-	return end === -1 ? undefined : s.slice(0, end);
 }
 
 function isAsciiAlnumDashUnderscore(s: string): boolean {

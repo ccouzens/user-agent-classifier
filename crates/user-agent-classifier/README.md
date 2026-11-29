@@ -59,10 +59,10 @@ present on engine variants that carry them (`major` on `blink` and `gecko`,
 
 | Library                 | Median Latency | Throughput    | Heap Allocations         |
 | ----------------------- | -------------- | ------------- | ------------------------ |
-| `user-agent-classifier` | 26.93 µs       | 2.71 Mitem/s  | 0 allocs (0 B)           |
-| `woothee`               | 64.89 µs       | 1.124 Mitem/s | 339 allocs (10.26 KB)    |
-| `user-agent-parser`     | 9.056 ms       | 8.06 Kitem/s  | 206 allocs (12.62 KB)    |
-| `uaparser`              | 24.92 ms       | 2.928 Kitem/s | 13,539 allocs (915.5 KB) |
+| `user-agent-classifier` | 29.41 µs       | 2.753 Mitem/s | 0 allocs (0 B)           |
+| `woothee`               | 82.26 µs       | 984.6 Kitem/s | 378 allocs (11.46 KB)    |
+| `user-agent-parser`     | 9.775 ms       | 8.286 Kitem/s | 224 allocs (13.53 KB)    |
+| `uaparser`              | 27.4 ms        | 2.955 Kitem/s | 16,343 allocs (1.107 MB) |
 
 Median latency, throughput, and heap allocations reported by `divan`
 (`just bench`).

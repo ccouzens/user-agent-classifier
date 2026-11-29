@@ -37,6 +37,7 @@ extern crate std;
 
 mod browser;
 mod classification;
+mod comment;
 mod engine;
 mod parse;
 mod reported_platform;

@@ -1,5 +1,6 @@
 use super::{
     Browser, Classification, Engine, ReportedPlatform,
+    comment::parse_comment,
     tokenizer::{Tokenizer, UaToken},
 };
 
@@ -37,6 +38,7 @@ pub fn parse(ua: &str) -> Classification<'_> {
     let mut chrome = None;
     let mut ladybird = None;
     let mut servo = None;
+    let mut trident = None;
     let mut version = None;
     let mut has_safari = false;
     let mut has_apple_webkit = false;
@@ -50,62 +52,26 @@ pub fn parse(ua: &str) -> Classification<'_> {
     while let Some(token) = tokens.next() {
         match token {
             UaToken::RoundBrackets(comment) => {
-                let mut segments = comment.split(';').map(str::trim);
-                let mut first_segment = None;
-                while let Some(segment) = segments.next() {
-                    if first_segment.is_none() {
-                        first_segment = Some(segment);
-                    }
-                    match segment {
-                        "Mobile" => is_mobile = true,
-                        "wv" => saw_wv = true,
-                        "compatible" => {
-                            is_bot = true;
-                            if let Some(next) = segments.next()
-                                && let Some(browser) = parse_comment_browser(next)
-                            {
-                                bot_browser = Some(browser);
-                            }
-                        }
-                        _ if segment.starts_with("+http://")
-                            || segment.starts_with("+https://") =>
-                        {
-                            is_bot = true;
-                            if bot_browser.is_none()
-                                && let Some(first) = first_segment
-                                && !first.starts_with("+http://")
-                                && !first.starts_with("+https://")
-                                && !first.starts_with("http://")
-                                && !first.starts_with("https://")
-                            {
-                                bot_browser = parse_comment_browser(first);
-                            }
-                        }
-                        _ if let Some(via) = segment.strip_prefix("via ") => {
-                            is_bot = true;
-                            if let Some(name) = via.split_whitespace().last() {
-                                bot_browser = Some(Browser {
-                                    name,
-                                    version: None,
-                                });
-                            }
-                        }
-                        _ if let Some(browser) = parse_comment_at_browser(segment) => {
-                            specific_browser = Some(browser);
-                        }
-                        _ => {
-                            for word in segment.split_whitespace() {
-                                if let Some(platform) = ReportedPlatform::from_token(word)
-                                    && matches!(
-                                        reported_platform,
-                                        ReportedPlatform::Other | ReportedPlatform::Linux
-                                    )
-                                {
-                                    reported_platform = platform;
-                                }
-                            }
-                        }
-                    }
+                let info = parse_comment(comment);
+                is_mobile |= info.is_mobile;
+                saw_wv |= info.is_webview;
+                is_bot |= info.is_bot;
+                if let Some(major) = info.trident {
+                    trident = Some(major);
+                }
+                if let Some(platform) = info.reported_platform
+                    && matches!(
+                        reported_platform,
+                        ReportedPlatform::Other | ReportedPlatform::Linux
+                    )
+                {
+                    reported_platform = platform;
+                }
+                if let Some(browser) = info.specific_browser {
+                    specific_browser = Some(browser);
+                }
+                if let Some(browser) = info.bot_browser {
+                    bot_browser = Some(browser);
                 }
             }
             UaToken::NameSepNumber { name, number } => match name {
@@ -288,6 +254,8 @@ pub fn parse(ua: &str) -> Classification<'_> {
         Engine::Gecko { major }
     } else if has_apple_webkit {
         Engine::WebKit { version }
+    } else if let Some(major) = trident {
+        Engine::Trident { major }
     } else {
         Engine::Other
     };
@@ -312,27 +280,6 @@ pub fn parse(ua: &str) -> Classification<'_> {
     }
 }
 
-fn parse_comment_browser(segment: &str) -> Option<Browser<'_>> {
-    let token = segment.split_whitespace().next()?;
-    let (name, version) = token
-        .split_once('/')
-        .map_or((token, None), |(n, v)| (n, parse_version_3(v)));
-    Some(Browser { name, version })
-}
-
-fn parse_comment_at_browser(segment: &str) -> Option<Browser<'_>> {
-    let (name, rest) = segment.split_once(' ')?;
-    let (tag, version_str) = rest.split_once('@')?;
-    if name.is_empty() || tag.is_empty() || version_str.contains(char::is_whitespace) {
-        return None;
-    }
-    let version = parse_version_3(version_str)?;
-    Some(Browser {
-        name,
-        version: Some(version),
-    })
-}
-
 fn is_bot_name(name: &str) -> bool {
     name == "Chrome-Lighthouse"
         || name.starts_with("meta-")
@@ -343,7 +290,7 @@ fn is_bot_name(name: &str) -> bool {
         .any(|suffix| name.ends_with(suffix))
 }
 
-fn parse_version(version: &str) -> Option<(u16, u16)> {
+pub(super) fn parse_version(version: &str) -> Option<(u16, u16)> {
     let version = version.strip_prefix(['v', 'V']).unwrap_or(version);
     let mut parts = version.split('.');
     let major = parse_leading_u16(parts.next()?)?;
@@ -351,7 +298,7 @@ fn parse_version(version: &str) -> Option<(u16, u16)> {
     Some((major, minor))
 }
 
-fn parse_version_3(version: &str) -> Option<(u16, u16, u16)> {
+pub(super) fn parse_version_3(version: &str) -> Option<(u16, u16, u16)> {
     let version = version.strip_prefix(['v', 'V']).unwrap_or(version);
     let mut parts = version.split('.');
     let major = parse_leading_u16(parts.next()?)?;

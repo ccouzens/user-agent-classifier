@@ -27,6 +27,9 @@ pub enum Engine {
     Servo {
         version: Option<(u16, u16, u16)>,
     },
+    Trident {
+        major: u16,
+    },
     Other,
 }
 
@@ -38,13 +41,16 @@ impl Engine {
             Self::WebKit { .. } => "webkit",
             Self::Ladybird { .. } => "ladybird",
             Self::Servo { .. } => "servo",
+            Self::Trident { .. } => "trident",
             Self::Other => "other",
         }
     }
 
     pub const fn version(&self) -> Option<(u16, u16, u16)> {
         match self {
-            Self::Blink { major } | Self::Gecko { major } => Some((*major, 0, 0)),
+            Self::Blink { major } | Self::Gecko { major } | Self::Trident { major } => {
+                Some((*major, 0, 0))
+            }
             Self::WebKit { version } => match *version {
                 Some((major, minor)) => Some((major, minor, 0)),
                 None => None,
@@ -107,6 +113,8 @@ mod tests {
             .version(),
             Some((0, 8, 0))
         );
+        assert_eq!(Engine::Trident { major: 7 }.as_str(), "trident");
+        assert_eq!(Engine::Trident { major: 7 }.version(), Some((7, 0, 0)));
         assert_eq!(Engine::Other.as_str(), "other");
         assert_eq!(Engine::Other.version(), None);
     }

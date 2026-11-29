@@ -470,14 +470,14 @@
 	},
 	{
 		"user_agent": "Mozilla/5.0 (compatible; MSIE 10.0; Windows NT 6.1; Trident/6.0)",
-		"is_bot": true,
 		"reported_platform": "Windows",
 		"engine": {
-			"name": "other"
+			"name": "trident",
+			"major": 6
 		},
 		"browser": {
 			"name": "MSIE",
-			"version": null
+			"version": [10, 0, 0]
 		}
 	},
 	{
@@ -983,6 +983,71 @@
 		"browser": {
 			"name": "Servo",
 			"version": [0, 8, 0]
+		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Trident/7.0; rv:11.0) like Gecko",
+		"reported_platform": "Windows",
+		"engine": {
+			"name": "trident",
+			"major": 7
+		},
+		"browser": null
+	},
+	{
+		"user_agent": "Mozilla/5.0 (Windows NT 6.3; Trident/7.0; rv:11.0) like Gecko",
+		"reported_platform": "Windows",
+		"engine": {
+			"name": "trident",
+			"major": 7
+		},
+		"browser": null
+	},
+	{
+		"user_agent": "Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1; WOW64; Trident/4.0; SLCC2; .NET CLR 2.0.50727; .NET CLR 3.5.30729; .NET CLR 3.0.30729; Media Center PC 6.0; .NET4.0C; .NET4.0E)",
+		"reported_platform": "Windows",
+		"engine": {
+			"name": "trident",
+			"major": 4
+		},
+		"browser": {
+			"name": "MSIE",
+			"version": [8, 0, 0]
+		}
+	},
+	{
+		"user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 10.0; WOW64; Trident/7.0; .NET4.0C; .NET4.0E; Microsoft Outlook 16.0.4266; ms-office; MSOffice 16)",
+		"reported_platform": "Windows",
+		"engine": {
+			"name": "trident",
+			"major": 7
+		},
+		"browser": {
+			"name": "Microsoft Outlook",
+			"version": [16, 0, 4266]
+		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0 OneOutlook/1.2025.516.400",
+		"reported_platform": "Windows",
+		"engine": {
+			"name": "blink",
+			"major": 157
+		},
+		"browser": {
+			"name": "OneOutlook",
+			"version": [1, 2025, 516]
+		}
+	},
+	{
+		"user_agent": "Mozilla/4.0 (compatible; MSIE 5.01; Windows NT 5.0)",
+		"reported_platform": "Windows",
+		"engine": {
+			"name": "other"
+		},
+		"browser": {
+			"name": "MSIE",
+			"version": [5, 1, 0]
 		}
 	}
 ]
