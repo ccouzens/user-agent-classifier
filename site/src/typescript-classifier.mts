@@ -1,7 +1,7 @@
-import type { TsLibraryId } from "./classifier.worker.mts";
 import { initClassifierPage } from "./classifier-page.mts";
 import type { ClassifierLibraryMeta } from "./classifier-types.mts";
 import { createPanel } from "./dom/create-panel.mts";
+import type { TsLibraryId } from "./typescript-classifier.worker.mts";
 
 interface NavigatorUABrandVersion {
 	readonly brand: string;
@@ -96,7 +96,7 @@ const LIBRARIES: readonly ClassifierLibraryMeta<TsLibraryId>[] = [
 initClassifierPage<TsLibraryId>({
 	libraries: LIBRARIES,
 	createWorker: () =>
-		new Worker(new URL("./classifier.worker.mts", import.meta.url), {
+		new Worker(new URL("./typescript-classifier.worker.mts", import.meta.url), {
 			type: "module",
 		}),
 	loadExtraPanels: loadUserAgentDataPanel,
