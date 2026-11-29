@@ -21,13 +21,7 @@
 		<script type="module" src="/src/benchmarks.mts"></script>
 	</head>
 	<body>
-		<header>
-			<a href="../../">user-agent-classifier</a>
-			<nav aria-label="Primary">
-				<a href="../classifier/">TypeScript Classifier</a>
-				<a href="./" aria-current="page">TypeScript Benchmarks</a>
-			</nav>
-		</header>
+		<site-header></site-header>
 
 		<main>
 			<h1>TypeScript Benchmarks</h1>
@@ -41,14 +35,17 @@
 
 			<section class="panel">
 				<label for="corpus-input">
-					User-Agent Corpus (one per line, <span id="corpus-count">96</span>
+					User-Agent Corpus (one per line,
+					<span id="corpus-count">__TEST_CASE_COUNT__</span>
 					strings)
 				</label>
 				<textarea id="corpus-input" rows="8" spellcheck="false"></textarea>
 
 				<div class="preset-row">
 					<select id="corpus-preset" aria-label="Select a User-Agent corpus">
-						<option value="default" selected>Default Corpus (96 UAs)</option>
+						<option value="default" selected>
+							Default Corpus (__TEST_CASE_COUNT__ UAs)
+						</option>
 						<option value="my-ua">My User-Agent</option>
 						<option value="">Custom Corpus…</option>
 					</select>
@@ -131,25 +128,6 @@
 			</section>
 		</main>
 
-		<footer>
-			<a
-				href="https://www.npmjs.com/package/user-agent-classifier"
-				target="_blank"
-				rel="noopener noreferrer"
-				>npm</a
-			>
-			<a
-				href="https://crates.io/crates/user-agent-classifier"
-				target="_blank"
-				rel="noopener noreferrer"
-				>crates.io</a
-			>
-			<a
-				href="https://github.com/ccouzens/user-agent-classifier"
-				target="_blank"
-				rel="noopener noreferrer"
-				>GitHub</a
-			>
-		</footer>
+		<site-footer></site-footer>
 	</body>
 </html>
