@@ -23,6 +23,8 @@ export function parse(ua: string): Classification {
 	let ladybird: PatchVersion | null | undefined;
 	let servo: PatchVersion | null | undefined;
 	let trident: number | undefined;
+	let geckoRv: number | undefined;
+	let hasGecko = false;
 	let version: MinorVersion | undefined;
 	let hasSafari = false;
 	let hasAppleWebKit = false;
@@ -47,6 +49,9 @@ export function parse(ua: string): Classification {
 				if (info.trident !== undefined) {
 					trident = info.trident;
 				}
+				if (info.gecko_rv !== undefined) {
+					geckoRv = info.gecko_rv;
+				}
 				if (
 					info.reported_platform !== undefined &&
 					(reportedPlatform.name === "Other" ||
@@ -66,10 +71,15 @@ export function parse(ua: string): Classification {
 				const { name, number } = token;
 				switch (name) {
 					case "Mozilla":
-					case "Gecko":
 					case "FBNV":
 					case "NW":
 					case "NV":
+					case "Electron":
+					case "CFNetwork":
+					case "Darwin":
+						break;
+					case "Gecko":
+						hasGecko = true;
 						break;
 					case "AppleWebKit":
 						hasAppleWebKit = true;
@@ -254,6 +264,8 @@ export function parse(ua: string): Classification {
 		engine = { name: "blink", major: chrome[0] };
 	} else if (firefox !== undefined) {
 		engine = { name: "gecko", major: firefox[0] };
+	} else if (hasGecko && geckoRv !== undefined) {
+		engine = { name: "gecko", major: geckoRv };
 	} else if (hasAppleWebKit) {
 		engine = { name: "webkit", version: version ?? null };
 	} else if (trident !== undefined) {

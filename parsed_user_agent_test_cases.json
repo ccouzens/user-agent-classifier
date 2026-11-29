@@ -1089,5 +1089,183 @@
 			"name": "MSIE",
 			"version": [5, 1, 0]
 		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0 OneOutlook/1.2026.1103.200",
+		"reported_platform": "Windows",
+		"engine": {
+			"name": "blink",
+			"major": 158
+		},
+		"browser": {
+			"name": "OneOutlook",
+			"version": [1, 2026, 1103]
+		}
+	},
+	{
+		"user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 10.0; Win64; x64; Trident/7.0; .NET4.0C; .NET4.0E; .NET CLR 2.0.50727; .NET CLR 3.0.30729; .NET CLR 3.5.30729; InfoPath.3; Microsoft Outlook 15.0.5603; ms-office; MSOffice 15)",
+		"reported_platform": "Windows",
+		"engine": {
+			"name": "trident",
+			"major": 7
+		},
+		"browser": {
+			"name": "Microsoft Outlook",
+			"version": [15, 0, 5603]
+		}
+	},
+	{
+		"user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 10.0; WOW64; Trident/7.0; .NET4.0C; .NET4.0E; Tablet PC 2.0; Microsoft Outlook 16.0.4266; ms-office; MSOffice 16)",
+		"reported_platform": "Windows",
+		"engine": {
+			"name": "trident",
+			"major": 7
+		},
+		"browser": {
+			"name": "Microsoft Outlook",
+			"version": [16, 0, 4266]
+		}
+	},
+	{
+		"user_agent": "Outlook-Android/2.0",
+		"reported_platform": "Other",
+		"engine": {
+			"name": "other"
+		},
+		"browser": {
+			"name": "Outlook-Android",
+			"version": [2, 0, 0]
+		}
+	},
+	{
+		"user_agent": "Outlook-iOS/723.4424384.prod.iphone (4.34.1)",
+		"reported_platform": "Other",
+		"engine": {
+			"name": "other"
+		},
+		"browser": {
+			"name": "Outlook-iOS",
+			"version": [723, 0, 0]
+		}
+	},
+	{
+		"user_agent": "MRMail/60192 CFNetwork/3896.200.61 Darwin/27.2.0",
+		"reported_platform": "Other",
+		"engine": {
+			"name": "other"
+		},
+		"browser": {
+			"name": "MRMail",
+			"version": [60192, 0, 0]
+		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Thunderbird/161.0",
+		"reported_platform": "Windows",
+		"engine": {
+			"name": "gecko",
+			"major": 161
+		},
+		"browser": {
+			"name": "Thunderbird",
+			"version": [161, 0, 0]
+		}
+	},
+	{
+		"user_agent": "YahooMailProxy; https://help.yahoo.com/kb/yahoo-mail-proxy-SLN28749.html",
+		"is_bot": true,
+		"reported_platform": "Other",
+		"engine": {
+			"name": "other"
+		},
+		"browser": {
+			"name": "YahooMailProxy",
+			"version": null
+		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [SuperhumanProxy]/1.0 (email hello AT superhuman.com)",
+		"is_mobile": true,
+		"is_bot": true,
+		"reported_platform": "iPhone",
+		"reported_platform_version": [18, 7, 0],
+		"engine": {
+			"name": "webkit",
+			"version": null
+		},
+		"browser": {
+			"name": "SuperhumanProxy",
+			"version": [1, 0, 0]
+		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) SparkDesktop/3.32.5 Chrome/148.0.7778.280 Electron/42.11.18 Safari/537.36",
+		"reported_platform": "Macintosh",
+		"engine": {
+			"name": "blink",
+			"major": 148
+		},
+		"browser": {
+			"name": "SparkDesktop",
+			"version": [3, 32, 5]
+		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Mailbird/3.0.63.0",
+		"reported_platform": "Windows",
+		"engine": {
+			"name": "blink",
+			"major": 146
+		},
+		"browser": {
+			"name": "Mailbird",
+			"version": [3, 0, 63]
+		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 (Windows NT 10.0; WOW64; rv:52.0) Gecko/20100101 PostboxApp/7.0.65",
+		"reported_platform": "Windows",
+		"engine": {
+			"name": "gecko",
+			"major": 52
+		},
+		"browser": {
+			"name": "PostboxApp",
+			"version": [7, 0, 65]
+		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 FastmailUA/1.0",
+		"reported_platform": "Other",
+		"engine": {
+			"name": "other"
+		},
+		"browser": {
+			"name": "FastmailUA",
+			"version": [1, 0, 0]
+		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) BlueMail/1.143.69 Chrome/150.0.7871.212 Electron/43.3.0 Safari/537.36",
+		"reported_platform": "Windows",
+		"engine": {
+			"name": "blink",
+			"major": 150
+		},
+		"browser": {
+			"name": "BlueMail",
+			"version": [1, 143, 69]
+		}
+	},
+	{
+		"user_agent": "Mozilla/4.0 (compatible; ms-office; MSOffice 16)",
+		"reported_platform": "Other",
+		"engine": {
+			"name": "other"
+		},
+		"browser": {
+			"name": "MSOffice",
+			"version": [16, 0, 0]
+		}
 	}
 ]

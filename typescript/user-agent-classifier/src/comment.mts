@@ -10,6 +10,7 @@ export interface CommentInfo {
 	readonly is_webview: boolean;
 	readonly is_bot: boolean;
 	readonly trident: number | undefined;
+	readonly gecko_rv: number | undefined;
 	readonly reported_platform: ReportedPlatform | undefined;
 	readonly specific_browser: Browser | undefined;
 	readonly bot_browser: Browser | undefined;
@@ -29,6 +30,7 @@ export function parseComment(
 	let isWebview = false;
 	let isBot = false;
 	let trident: number | undefined;
+	let geckoRv: number | undefined;
 	let reportedPlatform: ReportedPlatform | undefined;
 	let specificBrowser: Browser | undefined;
 	let botBrowser: Browser | undefined;
@@ -71,6 +73,7 @@ export function parseComment(
 						name: "MSIE",
 						version: null,
 					};
+				} else if (next === "ms-office") {
 				} else {
 					isBot = true;
 					const browser = parseCommentBrowser(next, parseVersion3);
@@ -84,10 +87,22 @@ export function parseComment(
 				name: "Microsoft Outlook",
 				version: parseVersion3(segment.slice(18)) ?? null,
 			};
+		} else if (segment.startsWith("MSOffice ")) {
+			if (specificBrowser === undefined) {
+				specificBrowser = {
+					name: "MSOffice",
+					version: parseVersion3(segment.slice(9)) ?? null,
+				};
+			}
 		} else if (segment.startsWith("Trident/")) {
 			const parsed = parseVersion(segment.slice(8));
 			if (parsed !== undefined) {
 				trident = parsed[0];
+			}
+		} else if (segment.startsWith("rv:")) {
+			const parsed = parseVersion(segment.slice(3));
+			if (parsed !== undefined) {
+				geckoRv = parsed[0];
 			}
 		} else if (
 			segment.startsWith("+http://") ||
@@ -132,6 +147,7 @@ export function parseComment(
 		is_webview: isWebview,
 		is_bot: isBot,
 		trident,
+		gecko_rv: geckoRv,
 		reported_platform: reportedPlatform,
 		specific_browser: specificBrowser,
 		bot_browser: botBrowser,

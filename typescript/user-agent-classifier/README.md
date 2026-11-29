@@ -49,16 +49,16 @@ assert.deepEqual(parse(ua), {
 
 `typescript/benchmarks` compares `user-agent-classifier` against
 `ua-parser-js (v1)`, `ua-parser-js (v2)`, `bowser`, and `device-detector-js`
-over the 81 `User-Agent` strings in `parsed_user_agent_test_cases.json` using
+over the 96 `User-Agent` strings in `parsed_user_agent_test_cases.json` using
 `mitata` (`just bench-ts`):
 
 | Library                 | Mean Latency | p75 Latency |
 | ----------------------- | ------------ | ----------- |
-| `user-agent-classifier` | 200.99 µs    | 213.38 µs   |
-| `ua-parser-js (v1)`     | 2.04 ms      | 2.09 ms     |
-| `ua-parser-js (v2)`     | 4.62 ms      | 4.61 ms     |
-| `bowser`                | 973.69 µs    | 972.13 µs   |
-| `device-detector-js`    | 83.81 ms     | 85.59 ms    |
+| `user-agent-classifier` | 215.06 µs    | 211.60 µs   |
+| `ua-parser-js (v1)`     | 2.55 ms      | 2.62 ms     |
+| `ua-parser-js (v2)`     | 5.57 ms      | 5.67 ms     |
+| `bowser`                | 1.16 ms      | 1.17 ms     |
+| `device-detector-js`    | 99.98 ms     | 100.43 ms   |
 
 ## Links
 

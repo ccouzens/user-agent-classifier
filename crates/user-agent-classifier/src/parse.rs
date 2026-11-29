@@ -39,6 +39,8 @@ pub fn parse(ua: &str) -> Classification<'_> {
     let mut ladybird = None;
     let mut servo = None;
     let mut trident = None;
+    let mut gecko_rv = None;
+    let mut has_gecko = false;
     let mut version = None;
     let mut has_safari = false;
     let mut has_apple_webkit = false;
@@ -59,6 +61,9 @@ pub fn parse(ua: &str) -> Classification<'_> {
                 if let Some(major) = info.trident {
                     trident = Some(major);
                 }
+                if let Some(major) = info.gecko_rv {
+                    gecko_rv = Some(major);
+                }
                 if let Some(platform) = info.reported_platform
                     && matches!(
                         reported_platform,
@@ -75,7 +80,8 @@ pub fn parse(ua: &str) -> Classification<'_> {
                 }
             }
             UaToken::NameSepNumber { name, number } => match name {
-                "Mozilla" | "Gecko" | "FBNV" | "NW" | "NV" => {}
+                "Mozilla" | "FBNV" | "NW" | "NV" | "Electron" | "CFNetwork" | "Darwin" => {}
+                "Gecko" => has_gecko = true,
                 "AppleWebKit" => has_apple_webkit = true,
                 "Mobile" => is_mobile = true,
                 "Version" => version = parse_version(number),
@@ -253,6 +259,8 @@ pub fn parse(ua: &str) -> Classification<'_> {
     } else if let Some((major, _, _)) = chrome {
         Engine::Blink { major }
     } else if let Some((major, _, _)) = firefox {
+        Engine::Gecko { major }
+    } else if has_gecko && let Some(major) = gecko_rv {
         Engine::Gecko { major }
     } else if has_apple_webkit {
         Engine::WebKit { version }

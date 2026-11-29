@@ -9,6 +9,7 @@ pub(super) struct CommentInfo<'a> {
     pub is_webview: bool,
     pub is_bot: bool,
     pub trident: Option<u16>,
+    pub gecko_rv: Option<u16>,
     pub reported_platform: Option<ReportedPlatform>,
     pub specific_browser: Option<Browser<'a>>,
     pub bot_browser: Option<Browser<'a>>,
@@ -47,6 +48,7 @@ pub(super) fn parse_comment(comment: &str) -> CommentInfo<'_> {
                             name: "MSIE",
                             version: None,
                         });
+                    } else if next == "ms-office" {
                     } else {
                         info.is_bot = true;
                         if let Some(browser) = parse_comment_browser(next) {
@@ -61,9 +63,22 @@ pub(super) fn parse_comment(comment: &str) -> CommentInfo<'_> {
                     version: parse_version_3(ver),
                 });
             }
+            _ if let Some(ver) = segment.strip_prefix("MSOffice ") => {
+                if info.specific_browser.is_none() {
+                    info.specific_browser = Some(Browser {
+                        name: "MSOffice",
+                        version: parse_version_3(ver),
+                    });
+                }
+            }
             _ if let Some(ver) = segment.strip_prefix("Trident/") => {
                 if let Some((major, _)) = parse_version(ver) {
                     info.trident = Some(major);
+                }
+            }
+            _ if let Some(ver) = segment.strip_prefix("rv:") => {
+                if let Some((major, _)) = parse_version(ver) {
+                    info.gecko_rv = Some(major);
                 }
             }
             _ if segment.starts_with("+http://") || segment.starts_with("+https://") => {
