@@ -3,26 +3,12 @@ import { initBenchmarkPage } from "./benchmark-page.mts";
 import wasmUrl from "./rust_site.wasm?url";
 import type { RustWorkerRequest } from "./rust-benchmark.worker.mts";
 import {
-	fetchRegexesBytes,
+	preloadRustWasmAssets,
 	RUST_LIBRARIES,
 	type RustLibraryId,
 } from "./rust-wasm.mts";
 
-const wasmModulePromise = WebAssembly.compileStreaming(fetch(wasmUrl)).then(
-	(module) => ({ module, error: null }),
-	(err: unknown) => ({
-		module: null,
-		error: err instanceof Error ? err.message : "Failed to load WASM",
-	}),
-);
-
-const regexesPromise = fetchRegexesBytes().then(
-	(bytes) => ({ bytes, error: null }),
-	(err: unknown) => ({
-		bytes: null,
-		error: err instanceof Error ? err.message : "Failed to load regexes.yaml",
-	}),
-);
+const { wasmModulePromise, regexesPromise } = preloadRustWasmAssets(wasmUrl);
 
 initBenchmarkPage<RustLibraryId, RustWorkerRequest>({
 	libraryIds: RUST_LIBRARIES.map((lib) => lib.id),

@@ -168,8 +168,6 @@ main > p:first-of-type {
 
 .comparison-grid {
 	display: grid;
-	/* biome-ignore lint/suspicious/noDuplicateProperties: fallback for browsers without grid-lanes */
-	display: grid-lanes;
 	grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
 	gap: 1rem;
 	margin-top: 1.25rem;

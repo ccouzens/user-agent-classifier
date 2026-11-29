@@ -47,6 +47,41 @@ interface WasmExports {
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
+export interface PreloadedRustWasmAssets {
+	readonly wasmModulePromise: Promise<
+		| { readonly module: WebAssembly.Module; readonly error: null }
+		| { readonly module: null; readonly error: string }
+	>;
+	readonly regexesPromise: Promise<
+		| { readonly bytes: Uint8Array; readonly error: null }
+		| { readonly bytes: null; readonly error: string }
+	>;
+}
+
+export function preloadRustWasmAssets(
+	wasmAssetUrl: string,
+): PreloadedRustWasmAssets {
+	const wasmModulePromise = WebAssembly.compileStreaming(
+		fetch(wasmAssetUrl),
+	).then(
+		(module) => ({ module, error: null }),
+		(err: unknown) => ({
+			module: null,
+			error: err instanceof Error ? err.message : "Failed to load WASM",
+		}),
+	);
+
+	const regexesPromise = fetchRegexesBytes().then(
+		(bytes) => ({ bytes, error: null }),
+		(err: unknown) => ({
+			bytes: null,
+			error: err instanceof Error ? err.message : "Failed to load regexes.yaml",
+		}),
+	);
+
+	return { wasmModulePromise, regexesPromise };
+}
+
 export async function fetchRegexesBytes(): Promise<Uint8Array> {
 	const response = await fetch(REGEXES_YAML_URL);
 	if (!response.ok) {

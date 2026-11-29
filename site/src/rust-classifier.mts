@@ -1,82 +1,36 @@
-import { createPanel, type PanelBadge } from "./dom/create-panel.mts";
-import { getElement } from "./dom.mts";
-import { RUST_LIBRARIES, RustWasmClient } from "./rust-wasm.mts";
+/// <reference types="vite/client" />
+import { initClassifierPage } from "./classifier-page.mts";
+import wasmUrl from "./rust_site.wasm?url";
+import type { RustClassifierRequest } from "./rust-classifier.worker.mts";
+import {
+	preloadRustWasmAssets,
+	RUST_LIBRARIES,
+	type RustLibraryId,
+} from "./rust-wasm.mts";
 
-const uaInput = getElement("ua-input", HTMLTextAreaElement);
-const presetSelect = getElement("ua-preset", HTMLSelectElement);
-const myUaOption = getElement("my-ua-option", HTMLOptionElement);
-const resultsContainer = getElement("comparison-results", HTMLElement);
+const { wasmModulePromise, regexesPromise } = preloadRustWasmAssets(wasmUrl);
 
-let wasmClient: RustWasmClient | null = null;
-let wasmError: string | null = null;
-let regexesError: string | null = null;
-
-try {
-	wasmClient = await RustWasmClient.load();
-	try {
-		await wasmClient.ensureRegexes();
-	} catch (err) {
-		regexesError = err instanceof Error ? err.message : "Unknown error";
-	}
-} catch (err) {
-	wasmError = err instanceof Error ? err.message : "Unknown error";
-}
-
-function render(): void {
-	const ua = uaInput.value;
-	const hasMatchingPreset =
-		ua !== "" &&
-		Array.from(presetSelect.options).some((opt) => opt.value === ua);
-	presetSelect.value = hasMatchingPreset ? ua : "";
-
-	const panels: HTMLElement[] = [];
-
-	for (const lib of RUST_LIBRARIES) {
-		const badges: PanelBadge[] = [
-			{ text: lib.license, className: "badge-false" },
-			...("badge" in lib
-				? [{ text: lib.badge, className: "badge-true" as const }]
-				: []),
-		];
-
-		if (wasmClient === null) {
-			panels.push(
-				createPanel({
-					title: lib.id,
-					badges,
-					error: `Error loading WASM: ${wasmError ?? "Unknown error"}`,
-				}),
-			);
-		} else if (lib.needsRegexes && regexesError !== null) {
-			panels.push(
-				createPanel({
-					title: lib.id,
-					badges,
-					error: `Error loading regexes.yaml: ${regexesError}`,
-				}),
-			);
-		} else {
-			panels.push(
-				createPanel({
-					title: lib.id,
-					badges,
-					json: wasmClient.classify(lib.libId, ua),
-				}),
-			);
-		}
-	}
-
-	resultsContainer.replaceChildren(...panels);
-}
-
-myUaOption.value = navigator.userAgent;
-uaInput.value = navigator.userAgent;
-render();
-
-uaInput.addEventListener("input", render);
-presetSelect.addEventListener("change", () => {
-	if (presetSelect.value !== "") {
-		uaInput.value = presetSelect.value;
-		render();
-	}
+initClassifierPage<RustLibraryId>({
+	libraries: RUST_LIBRARIES,
+	createWorker: () => {
+		const worker = new Worker(
+			new URL("./rust-classifier.worker.mts", import.meta.url),
+			{ type: "module" },
+		);
+		void wasmModulePromise.then((res) => {
+			worker.postMessage({
+				type: "init-wasm",
+				wasmModule: res.module,
+				wasmError: res.error,
+			} satisfies RustClassifierRequest);
+		});
+		void regexesPromise.then((res) => {
+			worker.postMessage({
+				type: "init-regexes",
+				regexesBytes: res.bytes,
+				regexesError: res.error,
+			} satisfies RustClassifierRequest);
+		});
+		return worker;
+	},
 });

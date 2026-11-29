@@ -19,6 +19,8 @@
 	"include": [
 		"src/benchmark.worker.mts",
 		"src/rust-benchmark.worker.mts",
+		"src/classifier.worker.mts",
+		"src/rust-classifier.worker.mts",
 		"src/modules.d.ts"
 	]
 }

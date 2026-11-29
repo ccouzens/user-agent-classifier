@@ -1,18 +1,7 @@
-import Bowser from "bowser";
-import UAParserV1 from "ua-parser-js";
-import { parse } from "user-agent-classifier";
-import {
-	loadDeviceDetector,
-	loadUaParserV2,
-	type ParserFn,
-} from "./cdn-parsers.mts";
-import { createPanel, type PanelBadge } from "./dom/create-panel.mts";
-import { getElement } from "./dom.mts";
-
-const uaInput = getElement("ua-input", HTMLTextAreaElement);
-const presetSelect = getElement("ua-preset", HTMLSelectElement);
-const myUaOption = getElement("my-ua-option", HTMLOptionElement);
-const resultsContainer = getElement("comparison-results", HTMLElement);
+import type { TsLibraryId } from "./classifier.worker.mts";
+import { initClassifierPage } from "./classifier-page.mts";
+import type { ClassifierLibraryMeta } from "./classifier-types.mts";
+import { createPanel } from "./dom/create-panel.mts";
 
 interface NavigatorUABrandVersion {
 	readonly brand: string;
@@ -38,65 +27,10 @@ function getUserAgentData(): NavigatorUAData | undefined {
 	return undefined;
 }
 
-let userAgentDataPanel: HTMLElement | null = null;
-
-interface LibraryConfig {
-	readonly id: string;
-	readonly badge?: string;
-	readonly license: string;
-	readonly load: () => Promise<ParserFn<unknown>>;
-}
-
-interface LibraryEntry {
-	readonly id: string;
-	readonly badge?: string;
-	readonly license: string;
-	readonly slot: PromiseSettledResult<ParserFn<unknown>>;
-}
-
-const libraryConfigs: readonly LibraryConfig[] = [
-	{
-		id: "user-agent-classifier",
-		badge: "This library",
-		license: "MIT",
-		load: () => Promise.resolve(parse),
-	},
-	{
-		id: "ua-parser-js (v1)",
-		license: "MIT",
-		load: () => Promise.resolve(UAParserV1),
-	},
-	{
-		id: "ua-parser-js (v2)",
-		license: "AGPL-3.0",
-		load: loadUaParserV2,
-	},
-	{
-		id: "bowser",
-		license: "MIT",
-		load: () => Promise.resolve((ua) => Bowser.parse(ua)),
-	},
-	{
-		id: "device-detector-js",
-		license: "LGPL-3.0",
-		load: loadDeviceDetector,
-	},
-];
-
-let libraries: LibraryEntry[] = [];
-
-function formatOutputJson(value: unknown): string {
-	if (typeof value === "object" && value !== null && !Array.isArray(value)) {
-		const { ua: _ua, ...rest } = value as Record<string, unknown>;
-		return JSON.stringify(rest, null, 2);
-	}
-	return JSON.stringify(value, null, 2);
-}
-
-async function loadUserAgentDataPanel(): Promise<HTMLElement | null> {
+async function loadUserAgentDataPanel(): Promise<readonly HTMLElement[]> {
 	const uaData = getUserAgentData();
 	if (uaData === undefined) {
-		return null;
+		return [];
 	}
 
 	let highEntropyData: Record<string, unknown> | null = null;
@@ -123,91 +57,47 @@ async function loadUserAgentDataPanel(): Promise<HTMLElement | null> {
 		...(highEntropyData ?? {}),
 	};
 
-	return createPanel({
-		title: "navigator.userAgentData",
-		badges: [{ text: "Browser Client Hints", className: "badge-false" }],
-		...(highEntropyError !== null
-			? { error: `High-entropy values error: ${highEntropyError}` }
-			: {}),
-		json: JSON.stringify(payload, null, 2),
-	});
-}
-
-function render(): void {
-	const ua = uaInput.value;
-	const hasMatchingPreset =
-		ua !== "" &&
-		Array.from(presetSelect.options).some((opt) => opt.value === ua);
-	presetSelect.value = hasMatchingPreset ? ua : "";
-	const panels: HTMLElement[] = [];
-
-	if (ua === navigator.userAgent && userAgentDataPanel !== null) {
-		panels.push(userAgentDataPanel);
-	}
-
-	for (const lib of libraries) {
-		const badges: PanelBadge[] = [
-			{ text: lib.license, className: "badge-false" },
-			...(lib.badge !== undefined
-				? [{ text: lib.badge, className: "badge-true" as const }]
-				: []),
-		];
-
-		if (lib.slot.status === "rejected") {
-			const message =
-				lib.slot.reason instanceof Error
-					? lib.slot.reason.message
-					: "Unknown error";
-			panels.push(
-				createPanel({
-					title: lib.id,
-					badges,
-					error: `Error loading from CDN: ${message}`,
-				}),
-			);
-		} else {
-			panels.push(
-				createPanel({
-					title: lib.id,
-					badges,
-					json: formatOutputJson(lib.slot.value(ua)),
-				}),
-			);
-		}
-	}
-
-	resultsContainer.replaceChildren(...panels);
-}
-
-myUaOption.value = navigator.userAgent;
-uaInput.value = navigator.userAgent;
-void Promise.all([
-	loadUserAgentDataPanel(),
-	Promise.all(
-		libraryConfigs.map(async (entry): Promise<LibraryEntry> => {
-			let slot: PromiseSettledResult<ParserFn<unknown>>;
-			try {
-				slot = { status: "fulfilled", value: await entry.load() };
-			} catch (reason) {
-				slot = { status: "rejected", reason };
-			}
-			return {
-				id: entry.id,
-				...(entry.badge !== undefined ? { badge: entry.badge } : {}),
-				license: entry.license,
-				slot,
-			};
+	return [
+		createPanel({
+			title: "navigator.userAgentData",
+			badges: [{ text: "Browser Client Hints", className: "badge-false" }],
+			...(highEntropyError !== null
+				? { error: `High-entropy values error: ${highEntropyError}` }
+				: {}),
+			json: JSON.stringify(payload, null, 2),
 		}),
-	),
-]).then(([uaDataPanel, loadedLibraries]) => {
-	userAgentDataPanel = uaDataPanel;
-	libraries = loadedLibraries;
-	render();
-	uaInput.addEventListener("input", render);
-	presetSelect.addEventListener("change", () => {
-		if (presetSelect.value !== "") {
-			uaInput.value = presetSelect.value;
-			render();
-		}
-	});
+	];
+}
+
+const LIBRARIES: readonly ClassifierLibraryMeta<TsLibraryId>[] = [
+	{
+		id: "user-agent-classifier",
+		badge: "This library",
+		license: "MIT",
+	},
+	{
+		id: "ua-parser-js (v1)",
+		license: "MIT",
+	},
+	{
+		id: "ua-parser-js (v2)",
+		license: "AGPL-3.0",
+	},
+	{
+		id: "bowser",
+		license: "MIT",
+	},
+	{
+		id: "device-detector-js",
+		license: "LGPL-3.0",
+	},
+];
+
+initClassifierPage<TsLibraryId>({
+	libraries: LIBRARIES,
+	createWorker: () =>
+		new Worker(new URL("./classifier.worker.mts", import.meta.url), {
+			type: "module",
+		}),
+	loadExtraPanels: loadUserAgentDataPanel,
 });
