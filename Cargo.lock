@@ -485,6 +485,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "wasm-site"
+version = "0.1.14"
+dependencies = [
+ "serde",
+ "serde_json",
+ "uaparser",
+ "user-agent-classifier",
+ "user-agent-parser",
+ "woothee",
+]
+
+[[package]]
 name = "windows-link"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"

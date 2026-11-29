@@ -17,5 +17,5 @@
 		"noEmit": true
 	},
 	"include": ["src/**/*.mts", "src/modules.d.ts"],
-	"exclude": ["src/benchmark.worker.mts"]
+	"exclude": ["src/benchmark.worker.mts", "src/rust-benchmark.worker.mts"]
 }

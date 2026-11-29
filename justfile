@@ -44,12 +44,16 @@ test-ts:
 build-ts:
     tsc
 
+build-wasm:
+    cargo build -p wasm-site --target wasm32-unknown-unknown --release
+    cp target/wasm32-unknown-unknown/release/wasm_site.wasm site/src/rust_site.wasm
+
 [working-directory('site')]
-dev-site: build-ts
+dev-site: build-ts build-wasm
     pnpm exec vite
 
 [working-directory('site')]
-build-site: build-ts
+build-site: build-ts build-wasm
     pnpm exec vite build
 
 [working-directory('site')]
@@ -73,7 +77,7 @@ check: format-check test check-biome check-toml check-clippy check-no-std check-
 
 bench:
     mkdir -p crates/benchmarks/data
-    test -f crates/benchmarks/data/regexes.yaml || curl -fsSL https://raw.githubusercontent.com/ua-parser/uap-core/master/regexes.yaml -o crates/benchmarks/data/regexes.yaml
+    test -f crates/benchmarks/data/regexes.yaml || curl -fsSL https://raw.githubusercontent.com/ua-parser/uap-core/73e7340c3ed8055051607b296bf46ead7aa5f19e/regexes.yaml -o crates/benchmarks/data/regexes.yaml
     cargo bench -p benchmarks
 
 bench-ts: build-ts

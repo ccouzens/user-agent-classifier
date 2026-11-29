@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
         with:
-          install_args: just node npm:typescript pnpm
+          install_args: just node npm:typescript pnpm rust
       - name: Install TypeScript dependencies
         run: pnpm install --frozen-lockfile
       - name: Build TypeScript library and site

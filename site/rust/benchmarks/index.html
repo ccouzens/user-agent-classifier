@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, viewport-fit=cover">
+		<meta name="text-scale" content="scale">
+		<title>Rust Benchmarks — user-agent-classifier</title>
+		<link rel="stylesheet" href="/src/styles/main.css">
+		<link rel="preload" href="/src/rust_site.wasm" as="fetch" crossorigin>
+		<link
+			rel="preload"
+			href="https://cdn.jsdelivr.net/gh/ua-parser/uap-core@73e7340c3ed8055051607b296bf46ead7aa5f19e/regexes.yaml"
+			as="fetch"
+			crossorigin="anonymous"
+		>
+		<script type="module" src="/src/rust-benchmarks.mts"></script>
+	</head>
+	<body>
+		<site-header></site-header>
+
+		<main>
+			<h1>Rust Benchmarks (WASM)</h1>
+			<p>
+				Compare <code>user-agent-classifier</code> against
+				<code>woothee</code>, <code>user-agent-parser</code>, and
+				<code>uaparser</code>
+				compiled to WebAssembly. The corpus is copied into WASM before timing so
+				the benchmark measures pure Rust execution.
+			</p>
+
+			<section class="panel">
+				<label for="corpus-input">
+					User-Agent Corpus (one per line,
+					<span id="corpus-count">__TEST_CASE_COUNT__</span>
+					strings)
+				</label>
+				<textarea id="corpus-input" rows="8" spellcheck="false"></textarea>
+
+				<div class="preset-row">
+					<select id="corpus-preset" aria-label="Select a User-Agent corpus">
+						<option value="default" selected>
+							Default Corpus (__TEST_CASE_COUNT__ UAs)
+						</option>
+						<option value="my-ua">My User-Agent</option>
+						<option value="">Custom Corpus…</option>
+					</select>
+					<button type="button" id="btn-run" class="primary">
+						Run Benchmarks
+					</button>
+				</div>
+			</section>
+
+			<section class="panel">
+				<h2>Results</h2>
+				<div class="table-wrap">
+					<table>
+						<thead>
+							<tr>
+								<th>Library</th>
+								<th>Status</th>
+								<th>UAs / sec</th>
+								<th>Mean Batch</th>
+								<th>Relative</th>
+								<th>Throughput</th>
+							</tr>
+						</thead>
+						<tbody id="results-body"></tbody>
+					</table>
+				</div>
+				<p class="muted-note">
+					Benchmarks run in a dedicated Web Worker inside WebAssembly. For
+					native Rust benchmarks using <code>divan</code>, see
+					<a
+						href="https://github.com/ccouzens/user-agent-classifier/blob/main/crates/user-agent-classifier/README.md#benchmarks"
+						target="_blank"
+						rel="noopener noreferrer"
+						>the README results</a
+					>
+					or <code>crates/benchmarks/benches/compare.rs</code>.
+				</p>
+			</section>
+		</main>
+
+		<site-footer></site-footer>
+	</body>
+</html>

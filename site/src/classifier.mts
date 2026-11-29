@@ -6,6 +6,7 @@ import {
 	loadUaParserV2,
 	type ParserFn,
 } from "./cdn-parsers.mts";
+import { createPanel, type PanelBadge } from "./dom/create-panel.mts";
 import { getElement } from "./dom.mts";
 
 const uaInput = getElement("ua-input", HTMLTextAreaElement);
@@ -90,53 +91,6 @@ function formatOutputJson(value: unknown): string {
 		return JSON.stringify(rest, null, 2);
 	}
 	return JSON.stringify(value, null, 2);
-}
-
-interface PanelBadge {
-	readonly text: string;
-	readonly className: "badge-true" | "badge-false";
-}
-
-interface PanelOptions {
-	readonly title: string;
-	readonly badges: readonly PanelBadge[];
-	readonly error?: string;
-	readonly json?: string;
-}
-
-function createPanel(options: PanelOptions): HTMLElement {
-	const section = document.createElement("section");
-	section.className = "panel";
-
-	const header = document.createElement("div");
-	header.className = "panel-header";
-
-	const heading = document.createElement("h2");
-	heading.append(options.title);
-	for (const badgeInfo of options.badges) {
-		const badge = document.createElement("span");
-		badge.className = badgeInfo.className;
-		badge.textContent = badgeInfo.text;
-		heading.appendChild(badge);
-	}
-	header.append(heading);
-	section.appendChild(header);
-
-	if (options.error !== undefined) {
-		const errEl = document.createElement("p");
-		errEl.className = "muted-note";
-		errEl.textContent = options.error;
-		section.appendChild(errEl);
-	}
-
-	if (options.json !== undefined) {
-		const pre = document.createElement("pre");
-		pre.className = "json-output";
-		pre.textContent = options.json;
-		section.appendChild(pre);
-	}
-
-	return section;
 }
 
 async function loadUserAgentDataPanel(): Promise<HTMLElement | null> {

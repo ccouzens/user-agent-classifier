@@ -6,6 +6,8 @@ import testCases from "../../parsed_user_agent_test_cases.json" with {
 const NAV_ITEMS = [
 	{ path: "typescript/classifier/", label: "TypeScript Classifier" },
 	{ path: "typescript/benchmarks/", label: "TypeScript Benchmarks" },
+	{ path: "rust/classifier/", label: "Rust Classifier" },
+	{ path: "rust/benchmarks/", label: "Rust Benchmarks" },
 ] as const;
 
 function normalizeRoute(ctxPath: string, base: string): string {

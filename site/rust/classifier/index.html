@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, viewport-fit=cover">
+		<meta name="text-scale" content="scale">
+		<title>Rust Classifier — user-agent-classifier</title>
+		<link rel="stylesheet" href="/src/styles/main.css">
+		<link rel="preload" href="/src/rust_site.wasm" as="fetch" crossorigin>
+		<link
+			rel="preload"
+			href="https://cdn.jsdelivr.net/gh/ua-parser/uap-core@73e7340c3ed8055051607b296bf46ead7aa5f19e/regexes.yaml"
+			as="fetch"
+			crossorigin="anonymous"
+		>
+		<script type="module" src="/src/rust-classifier.mts"></script>
+	</head>
+	<body>
+		<site-header></site-header>
+
+		<main>
+			<h1>Rust Classifier (WASM)</h1>
+			<p>
+				Enter any <code>User-Agent</code> string or choose a preset below to
+				compare the JSON output of
+				<code>user-agent-classifier</code>
+				against <code>woothee</code>,
+				<code>user-agent-parser</code>, and <code>uaparser</code> compiled to
+				WebAssembly.
+			</p>
+
+			<section class="panel">
+				<label for="ua-input">User-Agent String</label>
+				<textarea id="ua-input" rows="3" spellcheck="false"></textarea>
+
+				<div class="preset-row">
+					<select id="ua-preset" aria-label="Select a preset User-Agent">
+						<option value="">Choose a preset…</option>
+						<option id="my-ua-option" value="">My Current User-Agent</option>
+						<ua-preset-options></ua-preset-options>
+					</select>
+				</div>
+			</section>
+
+			<div id="comparison-results" class="comparison-grid"></div>
+		</main>
+
+		<site-footer></site-footer>
+	</body>
+</html>

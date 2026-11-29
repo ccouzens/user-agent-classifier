@@ -16,5 +16,9 @@
 		"skipLibCheck": true,
 		"noEmit": true
 	},
-	"include": ["src/benchmark.worker.mts", "src/modules.d.ts"]
+	"include": [
+		"src/benchmark.worker.mts",
+		"src/rust-benchmark.worker.mts",
+		"src/modules.d.ts"
+	]
 }

@@ -1,5 +1,6 @@
 /target
 /crates/benchmarks/data/
+/site/src/rust_site.wasm
 /typescript/user-agent-classifier/dist
 /site/dist
 node_modules/

@@ -1,0 +1,17 @@
+[package]
+name = "wasm-site"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+serde = "1.0.229"
+serde_json = "1.0.154"
+uaparser = "0.6"
+user-agent-classifier = { path = "../user-agent-classifier" }
+user-agent-parser = "0.5"
+woothee = "0.13"

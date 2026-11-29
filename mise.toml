@@ -5,6 +5,6 @@ just = "latest"
 node = "latest"
 "npm:typescript" = "latest"
 pnpm = "latest"
-rust = "latest"
+rust = { version = "latest", targets = ["wasm32-unknown-unknown"] }
 rust-analyzer = "latest"
 tombi = "latest"
