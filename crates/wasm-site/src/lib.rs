@@ -6,21 +6,18 @@ use std::slice;
 use std::sync::{LazyLock, Mutex, OnceLock};
 
 static WOOTHEE: LazyLock<woothee::parser::Parser> = LazyLock::new(woothee::parser::Parser::new);
-static UAPARSER: OnceLock<uaparser::UserAgentParser> = OnceLock::new();
 static USER_AGENT_PARSER: OnceLock<user_agent_parser::UserAgentParser> = OnceLock::new();
 static CORPUS: Mutex<Vec<String>> = Mutex::new(Vec::new());
 
 const LIB_USER_AGENT_CLASSIFIER: u32 = 0;
 const LIB_WOOTHEE: u32 = 1;
 const LIB_USER_AGENT_PARSER: u32 = 2;
-const LIB_UAPARSER: u32 = 3;
 
 #[repr(i32)]
 pub enum InitRegexesResult {
     Ok = 0,
     InvalidInput = 1,
-    UaparserFailed = 2,
-    UserAgentParserFailed = 3,
+    UserAgentParserFailed = 2,
 }
 
 #[unsafe(no_mangle)]
@@ -72,13 +69,6 @@ pub unsafe extern "C" fn init_regexes(ptr: *const u8, len: usize) -> InitRegexes
         return InitRegexesResult::InvalidInput;
     }
 
-    if UAPARSER.get().is_none() {
-        let Ok(parser) = uaparser::UserAgentParser::from_bytes(yaml.as_bytes()) else {
-            return InitRegexesResult::UaparserFailed;
-        };
-        let _ = UAPARSER.set(parser);
-    }
-
     if USER_AGENT_PARSER.get().is_none() {
         let Ok(parser) = user_agent_parser::UserAgentParser::from_str(yaml) else {
             return InitRegexesResult::UserAgentParserFailed;
@@ -110,10 +100,6 @@ pub unsafe extern "C" fn classify(lib_id: u32, ptr: *const u8, len: usize) -> u6
                 })
             }
             None => "user-agent-parser not initialized (regexes.yaml missing)".to_string(),
-        },
-        LIB_UAPARSER => match UAPARSER.get() {
-            Some(parser) => json::to_json(&uaparser::Parser::parse(parser, ua)),
-            None => "uaparser not initialized (regexes.yaml missing)".to_string(),
         },
         id => format!("Unknown library id: {id}"),
     };
@@ -177,17 +163,6 @@ pub extern "C" fn bench(lib_id: u32, iterations: usize) -> u32 {
                         parser.parse_device(s),
                     ));
                     acc = acc.wrapping_add(u32::from(parsed.0.name.is_some()));
-                }
-            }
-        }
-        LIB_UAPARSER => {
-            let Some(parser) = UAPARSER.get() else {
-                return 0;
-            };
-            for _ in 0..iterations {
-                for ua in corpus.iter() {
-                    let parsed = black_box(uaparser::Parser::parse(parser, black_box(ua.as_str())));
-                    acc = acc.wrapping_add(u32::from(parsed.user_agent.family.is_empty()));
                 }
             }
         }

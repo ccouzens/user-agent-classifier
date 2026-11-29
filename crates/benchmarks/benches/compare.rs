@@ -2,8 +2,7 @@ use std::sync::LazyLock;
 
 use divan::counter::ItemsCount;
 use serde::Deserialize;
-use uaparser::{Parser as _, UserAgentParser};
-use user_agent_parser::UserAgentParser as MagicUserAgentParser;
+use user_agent_parser::UserAgentParser;
 use woothee::parser::Parser as WootheeParser;
 
 #[global_allocator]
@@ -23,16 +22,9 @@ static CORPUS: LazyLock<Vec<String>> = LazyLock::new(|| {
 
 static WOOTHEE: LazyLock<WootheeParser> = LazyLock::new(WootheeParser::new);
 
-static UAPARSER: LazyLock<UserAgentParser> = LazyLock::new(|| {
+static USER_AGENT_PARSER: LazyLock<UserAgentParser> = LazyLock::new(|| {
     let path = concat!(env!("CARGO_MANIFEST_DIR"), "/data/regexes.yaml");
-    UserAgentParser::from_yaml(path).unwrap_or_else(|err| {
-        panic!("failed to load {path}: {err} (run `just bench` to fetch regexes.yaml)")
-    })
-});
-
-static USER_AGENT_PARSER: LazyLock<MagicUserAgentParser> = LazyLock::new(|| {
-    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/data/regexes.yaml");
-    MagicUserAgentParser::from_path(path).unwrap_or_else(|err| {
+    UserAgentParser::from_path(path).unwrap_or_else(|err| {
         panic!("failed to load {path}: {err} (run `just bench` to fetch regexes.yaml)")
     })
 });
@@ -60,19 +52,6 @@ mod parse_corpus {
     fn woothee(bencher: divan::Bencher) {
         let corpus = &*CORPUS;
         let parser = &*WOOTHEE;
-        bencher
-            .counter(ItemsCount::new(corpus.len()))
-            .bench_local(|| {
-                for ua in corpus {
-                    divan::black_box(parser.parse(divan::black_box(ua.as_str())));
-                }
-            });
-    }
-
-    #[divan::bench]
-    fn uaparser(bencher: divan::Bencher) {
-        let corpus = &*CORPUS;
-        let parser = &*UAPARSER;
         bencher
             .counter(ItemsCount::new(corpus.len()))
             .bench_local(|| {

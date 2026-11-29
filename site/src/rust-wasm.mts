@@ -21,12 +21,6 @@ export const RUST_LIBRARIES = [
 		license: "MIT",
 		needsRegexes: true,
 	},
-	{
-		id: "uaparser",
-		libId: 3,
-		license: "MIT",
-		needsRegexes: true,
-	},
 ] as const;
 
 export type RustLibraryId = (typeof RUST_LIBRARIES)[number]["id"];
