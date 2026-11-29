@@ -69,7 +69,7 @@ _cloudflared-preview:
     cloudflared tunnel --url http://localhost:4173
 
 [parallel]
-check: format-check test check-biome check-toml check-clippy check-ts
+check: format-check test check-biome check-toml check-clippy check-no-std check-ts
 
 bench:
     mkdir -p crates/benchmarks/data
@@ -87,6 +87,9 @@ check-toml:
 
 check-clippy:
     cargo clippy --workspace --all-targets -- -D warnings
+
+check-no-std:
+    cargo check -p user-agent-classifier
 
 [parallel]
 check-ts: check-ts-src check-ts-tests check-ts-benchmarks check-ts-site check-ts-site-worker

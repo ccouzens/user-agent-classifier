@@ -18,7 +18,6 @@ Browser Implementations & Documentation:
   - <https://github.com/WebKit/WebKit/blob/2ea5b33be7f0ffde238363fa949ca0eb33aa3565/Source/WebCore/platform/glib/UserAgentGLib.cpp>
 */
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-#[cfg_attr(feature = "serde", derive(Serialize), serde(tag = "reported_platform"))]
 pub enum ReportedPlatform {
     /**
     Android (`Android`).
@@ -35,16 +34,7 @@ pub enum ReportedPlatform {
     - <https://github.com/mozilla-firefox/firefox/blob/5866b3015de8fc803012d8ab800d8c38df1ea5e8/netwerk/protocol/http/nsHttpHandler.cpp>
     - <https://github.com/WebKit/WebKit/blob/2ea5b33be7f0ffde238363fa949ca0eb33aa3565/Source/WebCore/platform/glib/UserAgentGLib.cpp>
     */
-    Android {
-        #[cfg_attr(
-            feature = "serde",
-            serde(
-                rename = "reported_platform_version",
-                skip_serializing_if = "Option::is_none"
-            )
-        )]
-        version: Option<(u16, u16, u16)>,
-    },
+    Android { version: Option<(u16, u16, u16)> },
     /**
     ChromeOS or GoogleBook OS (`CrOS`).
 
@@ -56,16 +46,7 @@ pub enum ReportedPlatform {
     - <https://chromium.googlesource.com/chromium/src/+/989bfb21678bad41c86612a54df922726246ecd7/components/embedder_support/user_agent_utils.cc>
     - <https://developer.chrome.com/docs/android/identify-googlebooks>
     */
-    CrOS {
-        #[cfg_attr(
-            feature = "serde",
-            serde(
-                rename = "reported_platform_version",
-                skip_serializing_if = "Option::is_none"
-            )
-        )]
-        version: Option<(u16, u16, u16)>,
-    },
+    CrOS { version: Option<(u16, u16, u16)> },
     /**
     iPad in mobile mode (`iPad`).
 
@@ -78,17 +59,7 @@ pub enum ReportedPlatform {
     - <https://github.com/WebKit/WebKit/blob/2ea5b33be7f0ffde238363fa949ca0eb33aa3565/Source/WebCore/platform/ios/UserAgentIOS.mm>
     - <https://chromium.googlesource.com/chromium/src/+/989bfb21678bad41c86612a54df922726246ecd7/components/embedder_support/user_agent_utils.cc>
     */
-    #[cfg_attr(feature = "serde", serde(rename = "iPad"))]
-    IPad {
-        #[cfg_attr(
-            feature = "serde",
-            serde(
-                rename = "reported_platform_version",
-                skip_serializing_if = "Option::is_none"
-            )
-        )]
-        version: Option<(u16, u16, u16)>,
-    },
+    IPad { version: Option<(u16, u16, u16)> },
     /**
     iPhone or iPod touch (`iPhone`).
 
@@ -103,17 +74,7 @@ pub enum ReportedPlatform {
     - <https://chromium.googlesource.com/chromium/src/+/989bfb21678bad41c86612a54df922726246ecd7/components/embedder_support/user_agent_utils.cc>
     - <https://github.com/mozilla-firefox/firefox/blob/5866b3015de8fc803012d8ab800d8c38df1ea5e8/netwerk/protocol/http/nsHttpHandler.cpp>
     */
-    #[cfg_attr(feature = "serde", serde(rename = "iPhone"))]
-    IPhone {
-        #[cfg_attr(
-            feature = "serde",
-            serde(
-                rename = "reported_platform_version",
-                skip_serializing_if = "Option::is_none"
-            )
-        )]
-        version: Option<(u16, u16, u16)>,
-    },
+    IPhone { version: Option<(u16, u16, u16)> },
     /**
     Linux, or Android in "Desktop site" / DeX mode (`Linux`).
 
@@ -149,16 +110,7 @@ pub enum ReportedPlatform {
     - <https://chromium.googlesource.com/chromium/src/+/989bfb21678bad41c86612a54df922726246ecd7/components/embedder_support/user_agent_utils.cc>
     - <https://github.com/mozilla-firefox/firefox/blob/5866b3015de8fc803012d8ab800d8c38df1ea5e8/netwerk/protocol/http/nsHttpHandler.cpp>
     */
-    Macintosh {
-        #[cfg_attr(
-            feature = "serde",
-            serde(
-                rename = "reported_platform_version",
-                skip_serializing_if = "Option::is_none"
-            )
-        )]
-        version: Option<(u16, u16, u16)>,
-    },
+    Macintosh { version: Option<(u16, u16, u16)> },
     /**
     Windows, including Windows tablets and 2-in-1s (`Windows`).
 
@@ -171,16 +123,7 @@ pub enum ReportedPlatform {
     - <https://chromium.googlesource.com/chromium/src/+/989bfb21678bad41c86612a54df922726246ecd7/components/embedder_support/user_agent_utils.cc>
     - <https://github.com/mozilla-firefox/firefox/blob/5866b3015de8fc803012d8ab800d8c38df1ea5e8/netwerk/protocol/http/nsHttpHandler.cpp>
     */
-    Windows {
-        #[cfg_attr(
-            feature = "serde",
-            serde(
-                rename = "reported_platform_version",
-                skip_serializing_if = "Option::is_none"
-            )
-        )]
-        version: Option<(u16, u16, u16)>,
-    },
+    Windows { version: Option<(u16, u16, u16)> },
     /**
     Any other or unrecognized platform (e.g. Chromium's `"Fuchsia"`, non-browser
     clients such as `curl`, or omitted platform comments).
@@ -213,7 +156,16 @@ impl ReportedPlatform {
             Self::Linux | Self::Other => None,
         }
     }
+}
 
+#[cfg(feature = "serde")]
+impl Serialize for ReportedPlatform {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_str(self.as_str())
+    }
+}
+
+impl ReportedPlatform {
     pub(super) fn parse_segment(segment: &str, current: Option<Self>) -> Option<Self> {
         let mut words = segment.split_whitespace().peekable();
         while let Some(word) = words.next() {
