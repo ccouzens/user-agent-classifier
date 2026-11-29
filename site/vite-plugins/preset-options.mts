@@ -70,7 +70,7 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 			"facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
 		"LinkPresentation (Safari UA)":
 			"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_1) AppleWebKit/601.2.4 (KHTML, like Gecko) Version/9.0.1 Safari/601.2.4 facebookexternalhit/1.1 Facebot Twitterbot/1.0",
-		"LinkPresentation (GoogleMessages)":
+		GoogleMessages:
 			"GoogleMessages/20.2 facebookexternalhit/1.1 Facebot Twitterbot/1.0",
 		Pinterestbot:
 			"Mozilla/5.0 (compatible; Pinterestbot/1.0; +http://www.pinterest.com/bot.html)",

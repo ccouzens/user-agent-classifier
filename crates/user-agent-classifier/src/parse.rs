@@ -114,7 +114,13 @@ pub fn parse(ua: &str) -> Classification<'_> {
                     });
                 }
                 _ => {
-                    if name == "facebookexternalhit" {
+                    let parsed = parse_version_3(number);
+                    if name == "GoogleMessages" {
+                        bot_browser = Some(Browser {
+                            name,
+                            version: parsed,
+                        });
+                    } else if name == "facebookexternalhit" {
                         saw_facebookexternalhit = true;
                     } else if name == "Twitterbot" {
                         saw_twitterbot = true;
@@ -124,7 +130,7 @@ pub fn parse(ua: &str) -> Classification<'_> {
                     }
                     specific_browser = Some(Browser {
                         name,
-                        version: parse_version_3(number),
+                        version: parsed,
                     });
                 }
             },
@@ -209,48 +215,49 @@ pub fn parse(ua: &str) -> Classification<'_> {
 
     // Apple's iMessage / LinkPresentation sends a composite UA masquerading as
     // Facebook and Twitter crawlers so sites serve Open Graph metadata.
-    let browser = if saw_facebookexternalhit && saw_facebot && saw_twitterbot {
-        Some(Browser {
-            name: "LinkPresentation",
-            version: None,
-        })
-    } else {
-        bot_browser
-    }
-    .or(specific_browser)
-    .or_else(|| {
-        firefox.map(|v| Browser {
-            name: "Firefox",
-            version: Some(v),
-        })
-    })
-    .or_else(|| {
-        chrome.map(|v| Browser {
-            name: "Chrome",
-            version: Some(v),
-        })
-    })
-    .or_else(|| {
-        version
-            .filter(|_| has_safari)
-            .map(|(major, minor)| Browser {
-                name: "Safari",
-                version: Some((major, minor, 0)),
+    let browser =
+        if bot_browser.is_none() && saw_facebookexternalhit && saw_facebot && saw_twitterbot {
+            Some(Browser {
+                name: "LinkPresentation",
+                version: None,
             })
-    })
-    .or_else(|| {
-        (has_apple_webkit
-            && matches!(
-                reported_platform,
-                ReportedPlatform::IPhone { .. }
-                    | ReportedPlatform::IPad { .. }
-                    | ReportedPlatform::Macintosh { .. }
-            ))
-        .then_some(Browser {
-            name: "WKWebView",
-            version: None,
+        } else {
+            bot_browser
+        }
+        .or(specific_browser)
+        .or_else(|| {
+            firefox.map(|v| Browser {
+                name: "Firefox",
+                version: Some(v),
+            })
         })
-    });
+        .or_else(|| {
+            chrome.map(|v| Browser {
+                name: "Chrome",
+                version: Some(v),
+            })
+        })
+        .or_else(|| {
+            version
+                .filter(|_| has_safari)
+                .map(|(major, minor)| Browser {
+                    name: "Safari",
+                    version: Some((major, minor, 0)),
+                })
+        })
+        .or_else(|| {
+            (has_apple_webkit
+                && matches!(
+                    reported_platform,
+                    ReportedPlatform::IPhone { .. }
+                        | ReportedPlatform::IPad { .. }
+                        | ReportedPlatform::Macintosh { .. }
+                ))
+            .then_some(Browser {
+                name: "WKWebView",
+                version: None,
+            })
+        });
 
     let engine = if let Some(version) = ladybird {
         Engine::Ladybird { version }

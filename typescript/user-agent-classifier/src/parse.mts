@@ -125,7 +125,13 @@ export function parse(ua: string): Classification {
 						break;
 					}
 					default: {
-						if (name === "facebookexternalhit") {
+						const parsed = parseVersion3(number) ?? null;
+						if (name === "GoogleMessages") {
+							botBrowser = {
+								name,
+								version: parsed,
+							};
+						} else if (name === "facebookexternalhit") {
 							sawFacebookexternalhit = true;
 						} else if (name === "Twitterbot") {
 							sawTwitterbot = true;
@@ -135,7 +141,7 @@ export function parse(ua: string): Classification {
 						}
 						specificBrowser = {
 							name,
-							version: parseVersion3(number) ?? null,
+							version: parsed,
 						};
 						break;
 					}
@@ -231,7 +237,10 @@ export function parse(ua: string): Classification {
 	// Apple's iMessage / LinkPresentation sends a composite UA masquerading as
 	// Facebook and Twitter crawlers so sites serve Open Graph metadata.
 	let browser: Browser | null =
-		sawFacebookexternalhit && sawFacebot && sawTwitterbot
+		botBrowser === undefined &&
+		sawFacebookexternalhit &&
+		sawFacebot &&
+		sawTwitterbot
 			? { name: "LinkPresentation", version: null }
 			: (botBrowser ?? null);
 

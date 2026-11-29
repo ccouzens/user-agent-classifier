@@ -1505,8 +1505,8 @@
 			"name": "other"
 		},
 		"browser": {
-			"name": "LinkPresentation",
-			"version": null
+			"name": "GoogleMessages",
+			"version": [20, 2, 0]
 		}
 	},
 	{
