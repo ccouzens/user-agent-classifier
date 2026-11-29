@@ -294,7 +294,10 @@ pub fn parse(ua: &str) -> Classification<'_> {
 
 fn is_bot_name(name: &str) -> bool {
     name == "Chrome-Lighthouse"
+        || name == "WhatsApp"
         || name.starts_with("meta-")
+        || name.contains("bot-")
+        || name.contains("Bot-")
         || [
             "bot", "Bot", "spider", "Spider", "crawler", "Crawler", "proxy", "Proxy",
         ]

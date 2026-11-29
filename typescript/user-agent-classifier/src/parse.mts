@@ -310,7 +310,13 @@ const BOT_SUFFIXES = [
 ] as const;
 
 function isBotName(name: string): boolean {
-	if (name === "Chrome-Lighthouse" || name.startsWith("meta-")) {
+	if (
+		name === "Chrome-Lighthouse" ||
+		name === "WhatsApp" ||
+		name.startsWith("meta-") ||
+		name.includes("bot-") ||
+		name.includes("Bot-")
+	) {
 		return true;
 	}
 	for (const suffix of BOT_SUFFIXES) {

@@ -1267,5 +1267,258 @@
 			"name": "MSOffice",
 			"version": [16, 0, 0]
 		}
+	},
+	{
+		"user_agent": "AdsBot-Google (+http://www.google.com/adsbot.html)",
+		"is_bot": true,
+		"reported_platform": "Other",
+		"engine": {
+			"name": "other"
+		},
+		"browser": {
+			"name": "AdsBot-Google",
+			"version": null
+		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
+		"is_bot": true,
+		"reported_platform": "Windows",
+		"engine": {
+			"name": "blink",
+			"major": 145
+		},
+		"browser": {
+			"name": "meta-webindexer",
+			"version": [1, 1, 0]
+		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 (compatible; OAI-AdsBot/1.0; +https://openai.com/adsbot)",
+		"is_bot": true,
+		"reported_platform": "Linux",
+		"engine": {
+			"name": "blink",
+			"major": 134
+		},
+		"browser": {
+			"name": "OAI-AdsBot",
+			"version": [1, 0, 0]
+		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 (compatible; adidxbot/2.0; +http://www.bing.com/bingbot.htm)",
+		"is_bot": true,
+		"reported_platform": "Other",
+		"engine": {
+			"name": "other"
+		},
+		"browser": {
+			"name": "adidxbot",
+			"version": [2, 0, 0]
+		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.4; +https://openai.com/gptbot)",
+		"is_bot": true,
+		"reported_platform": "Other",
+		"engine": {
+			"name": "webkit",
+			"version": null
+		},
+		"browser": {
+			"name": "GPTBot",
+			"version": [1, 4, 0]
+		}
+	},
+	{
+		"user_agent": "WhatsApp/2.23.20.0",
+		"is_bot": true,
+		"reported_platform": "Other",
+		"engine": {
+			"name": "other"
+		},
+		"browser": {
+			"name": "WhatsApp",
+			"version": [2, 23, 20]
+		}
+	},
+	{
+		"user_agent": "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+		"is_bot": true,
+		"reported_platform": "Other",
+		"engine": {
+			"name": "other"
+		},
+		"browser": {
+			"name": "facebookexternalhit",
+			"version": [1, 1, 0]
+		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Mobile Safari/537.36 (compatible; Google-Read-Aloud; +https://support.google.com/webmasters/answer/1061943)",
+		"is_mobile": true,
+		"is_bot": true,
+		"reported_platform": "Android",
+		"engine": {
+			"name": "blink",
+			"major": 138
+		},
+		"browser": {
+			"name": "Google-Read-Aloud",
+			"version": null
+		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.80(0x18005043) NetType/WIFI Language/zh_CN",
+		"is_mobile": true,
+		"is_webview": true,
+		"reported_platform": "iPhone",
+		"engine": {
+			"name": "webkit",
+			"version": null
+		},
+		"browser": {
+			"name": "MicroMessenger",
+			"version": [8, 0, 80]
+		},
+		"reported_platform_version": [27, 2, 1]
+	},
+	{
+		"user_agent": "meta-externalads/1.1",
+		"is_bot": true,
+		"reported_platform": "Other",
+		"engine": {
+			"name": "other"
+		},
+		"browser": {
+			"name": "meta-externalads",
+			"version": [1, 1, 0]
+		}
+	},
+	{
+		"user_agent": "DuckDuckBot/1.1; (+http://duckduckgo.com/duckduckbot.html)",
+		"is_bot": true,
+		"reported_platform": "Other",
+		"engine": {
+			"name": "other"
+		},
+		"browser": {
+			"name": "DuckDuckBot",
+			"version": [1, 1, 0]
+		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
+		"is_bot": true,
+		"reported_platform": "Other",
+		"engine": {
+			"name": "other"
+		},
+		"browser": {
+			"name": "PerplexityBot",
+			"version": [1, 0, 0]
+		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.199 Mobile Safari/537.36 (compatible; Google-InspectionTool/1.0)",
+		"is_mobile": true,
+		"is_bot": true,
+		"reported_platform": "Android",
+		"engine": {
+			"name": "blink",
+			"major": 120
+		},
+		"browser": {
+			"name": "Google-InspectionTool",
+			"version": [1, 0, 0]
+		},
+		"reported_platform_version": [6, 0, 1]
+	},
+	{
+		"user_agent": "TelegramBot (like TwitterBot)",
+		"is_bot": true,
+		"reported_platform": "Other",
+		"engine": {
+			"name": "other"
+		},
+		"browser": {
+			"name": "TelegramBot",
+			"version": null
+		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot",
+		"is_bot": true,
+		"reported_platform": "Macintosh",
+		"engine": {
+			"name": "blink",
+			"major": 131
+		},
+		"browser": {
+			"name": "OAI-SearchBot",
+			"version": [1, 0, 0]
+		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 (compatible; Pinterestbot/1.0; +http://www.pinterest.com/bot.html)",
+		"is_bot": true,
+		"reported_platform": "Other",
+		"engine": {
+			"name": "other"
+		},
+		"browser": {
+			"name": "Pinterestbot",
+			"version": [1, 0, 0]
+		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)",
+		"is_bot": true,
+		"reported_platform": "Other",
+		"engine": {
+			"name": "webkit",
+			"version": null
+		},
+		"browser": {
+			"name": "ClaudeBot",
+			"version": [1, 0, 0]
+		}
+	},
+	{
+		"user_agent": "Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)",
+		"is_bot": true,
+		"reported_platform": "Other",
+		"engine": {
+			"name": "other"
+		},
+		"browser": {
+			"name": "Slackbot-LinkExpanding",
+			"version": [1, 0, 0]
+		}
+	},
+	{
+		"user_agent": "GoogleMessages/20.2 facebookexternalhit/1.1 Facebot Twitterbot/1.0",
+		"is_bot": true,
+		"reported_platform": "Other",
+		"engine": {
+			"name": "other"
+		},
+		"browser": {
+			"name": "LinkPresentation",
+			"version": null
+		}
+	},
+	{
+		"user_agent": "Googlebot-News",
+		"is_bot": true,
+		"reported_platform": "Other",
+		"engine": {
+			"name": "other"
+		},
+		"browser": {
+			"name": "Googlebot-News",
+			"version": null
+		}
 	}
 ]
