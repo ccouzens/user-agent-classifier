@@ -18,7 +18,7 @@ Browser Implementations & Documentation:
   - <https://github.com/WebKit/WebKit/blob/2ea5b33be7f0ffde238363fa949ca0eb33aa3565/Source/WebCore/platform/glib/UserAgentGLib.cpp>
 */
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Serialize), serde(tag = "reported_platform"))]
 pub enum ReportedPlatform {
     /**
     Android (`Android`).
@@ -35,7 +35,16 @@ pub enum ReportedPlatform {
     - <https://github.com/mozilla-firefox/firefox/blob/5866b3015de8fc803012d8ab800d8c38df1ea5e8/netwerk/protocol/http/nsHttpHandler.cpp>
     - <https://github.com/WebKit/WebKit/blob/2ea5b33be7f0ffde238363fa949ca0eb33aa3565/Source/WebCore/platform/glib/UserAgentGLib.cpp>
     */
-    Android,
+    Android {
+        #[cfg_attr(
+            feature = "serde",
+            serde(
+                rename = "reported_platform_version",
+                skip_serializing_if = "Option::is_none"
+            )
+        )]
+        version: Option<(u16, u16, u16)>,
+    },
     /**
     ChromeOS or GoogleBook OS (`CrOS`).
 
@@ -47,7 +56,16 @@ pub enum ReportedPlatform {
     - <https://chromium.googlesource.com/chromium/src/+/989bfb21678bad41c86612a54df922726246ecd7/components/embedder_support/user_agent_utils.cc>
     - <https://developer.chrome.com/docs/android/identify-googlebooks>
     */
-    CrOS,
+    CrOS {
+        #[cfg_attr(
+            feature = "serde",
+            serde(
+                rename = "reported_platform_version",
+                skip_serializing_if = "Option::is_none"
+            )
+        )]
+        version: Option<(u16, u16, u16)>,
+    },
     /**
     iPad in mobile mode (`iPad`).
 
@@ -61,7 +79,16 @@ pub enum ReportedPlatform {
     - <https://chromium.googlesource.com/chromium/src/+/989bfb21678bad41c86612a54df922726246ecd7/components/embedder_support/user_agent_utils.cc>
     */
     #[cfg_attr(feature = "serde", serde(rename = "iPad"))]
-    IPad,
+    IPad {
+        #[cfg_attr(
+            feature = "serde",
+            serde(
+                rename = "reported_platform_version",
+                skip_serializing_if = "Option::is_none"
+            )
+        )]
+        version: Option<(u16, u16, u16)>,
+    },
     /**
     iPhone or iPod touch (`iPhone`).
 
@@ -77,7 +104,16 @@ pub enum ReportedPlatform {
     - <https://github.com/mozilla-firefox/firefox/blob/5866b3015de8fc803012d8ab800d8c38df1ea5e8/netwerk/protocol/http/nsHttpHandler.cpp>
     */
     #[cfg_attr(feature = "serde", serde(rename = "iPhone"))]
-    IPhone,
+    IPhone {
+        #[cfg_attr(
+            feature = "serde",
+            serde(
+                rename = "reported_platform_version",
+                skip_serializing_if = "Option::is_none"
+            )
+        )]
+        version: Option<(u16, u16, u16)>,
+    },
     /**
     Linux, or Android in "Desktop site" / DeX mode (`Linux`).
 
@@ -113,7 +149,16 @@ pub enum ReportedPlatform {
     - <https://chromium.googlesource.com/chromium/src/+/989bfb21678bad41c86612a54df922726246ecd7/components/embedder_support/user_agent_utils.cc>
     - <https://github.com/mozilla-firefox/firefox/blob/5866b3015de8fc803012d8ab800d8c38df1ea5e8/netwerk/protocol/http/nsHttpHandler.cpp>
     */
-    Macintosh,
+    Macintosh {
+        #[cfg_attr(
+            feature = "serde",
+            serde(
+                rename = "reported_platform_version",
+                skip_serializing_if = "Option::is_none"
+            )
+        )]
+        version: Option<(u16, u16, u16)>,
+    },
     /**
     Windows, including Windows tablets and 2-in-1s (`Windows`).
 
@@ -126,7 +171,16 @@ pub enum ReportedPlatform {
     - <https://chromium.googlesource.com/chromium/src/+/989bfb21678bad41c86612a54df922726246ecd7/components/embedder_support/user_agent_utils.cc>
     - <https://github.com/mozilla-firefox/firefox/blob/5866b3015de8fc803012d8ab800d8c38df1ea5e8/netwerk/protocol/http/nsHttpHandler.cpp>
     */
-    Windows,
+    Windows {
+        #[cfg_attr(
+            feature = "serde",
+            serde(
+                rename = "reported_platform_version",
+                skip_serializing_if = "Option::is_none"
+            )
+        )]
+        version: Option<(u16, u16, u16)>,
+    },
     /**
     Any other or unrecognized platform (e.g. Chromium's `"Fuchsia"`, non-browser
     clients such as `curl`, or omitted platform comments).
@@ -137,29 +191,132 @@ pub enum ReportedPlatform {
 impl ReportedPlatform {
     pub const fn as_str(&self) -> &'static str {
         match self {
-            Self::Android => "Android",
-            Self::CrOS => "CrOS",
-            Self::IPad => "iPad",
-            Self::IPhone => "iPhone",
+            Self::Android { .. } => "Android",
+            Self::CrOS { .. } => "CrOS",
+            Self::IPad { .. } => "iPad",
+            Self::IPhone { .. } => "iPhone",
             Self::Linux => "Linux",
-            Self::Macintosh => "Macintosh",
-            Self::Windows => "Windows",
+            Self::Macintosh { .. } => "Macintosh",
+            Self::Windows { .. } => "Windows",
             Self::Other => "Other",
         }
     }
 
-    pub(super) fn from_token(token: &str) -> Option<Self> {
-        match token {
-            "iPhone" => Some(Self::IPhone),
-            "iPad" => Some(Self::IPad),
-            "Android" => Some(Self::Android),
-            "CrOS" => Some(Self::CrOS),
-            "Windows" => Some(Self::Windows),
-            "Macintosh" => Some(Self::Macintosh),
-            "Linux" => Some(Self::Linux),
-            _ => None,
+    pub const fn version(&self) -> Option<(u16, u16, u16)> {
+        match self {
+            Self::Android { version }
+            | Self::CrOS { version }
+            | Self::IPad { version }
+            | Self::IPhone { version }
+            | Self::Macintosh { version }
+            | Self::Windows { version } => *version,
+            Self::Linux | Self::Other => None,
         }
     }
+
+    pub(super) fn parse_segment(segment: &str, current: Option<Self>) -> Option<Self> {
+        let mut words = segment.split_whitespace().peekable();
+        while let Some(word) = words.next() {
+            match word {
+                "Android" if matches!(current, None | Some(Self::Linux)) => {
+                    let version = words.peek().and_then(|w| parse_platform_version(w));
+                    return Some(Self::Android { version });
+                }
+                "CrOS" if matches!(current, None | Some(Self::Linux)) => {
+                    let _arch = words.next();
+                    let version = words
+                        .next()
+                        .and_then(parse_platform_version)
+                        .filter(|&v| v != (14541, 0, 0));
+                    return Some(Self::CrOS { version });
+                }
+                "iPhone"
+                    if matches!(
+                        current,
+                        None | Some(Self::Linux | Self::IPhone { version: None })
+                    ) =>
+                {
+                    let version = if words.peek() == Some(&"OS") {
+                        words.next();
+                        words.next().and_then(parse_platform_version)
+                    } else {
+                        None
+                    };
+                    return Some(Self::IPhone { version });
+                }
+                "iPad"
+                    if matches!(
+                        current,
+                        None | Some(Self::Linux | Self::IPad { version: None })
+                    ) =>
+                {
+                    let version = if words.peek() == Some(&"OS") {
+                        words.next();
+                        words.next().and_then(parse_platform_version)
+                    } else {
+                        None
+                    };
+                    return Some(Self::IPad { version });
+                }
+                "CPU" if matches!(current, Some(Self::IPad { version: None })) => {
+                    if words.next() == Some("OS")
+                        && let Some(version) = words.next().and_then(parse_platform_version)
+                    {
+                        return Some(Self::IPad {
+                            version: Some(version),
+                        });
+                    }
+                }
+                "Mac" if matches!(current, Some(Self::Macintosh { version: None })) => {
+                    if words.next() == Some("OS")
+                        && words.next() == Some("X")
+                        && let Some(version) = words
+                            .next()
+                            .and_then(parse_platform_version)
+                            .filter(|&v| v != (10, 15, 7) && v != (10, 15, 0))
+                    {
+                        return Some(Self::Macintosh {
+                            version: Some(version),
+                        });
+                    }
+                }
+                "Windows" if matches!(current, None | Some(Self::Linux)) => {
+                    let version = if words.peek() == Some(&"NT") {
+                        words.next();
+                        words
+                            .next()
+                            .and_then(parse_platform_version)
+                            .filter(|&v| v != (10, 0, 0))
+                    } else {
+                        None
+                    };
+                    return Some(Self::Windows { version });
+                }
+                "Macintosh" if matches!(current, None | Some(Self::Linux)) => {
+                    return Some(Self::Macintosh { version: None });
+                }
+                "Linux" if current.is_none() => {
+                    return Some(Self::Linux);
+                }
+                _ => {}
+            }
+        }
+        None
+    }
+}
+
+fn parse_platform_version(version: &str) -> Option<(u16, u16, u16)> {
+    let mut parts = version.split(['.', '_']);
+    let major = super::parse::parse_leading_u16(parts.next()?)?;
+    let minor = parts
+        .next()
+        .and_then(super::parse::parse_leading_u16)
+        .unwrap_or(0);
+    let patch = parts
+        .next()
+        .and_then(super::parse::parse_leading_u16)
+        .unwrap_or(0);
+    Some((major, minor, patch))
 }
 
 #[cfg(test)]
@@ -168,13 +325,52 @@ mod tests {
 
     #[test]
     fn platform_helpers() {
-        assert_eq!(ReportedPlatform::Android.as_str(), "Android");
-        assert_eq!(ReportedPlatform::CrOS.as_str(), "CrOS");
+        assert_eq!(
+            ReportedPlatform::Android {
+                version: Some((10, 0, 0))
+            }
+            .as_str(),
+            "Android"
+        );
+        assert_eq!(
+            ReportedPlatform::Android {
+                version: Some((10, 0, 0))
+            }
+            .version(),
+            Some((10, 0, 0))
+        );
+        assert_eq!(ReportedPlatform::CrOS { version: None }.as_str(), "CrOS");
         assert_eq!(ReportedPlatform::Linux.as_str(), "Linux");
-        assert_eq!(ReportedPlatform::IPhone.as_str(), "iPhone");
-        assert_eq!(ReportedPlatform::IPad.as_str(), "iPad");
-        assert_eq!(ReportedPlatform::Macintosh.as_str(), "Macintosh");
-        assert_eq!(ReportedPlatform::Windows.as_str(), "Windows");
+        assert_eq!(ReportedPlatform::Linux.version(), None);
+        assert_eq!(
+            ReportedPlatform::IPhone {
+                version: Some((18, 0, 0))
+            }
+            .as_str(),
+            "iPhone"
+        );
+        assert_eq!(
+            ReportedPlatform::IPad {
+                version: Some((17, 4, 0))
+            }
+            .as_str(),
+            "iPad"
+        );
+        assert_eq!(
+            ReportedPlatform::Macintosh {
+                version: Some((10, 15, 7))
+            }
+            .as_str(),
+            "Macintosh"
+        );
+        assert_eq!(
+            ReportedPlatform::Windows {
+                version: Some((10, 0, 0))
+            }
+            .as_str(),
+            "Windows"
+        );
         assert_eq!(ReportedPlatform::Other.as_str(), "Other");
+        assert_eq!(ReportedPlatform::Other.version(), None);
     }
 }

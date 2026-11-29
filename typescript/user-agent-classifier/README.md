@@ -30,7 +30,7 @@ assert.deepEqual(parse(ua), {
 	is_mobile: true,
 	is_webview: false,
 	is_bot: false,
-	reported_platform: "iPhone",
+	reported_platform: { name: "iPhone", version: [27, 2, 0] },
 	engine: { name: "webkit", version: [27, 2] },
 	browser: { name: "Safari", version: [27, 2, 0] },
 });
@@ -54,11 +54,11 @@ over the 81 `User-Agent` strings in `parsed_user_agent_test_cases.json` using
 
 | Library                 | Mean Latency | p75 Latency |
 | ----------------------- | ------------ | ----------- |
-| `user-agent-classifier` | 170.80 µs    | 172.40 µs   |
-| `ua-parser-js (v1)`     | 1.98 ms      | 2.01 ms     |
-| `ua-parser-js (v2)`     | 4.44 ms      | 4.34 ms     |
-| `bowser`                | 992.81 µs    | 986.22 µs   |
-| `device-detector-js`    | 87.10 ms     | 86.18 ms    |
+| `user-agent-classifier` | 200.99 µs    | 213.38 µs   |
+| `ua-parser-js (v1)`     | 2.04 ms      | 2.09 ms     |
+| `ua-parser-js (v2)`     | 4.62 ms      | 4.61 ms     |
+| `bowser`                | 973.69 µs    | 972.13 µs   |
+| `device-detector-js`    | 83.81 ms     | 85.59 ms    |
 
 ## Links
 

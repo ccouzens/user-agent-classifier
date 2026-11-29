@@ -32,7 +32,7 @@ let parsed = parse(ua);
 assert!(parsed.is_mobile);
 assert!(!parsed.is_webview);
 assert!(!parsed.is_bot);
-assert_eq!(parsed.reported_platform, ReportedPlatform::IPhone);
+assert_eq!(parsed.reported_platform, ReportedPlatform::IPhone { version: Some((27, 2, 0)) });
 assert_eq!(parsed.engine, Engine::WebKit { version: Some((27, 2)) });
 assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some(("Safari", Some((27, 2, 0)))));
 ```
@@ -59,10 +59,10 @@ present on engine variants that carry them (`major` on `blink` and `gecko`,
 
 | Library                 | Median Latency | Throughput    | Heap Allocations         |
 | ----------------------- | -------------- | ------------- | ------------------------ |
-| `user-agent-classifier` | 29.41 µs       | 2.753 Mitem/s | 0 allocs (0 B)           |
-| `woothee`               | 82.26 µs       | 984.6 Kitem/s | 378 allocs (11.46 KB)    |
-| `user-agent-parser`     | 9.775 ms       | 8.286 Kitem/s | 224 allocs (13.53 KB)    |
-| `uaparser`              | 27.4 ms        | 2.955 Kitem/s | 16,343 allocs (1.107 MB) |
+| `user-agent-classifier` | 32.87 µs       | 2.463 Mitem/s | 0 allocs (0 B)           |
+| `woothee`               | 80.9 µs        | 1.001 Mitem/s | 378 allocs (11.46 KB)    |
+| `user-agent-parser`     | 10.02 ms       | 8.077 Kitem/s | 224 allocs (13.53 KB)    |
+| `uaparser`              | 27.74 ms       | 2.919 Kitem/s | 16,343 allocs (1.107 MB) |
 
 Median latency, throughput, and heap allocations reported by `divan`
 (`just bench`).

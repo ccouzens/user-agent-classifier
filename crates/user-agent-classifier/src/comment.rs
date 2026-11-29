@@ -26,6 +26,15 @@ pub(super) fn parse_comment(comment: &str) -> CommentInfo<'_> {
         match segment {
             "Mobile" => info.is_mobile = true,
             "wv" => info.is_webview = true,
+            "K" if matches!(
+                info.reported_platform,
+                Some(ReportedPlatform::Android {
+                    version: Some((10, 0, 0))
+                })
+            ) =>
+            {
+                info.reported_platform = Some(ReportedPlatform::Android { version: None });
+            }
             "compatible" => {
                 if let Some(&next) = segments.peek() {
                     if let Some(ver) = next.strip_prefix("MSIE ") {
@@ -82,12 +91,10 @@ pub(super) fn parse_comment(comment: &str) -> CommentInfo<'_> {
                 info.specific_browser = Some(browser);
             }
             _ => {
-                for word in segment.split_whitespace() {
-                    if let Some(platform) = ReportedPlatform::from_token(word)
-                        && matches!(info.reported_platform, None | Some(ReportedPlatform::Linux))
-                    {
-                        info.reported_platform = Some(platform);
-                    }
+                if let Some(platform) =
+                    ReportedPlatform::parse_segment(segment, info.reported_platform)
+                {
+                    info.reported_platform = Some(platform);
                 }
             }
         }
@@ -127,7 +134,9 @@ mod tests {
             parse_comment("Linux; Android 11; moto g(7) power Build/QPO30.52-29; wv"),
             CommentInfo {
                 is_webview: true,
-                reported_platform: Some(ReportedPlatform::Android),
+                reported_platform: Some(ReportedPlatform::Android {
+                    version: Some((11, 0, 0)),
+                }),
                 ..Default::default()
             }
         );
@@ -156,7 +165,7 @@ mod tests {
             ),
             CommentInfo {
                 trident: Some(7),
-                reported_platform: Some(ReportedPlatform::Windows),
+                reported_platform: Some(ReportedPlatform::Windows { version: None }),
                 specific_browser: Some(Browser {
                     name: "Microsoft Outlook",
                     version: Some((16, 0, 4266)),
@@ -172,7 +181,7 @@ mod tests {
             parse_comment("Macintosh; Intel Mac OS X 10_15_7; via ExampleProxy"),
             CommentInfo {
                 is_bot: true,
-                reported_platform: Some(ReportedPlatform::Macintosh),
+                reported_platform: Some(ReportedPlatform::Macintosh { version: None }),
                 bot_browser: Some(Browser {
                     name: "ExampleProxy",
                     version: None,
@@ -188,7 +197,9 @@ mod tests {
             parse_comment("iPhone; CPU iPhone OS 18_0 like Mac OS X; Mobile; MyApp build@1.2.3"),
             CommentInfo {
                 is_mobile: true,
-                reported_platform: Some(ReportedPlatform::IPhone),
+                reported_platform: Some(ReportedPlatform::IPhone {
+                    version: Some((18, 0, 0)),
+                }),
                 specific_browser: Some(Browser {
                     name: "MyApp",
                     version: Some((1, 2, 3)),
@@ -205,7 +216,7 @@ mod tests {
             CommentInfo {
                 is_bot: true,
                 trident: Some(7),
-                reported_platform: Some(ReportedPlatform::Windows),
+                reported_platform: Some(ReportedPlatform::Windows { version: None }),
                 bot_browser: Some(Browser {
                     name: "Windows",
                     version: None,

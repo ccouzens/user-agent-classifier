@@ -14,6 +14,7 @@ interface TestCase {
 	is_webview?: boolean;
 	is_bot?: boolean;
 	reported_platform: string;
+	reported_platform_version?: number[];
 	engine: { name: string; major?: number; version?: number[] | null };
 	browser: { name: string; version: number[] | null } | null;
 }
@@ -23,11 +24,18 @@ test("parsed_user_agent_test_cases.json", () => {
 
 	for (const c of cases as readonly TestCase[]) {
 		const actual = parse(c.user_agent);
+		const reportedPlatform =
+			c.reported_platform === "Linux" || c.reported_platform === "Other"
+				? { name: c.reported_platform }
+				: {
+						name: c.reported_platform,
+						version: c.reported_platform_version ?? null,
+					};
 		const expected = {
 			is_mobile: c.is_mobile ?? false,
 			is_webview: c.is_webview ?? false,
 			is_bot: c.is_bot ?? false,
-			reported_platform: c.reported_platform,
+			reported_platform: reportedPlatform,
 			engine: c.engine,
 			browser: c.browser,
 		} as Classification;

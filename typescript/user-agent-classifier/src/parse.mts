@@ -13,7 +13,7 @@ import { Tokenizer } from "./tokenizer.mts";
  * high-cardinality metric label without an allowlist or cap.
  */
 export function parse(ua: string): Classification {
-	let reportedPlatform: ReportedPlatform = "Other";
+	let reportedPlatform: ReportedPlatform = { name: "Other" };
 	let isMobile = false;
 	let isBot = false;
 	let sawWv = false;
@@ -39,6 +39,7 @@ export function parse(ua: string): Classification {
 				const info = parseComment(token.content, {
 					parseVersion,
 					parseVersion3,
+					parseLeadingU16,
 				});
 				isMobile ||= info.is_mobile;
 				sawWv ||= info.is_webview;
@@ -48,7 +49,8 @@ export function parse(ua: string): Classification {
 				}
 				if (
 					info.reported_platform !== undefined &&
-					(reportedPlatform === "Other" || reportedPlatform === "Linux")
+					(reportedPlatform.name === "Other" ||
+						reportedPlatform.name === "Linux")
 				) {
 					reportedPlatform = info.reported_platform;
 				}
@@ -236,9 +238,9 @@ export function parse(ua: string): Classification {
 	if (
 		browser === null &&
 		hasAppleWebKit &&
-		(reportedPlatform === "iPhone" ||
-			reportedPlatform === "iPad" ||
-			reportedPlatform === "Macintosh")
+		(reportedPlatform.name === "iPhone" ||
+			reportedPlatform.name === "iPad" ||
+			reportedPlatform.name === "Macintosh")
 	) {
 		browser = { name: "WKWebView", version: null };
 	}
@@ -262,16 +264,16 @@ export function parse(ua: string): Classification {
 
 	const isWebview =
 		!isBot &&
-		((reportedPlatform === "Android" &&
+		((reportedPlatform.name === "Android" &&
 			(sawWv ||
 				(engine.name === "blink" &&
 					version !== undefined &&
 					version[0] === 4 &&
 					version[1] === 0))) ||
 			(engine.name === "webkit" &&
-				(reportedPlatform === "iPhone" ||
-					reportedPlatform === "iPad" ||
-					reportedPlatform === "Macintosh") &&
+				(reportedPlatform.name === "iPhone" ||
+					reportedPlatform.name === "iPad" ||
+					reportedPlatform.name === "Macintosh") &&
 				browser?.name !== "Safari"));
 
 	return {
@@ -343,7 +345,7 @@ export function parseVersion3(raw: string): PatchVersion | undefined {
 	return [major, minor, patch];
 }
 
-function parseLeadingU16(s: string): number | undefined {
+export function parseLeadingU16(s: string): number | undefined {
 	let digitsEnd = 0;
 	while (digitsEnd < s.length) {
 		const code = s.charCodeAt(digitsEnd);

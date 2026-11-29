@@ -32,16 +32,16 @@ directly as Prometheus labels) from **unbounded** fields (`browser.name`,
 
 `ReportedPlatform::as_str()` has **8** possible values:
 
-| Variant                       | `as_str()` / Label Value |
-| :---------------------------- | :----------------------- |
-| `ReportedPlatform::Android`   | `"Android"`              |
-| `ReportedPlatform::CrOS`      | `"CrOS"`                 |
-| `ReportedPlatform::IPad`      | `"iPad"`                 |
-| `ReportedPlatform::IPhone`    | `"iPhone"`               |
-| `ReportedPlatform::Linux`     | `"Linux"`                |
-| `ReportedPlatform::Macintosh` | `"Macintosh"`            |
-| `ReportedPlatform::Windows`   | `"Windows"`              |
-| `ReportedPlatform::Other`     | `"Other"`                |
+| Variant                              | `as_str()` / Label Value |
+| :----------------------------------- | :----------------------- |
+| `ReportedPlatform::Android { .. }`   | `"Android"`              |
+| `ReportedPlatform::CrOS { .. }`      | `"CrOS"`                 |
+| `ReportedPlatform::IPad { .. }`      | `"iPad"`                 |
+| `ReportedPlatform::IPhone { .. }`    | `"iPhone"`               |
+| `ReportedPlatform::Linux`            | `"Linux"`                |
+| `ReportedPlatform::Macintosh { .. }` | `"Macintosh"`            |
+| `ReportedPlatform::Windows { .. }`   | `"Windows"`              |
+| `ReportedPlatform::Other`            | `"Other"`                |
 
 ### Boolean Flags (`is_bot`, `is_webview`, `is_mobile`)
 

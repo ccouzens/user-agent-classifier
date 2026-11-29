@@ -4,9 +4,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { parseComment } from "../src/comment.mts";
-import { parseVersion, parseVersion3 } from "../src/parse.mts";
+import { parseLeadingU16, parseVersion, parseVersion3 } from "../src/parse.mts";
 
-const parsers = { parseVersion, parseVersion3 };
+const parsers = { parseVersion, parseVersion3, parseLeadingU16 };
 
 test("android webview comment", () => {
 	assert.deepEqual(
@@ -19,7 +19,7 @@ test("android webview comment", () => {
 			is_webview: true,
 			is_bot: false,
 			trident: undefined,
-			reported_platform: "Android",
+			reported_platform: { name: "Android", version: [11, 0, 0] },
 			specific_browser: undefined,
 			bot_browser: undefined,
 		},
@@ -55,7 +55,7 @@ test("ie outlook comment", () => {
 			is_webview: false,
 			is_bot: false,
 			trident: 7,
-			reported_platform: "Windows",
+			reported_platform: { name: "Windows", version: null },
 			specific_browser: {
 				name: "Microsoft Outlook",
 				version: [16, 0, 4266],
@@ -76,7 +76,7 @@ test("via proxy comment", () => {
 			is_webview: false,
 			is_bot: true,
 			trident: undefined,
-			reported_platform: "Macintosh",
+			reported_platform: { name: "Macintosh", version: null },
 			specific_browser: undefined,
 			bot_browser: { name: "ExampleProxy", version: null },
 		},
@@ -94,7 +94,7 @@ test("comment at browser", () => {
 			is_webview: false,
 			is_bot: false,
 			trident: undefined,
-			reported_platform: "iPhone",
+			reported_platform: { name: "iPhone", version: [18, 0, 0] },
 			specific_browser: { name: "MyApp", version: [1, 2, 3] },
 			bot_browser: undefined,
 		},
@@ -109,7 +109,7 @@ test("compatible does not swallow next segment", () => {
 			is_webview: false,
 			is_bot: true,
 			trident: 7,
-			reported_platform: "Windows",
+			reported_platform: { name: "Windows", version: null },
 			specific_browser: undefined,
 			bot_browser: { name: "Windows", version: null },
 		},

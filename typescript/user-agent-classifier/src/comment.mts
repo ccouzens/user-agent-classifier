@@ -1,8 +1,8 @@
 import type { Browser } from "./browser.mts";
 import type { MinorVersion, PatchVersion } from "./engine.mts";
 import {
+	parsePlatformSegment,
 	type ReportedPlatform,
-	reportedPlatformFromToken,
 } from "./reported_platform.mts";
 
 export interface CommentInfo {
@@ -18,11 +18,12 @@ export interface CommentInfo {
 export interface CommentParsers {
 	readonly parseVersion: (raw: string) => MinorVersion | undefined;
 	readonly parseVersion3: (raw: string) => PatchVersion | undefined;
+	readonly parseLeadingU16: (s: string) => number | undefined;
 }
 
 export function parseComment(
 	comment: string,
-	{ parseVersion, parseVersion3 }: CommentParsers,
+	{ parseVersion, parseVersion3, parseLeadingU16 }: CommentParsers,
 ): CommentInfo {
 	let isMobile = false;
 	let isWebview = false;
@@ -48,6 +49,15 @@ export function parseComment(
 			isMobile = true;
 		} else if (segment === "wv") {
 			isWebview = true;
+		} else if (
+			segment === "K" &&
+			reportedPlatform?.name === "Android" &&
+			reportedPlatform.version !== null &&
+			reportedPlatform.version[0] === 10 &&
+			reportedPlatform.version[1] === 0 &&
+			reportedPlatform.version[2] === 0
+		) {
+			reportedPlatform = { name: "Android", version: null };
 		} else if (segment === "compatible") {
 			const next = segments[i + 1];
 			if (next !== undefined) {
@@ -105,14 +115,13 @@ export function parseComment(
 			if (atBrowser !== undefined) {
 				specificBrowser = atBrowser;
 			} else {
-				for (const word of splitWhitespace(segment)) {
-					const platform = reportedPlatformFromToken(word);
-					if (
-						platform !== undefined &&
-						(reportedPlatform === undefined || reportedPlatform === "Linux")
-					) {
-						reportedPlatform = platform;
-					}
+				const platform = parsePlatformSegment(
+					segment,
+					reportedPlatform,
+					parseLeadingU16,
+				);
+				if (platform !== undefined) {
+					reportedPlatform = platform;
 				}
 			}
 		}
@@ -194,25 +203,6 @@ function hasWhitespace(s: string): boolean {
 		}
 	}
 	return false;
-}
-
-function splitWhitespace(s: string): string[] {
-	const words: string[] = [];
-	let start = -1;
-	for (let i = 0; i < s.length; i++) {
-		if (isWhitespaceCode(s.charCodeAt(i))) {
-			if (start !== -1) {
-				words.push(s.slice(start, i));
-				start = -1;
-			}
-		} else if (start === -1) {
-			start = i;
-		}
-	}
-	if (start !== -1) {
-		words.push(s.slice(start));
-	}
-	return words;
 }
 
 function firstWhitespaceWord(s: string): string | undefined {

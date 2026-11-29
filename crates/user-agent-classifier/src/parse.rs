@@ -23,7 +23,7 @@ let parsed = parse(ua);
 assert!(parsed.is_mobile);
 assert!(!parsed.is_webview);
 assert!(!parsed.is_bot);
-assert_eq!(parsed.reported_platform, ReportedPlatform::IPhone);
+assert_eq!(parsed.reported_platform, ReportedPlatform::IPhone { version: Some((27, 2, 0)) });
 assert_eq!(parsed.engine, Engine::WebKit { version: Some((27, 2)) });
 assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some(("Safari", Some((27, 2, 0)))));
 ```
@@ -236,7 +236,9 @@ pub fn parse(ua: &str) -> Classification<'_> {
         (has_apple_webkit
             && matches!(
                 reported_platform,
-                ReportedPlatform::IPhone | ReportedPlatform::IPad | ReportedPlatform::Macintosh
+                ReportedPlatform::IPhone { .. }
+                    | ReportedPlatform::IPad { .. }
+                    | ReportedPlatform::Macintosh { .. }
             ))
         .then_some(Browser {
             name: "WKWebView",
@@ -261,12 +263,14 @@ pub fn parse(ua: &str) -> Classification<'_> {
     };
 
     let is_webview = !is_bot
-        && ((reported_platform == ReportedPlatform::Android
+        && ((matches!(reported_platform, ReportedPlatform::Android { .. })
             && (saw_wv || (matches!(engine, Engine::Blink { .. }) && version == Some((4, 0)))))
             || (matches!(engine, Engine::WebKit { .. })
                 && matches!(
                     reported_platform,
-                    ReportedPlatform::IPhone | ReportedPlatform::IPad | ReportedPlatform::Macintosh
+                    ReportedPlatform::IPhone { .. }
+                        | ReportedPlatform::IPad { .. }
+                        | ReportedPlatform::Macintosh { .. }
                 )
                 && !browser.is_some_and(|b| b.name == "Safari")));
 
@@ -307,7 +311,7 @@ pub(super) fn parse_version_3(version: &str) -> Option<(u16, u16, u16)> {
     Some((major, minor, patch))
 }
 
-fn parse_leading_u16(s: &str) -> Option<u16> {
+pub(super) fn parse_leading_u16(s: &str) -> Option<u16> {
     let digits_end = s
         .bytes()
         .position(|b| !b.is_ascii_digit())

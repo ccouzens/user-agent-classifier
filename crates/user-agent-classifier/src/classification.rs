@@ -37,6 +37,7 @@ pub struct Classification<'a> {
     */
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "core::ops::Not::not"))]
     pub is_bot: bool,
+    #[cfg_attr(feature = "serde", serde(flatten))]
     pub reported_platform: ReportedPlatform,
     pub engine: Engine,
     pub browser: Option<Browser<'a>>,
