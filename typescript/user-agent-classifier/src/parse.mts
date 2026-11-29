@@ -322,6 +322,7 @@ function isBotName(name: string): boolean {
 	if (
 		name === "Chrome-Lighthouse" ||
 		name === "WhatsApp" ||
+		name === "curl" ||
 		name.startsWith("meta-") ||
 		name.includes("bot-") ||
 		name.includes("Bot-")
