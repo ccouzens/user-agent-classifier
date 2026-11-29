@@ -20,6 +20,12 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 			"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/140.0.0.0 Mobile/15E148 Safari/604.1",
 		"Samsung Internet":
 			"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/28.0 Chrome/130.0.0.0 Mobile Safari/537.36",
+		"Yandex Browser (Android)":
+			"Mozilla/5.0 (Linux; arm_64; Android 16; 2406APNFAG) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.8037.130 YaBrowser/26.11.1.130.00 Mobile Safari/537.36",
+		"Huawei Browser (Android)":
+			"Mozilla/5.0 (Linux; Android 10; JNY-LX1; HMSCore 6.16.4.372) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.6834.79 HuaweiBrowser/17.0.7.302 Mobile Safari/537.36",
+		"Huawei Browser (HarmonyOS)":
+			"Mozilla/5.0 (Linux; Android 12; HarmonyOS; LRT-W09; HMSCore 6.16.4.372; GMSCore 0.3.18.252432) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.6834.79 HuaweiBrowser/17.9.2.301 Safari/537.36",
 	},
 	"WebViews & In-App Browsers": {
 		"Android WebView (wv)":
@@ -30,6 +36,18 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 			"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/22H20 [FBAN/FBIOS;FBAV/500.0.0.0.0;FBBV/123456789;FBDV/iPhone17,1;FBMD/iPhone;FBSN/iOS;FBSV/18.7;FBSS/3;FBID/phone;FBLC/en_US;FBOP/5]",
 		"WeChat In-App (iPhone)":
 			"Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.80(0x18005043) NetType/WIFI Language/zh_CN",
+		"TikTok In-App (iPhone)":
+			"Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Safari/604.1 musical_ly_47.6.0 BytedanceWebview/d8a21c6",
+		"TikTok / Douyin In-App (Android)":
+			"Mozilla/5.0 (Linux; Android 10; HD1900 Build/QKQ1.190716.003; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/75.0.3770.156 Mobile Safari/537.36 aweme_230400 JsSdk/1.0 NetType/WIFI AppName/aweme app_version/23.4.0 ByteLocale/zh-CN Region/CN AppSkin/white AppTheme/light BytedanceWebview/d8a21c6 WebView/075113004008",
+		"Threads / Barcelona In-App (iPhone)":
+			"Mozilla/5.0 (iPhone; CPU iPhone OS 26_5_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/23F84 Barcelona 457.0.0.35.70 (iPhone12,1; iOS 26_5_2; en_US; en-US; scale=2.00; 828x1792; IABMV/1; 1120612652)",
+		"Threads / Barcelona In-App (Android)":
+			"Mozilla/5.0 (Linux; Android 16; SM-S938B Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.8103.50 Mobile Safari/537.36 Barcelona 457.0.0.57.74 Android (36/16; 450dpi; 1080x2340; samsung; SM-S938B; pa3q; qcom; en_US; 1122312669)",
+		"Pinterest In-App (Android)":
+			"Mozilla/5.0 (Linux; Android 15; 23124RA7EO Build/AQ3A.240829.003; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.8103.50 Mobile Safari/537.36 [Pinterest/Android]",
+		"Line In-App (iPhone)":
+			"Mozilla/5.0 (iPhone; CPU iPhone OS 15_8_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Safari Line/14.6.3",
 	},
 	"Bots & Crawlers": {
 		HeadlessChrome:
@@ -78,6 +96,22 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 			"Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)",
 		TelegramBot: "TelegramBot (like TwitterBot)",
 		WhatsApp: "WhatsApp/2.23.20.0",
+		Bytespider:
+			"Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider; spider-feedback@bytedance.com)",
+		Amazonbot:
+			"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot) Chrome/119.0.6045.214 Safari/537.36",
+		"GoogleOther (Mobile)":
+			"Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.8103.78 Mobile Safari/537.36 (compatible; GoogleOther)",
+		GoogleOther: "GoogleOther",
+		Discordbot:
+			"Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)",
+		LinkedInBot:
+			"LinkedInBot/1.0 (compatible; Mozilla/5.0; Apache-HttpClient +http://www.linkedin.com)",
+		Twitterbot: "Twitterbot/1.0",
+		"python-requests": "python-requests/2.32.3",
+		"python-urllib3": "python-urllib3/2.8.0",
+		"Go-http-client": "Go-http-client/2.0",
+		"node-fetch": "node-fetch",
 		curl: "curl/8.7.1",
 	},
 	"Email Clients": {

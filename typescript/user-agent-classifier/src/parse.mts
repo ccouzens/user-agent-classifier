@@ -77,6 +77,7 @@ export function parse(ua: string): Classification {
 					case "Electron":
 					case "CFNetwork":
 					case "Darwin":
+					case "WebView":
 						break;
 					case "Gecko":
 						hasGecko = true;
@@ -180,6 +181,11 @@ export function parse(ua: string): Classification {
 								isBot = true;
 							}
 							specificBrowser = { name, version: ver };
+						} else if (
+							name.length > 0 &&
+							(val === "Android" || val === "iOS")
+						) {
+							specificBrowser = { name, version: null };
 						}
 					}
 				}
@@ -216,6 +222,8 @@ export function parse(ua: string): Classification {
 					default: {
 						if (word === "Facebot") {
 							sawFacebot = true;
+						} else if (word.startsWith("BytedanceWebview/")) {
+							specificBrowser = { name: "BytedanceWebview", version: null };
 						}
 						if (
 							specificBrowser === undefined &&
@@ -323,7 +331,11 @@ function isBotName(name: string): boolean {
 		name === "Chrome-Lighthouse" ||
 		name === "WhatsApp" ||
 		name === "curl" ||
+		name === "GoogleOther" ||
+		name === "Go-http-client" ||
+		name === "node-fetch" ||
 		name.startsWith("meta-") ||
+		name.startsWith("python-") ||
 		name.includes("bot-") ||
 		name.includes("Bot-")
 	) {

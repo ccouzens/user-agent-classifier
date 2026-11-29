@@ -51,7 +51,9 @@ pub(super) fn parse_comment(comment: &str) -> CommentInfo<'_> {
                     } else if next == "ms-office" {
                     } else {
                         info.is_bot = true;
-                        if let Some(browser) = parse_comment_browser(next) {
+                        if let Some(browser) = parse_comment_browser(next)
+                            && browser.name != "Mozilla"
+                        {
                             info.bot_browser = Some(browser);
                         }
                     }

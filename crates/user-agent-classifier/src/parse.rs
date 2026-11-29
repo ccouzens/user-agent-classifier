@@ -80,7 +80,8 @@ pub fn parse(ua: &str) -> Classification<'_> {
                 }
             }
             UaToken::NameSepNumber { name, number } => match name {
-                "Mozilla" | "FBNV" | "NW" | "NV" | "Electron" | "CFNetwork" | "Darwin" => {}
+                "Mozilla" | "FBNV" | "NW" | "NV" | "Electron" | "CFNetwork" | "Darwin"
+                | "WebView" => {}
                 "Gecko" => has_gecko = true,
                 "AppleWebKit" => has_apple_webkit = true,
                 "Mobile" => is_mobile = true,
@@ -158,15 +159,21 @@ pub fn parse(ua: &str) -> Classification<'_> {
                 } else if !content.contains(';')
                     && let Some((name, val)) = content.split_once('/')
                     && !name.is_empty()
-                    && let Some(ver) = parse_version_3(val)
                 {
-                    if is_bot_name(name) {
-                        is_bot = true;
+                    if let Some(ver) = parse_version_3(val) {
+                        if is_bot_name(name) {
+                            is_bot = true;
+                        }
+                        specific_browser = Some(Browser {
+                            name,
+                            version: Some(ver),
+                        });
+                    } else if matches!(val, "Android" | "iOS") {
+                        specific_browser = Some(Browser {
+                            name,
+                            version: None,
+                        });
                     }
-                    specific_browser = Some(Browser {
-                        name,
-                        version: Some(ver),
-                    });
                 }
             }
             UaToken::Other("Mobile") => is_mobile = true,
@@ -195,6 +202,11 @@ pub fn parse(ua: &str) -> Classification<'_> {
             UaToken::Other(word) => {
                 if word == "Facebot" {
                     saw_facebot = true;
+                } else if word.starts_with("BytedanceWebview/") {
+                    specific_browser = Some(Browser {
+                        name: "BytedanceWebview",
+                        version: None,
+                    });
                 }
                 if specific_browser.is_none()
                     && word
@@ -300,8 +312,11 @@ pub fn parse(ua: &str) -> Classification<'_> {
 }
 
 fn is_bot_name(name: &str) -> bool {
-    matches!(name, "Chrome-Lighthouse" | "WhatsApp" | "curl")
-        || name.starts_with("meta-")
+    matches!(
+        name,
+        "Chrome-Lighthouse" | "WhatsApp" | "curl" | "GoogleOther" | "Go-http-client" | "node-fetch"
+    ) || name.starts_with("meta-")
+        || name.starts_with("python-")
         || name.contains("bot-")
         || name.contains("Bot-")
         || [

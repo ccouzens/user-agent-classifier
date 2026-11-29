@@ -77,7 +77,7 @@ export function parseComment(
 				} else {
 					isBot = true;
 					const browser = parseCommentBrowser(next, parseVersion3);
-					if (browser !== undefined) {
+					if (browser !== undefined && browser.name !== "Mozilla") {
 						botBrowser = browser;
 					}
 				}
