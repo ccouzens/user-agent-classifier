@@ -22,6 +22,10 @@ See [parsed_user_agent_test_cases.json](parsed_user_agent_test_cases.json) for a
 shared set of examples illustrating how various browser, WebView, and bot
 `User-Agent` strings are parsed.
 
+See [ROBOT_COMPARISON.md](ROBOT_COMPARISON.md) for a machine-generated
+comparison of Rust and TypeScript `User-Agent` libraries (fields returned,
+accuracy across traffic categories, and performance).
+
 ## Why `reported_platform`?
 
 The platform field is named `reported_platform` because modern browsers
