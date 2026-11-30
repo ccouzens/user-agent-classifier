@@ -26,6 +26,10 @@ See [ROBOT_COMPARISON.md](ROBOT_COMPARISON.md) for a machine-generated
 comparison of Rust and TypeScript `User-Agent` libraries (fields returned,
 accuracy across traffic categories, and performance).
 
+See [out-of-scope-user-agents.md](out-of-scope-user-agents.md) for `User-Agent`
+strings considered out of scope (such as legacy devices left behind by the HTTPS
+requirements of the modern web).
+
 ## Why `reported_platform`?
 
 The platform field is named `reported_platform` because modern browsers
