@@ -15,7 +15,7 @@ for using the classified fields as Prometheus metric labels (bounded values,
 browser allowlisting, and engine version bucketing).
 
 See
-[ROBOT_COMPARISON.md](https://github.com/ccouzens/user-agent-classifier/blob/main/ROBOT_COMPARISON.md)
+[robot-comparison.md](https://github.com/ccouzens/user-agent-classifier/blob/main/robot-comparison.md)
 for a machine-generated comparison of Rust and TypeScript `User-Agent` libraries
 (fields returned, accuracy across traffic categories, and performance).
 
