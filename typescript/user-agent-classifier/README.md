@@ -13,6 +13,21 @@ See
 for using the classified fields as Prometheus metric labels (bounded values,
 browser allowlisting, and engine version bucketing).
 
+See
+[ROBOT_COMPARISON.md](https://github.com/ccouzens/user-agent-classifier/blob/main/ROBOT_COMPARISON.md)
+for a machine-generated comparison of Rust and TypeScript `User-Agent` libraries
+(fields returned, accuracy across traffic categories, and performance).
+
+See
+[out-of-scope-user-agents.md](https://github.com/ccouzens/user-agent-classifier/blob/main/out-of-scope-user-agents.md)
+for `User-Agent` strings considered out of scope (such as legacy devices left
+behind by the HTTPS requirements of the modern web).
+
+See
+[user-agent-accuracy.md](https://github.com/ccouzens/user-agent-classifier/blob/main/user-agent-accuracy.md)
+for why `User-Agent` strings are often frozen or spoofed (and why the platform
+field is named `reported_platform`).
+
 ## Usage
 
 ```bash
@@ -49,7 +64,7 @@ assert.deepEqual(parse(ua), {
 
 `typescript/benchmarks` compares `user-agent-classifier` against
 `ua-parser-js (v1)`, `ua-parser-js (v2)`, `bowser`, and `device-detector-js`
-over the 96 `User-Agent` strings in `parsed_user_agent_test_cases.json` using
+over the `User-Agent` strings in `parsed_user_agent_test_cases.json` using
 `mitata` (`just bench-ts`):
 
 | Library                 | Mean Latency | p75 Latency |
@@ -62,4 +77,6 @@ over the 96 `User-Agent` strings in `parsed_user_agent_test_cases.json` using
 
 ## Links
 
-[GitHub](https://github.com/ccouzens/user-agent-classifier)
+- [Live classifier & benchmarks](https://ccouzens.github.io/user-agent-classifier/)
+- [TypeScript package on npm](https://www.npmjs.com/package/user-agent-classifier)
+- [GitHub](https://github.com/ccouzens/user-agent-classifier)

@@ -14,6 +14,21 @@ See
 for using the classified fields as Prometheus metric labels (bounded values,
 browser allowlisting, and engine version bucketing).
 
+See
+[ROBOT_COMPARISON.md](https://github.com/ccouzens/user-agent-classifier/blob/main/ROBOT_COMPARISON.md)
+for a machine-generated comparison of Rust and TypeScript `User-Agent` libraries
+(fields returned, accuracy across traffic categories, and performance).
+
+See
+[out-of-scope-user-agents.md](https://github.com/ccouzens/user-agent-classifier/blob/main/out-of-scope-user-agents.md)
+for `User-Agent` strings considered out of scope (such as legacy devices left
+behind by the HTTPS requirements of the modern web).
+
+See
+[user-agent-accuracy.md](https://github.com/ccouzens/user-agent-classifier/blob/main/user-agent-accuracy.md)
+for why `User-Agent` strings are often frozen or spoofed (and why the platform
+field is named `reported_platform`).
+
 API documentation is available on
 [docs.rs](https://docs.rs/user-agent-classifier).
 
@@ -42,8 +57,7 @@ See
 for a set of examples illustrating how various browser, WebView, and bot
 `User-Agent` strings are parsed. In the JSON output, `is_mobile`, `is_webview`,
 and `is_bot` are omitted when `false`, and engine version fields are only
-present on engine variants that carry them (`major` on `blink` and `gecko`,
-`version` on `webkit`, and none on `other`).
+present on engine variants that carry them.
 
 ### Cargo features
 
@@ -53,24 +67,22 @@ present on engine variants that carry them (`major` on `blink` and `gecko`,
 
 ## Benchmarks
 
-`crates/benchmarks` compares `user-agent-classifier` against `woothee`,
-`user-agent-parser`, and `uaparser` over the `User-Agent` strings in
+`crates/benchmarks` compares `user-agent-classifier` against `woothee` and
+`user-agent-parser` over the `User-Agent` strings in
 `parsed_user_agent_test_cases.json`:
 
-| Library                 | Median Latency | Throughput    | Heap Allocations         |
-| ----------------------- | -------------- | ------------- | ------------------------ |
-| `user-agent-classifier` | 35.9 µs        | 2.673 Mitem/s | 0 allocs (0 B)           |
-| `woothee`               | 98 µs          | 979.5 Kitem/s | 443 allocs (13.55 KB)    |
-| `user-agent-parser`     | 11.54 ms       | 8.318 Kitem/s | 254 allocs (14.92 KB)    |
-| `uaparser`              | 30.78 ms       | 3.118 Kitem/s | 20,386 allocs (1.388 MB) |
+| Library                 | Median Latency | Throughput    | Heap Allocations      |
+| ----------------------- | -------------- | ------------- | --------------------- |
+| `user-agent-classifier` | 35.9 µs        | 2.673 Mitem/s | 0 allocs (0 B)        |
+| `woothee`               | 98 µs          | 979.5 Kitem/s | 443 allocs (13.55 KB) |
+| `user-agent-parser`     | 11.54 ms       | 8.318 Kitem/s | 254 allocs (14.92 KB) |
 
 Median latency, throughput, and heap allocations reported by `divan`
 (`just bench-rust`).
 
 ## Links
 
-[crates.io](https://crates.io/crates/user-agent-classifier)
-
-[DOCS.RS](https://docs.rs/user-agent-classifier/latest/user_agent_classifier/)
-
-[GitHub](https://github.com/ccouzens/user-agent-classifier)
+- [Live classifier & benchmarks](https://ccouzens.github.io/user-agent-classifier/)
+- [Rust crate on crates.io](https://crates.io/crates/user-agent-classifier)
+- [Rust docs on docs.rs](https://docs.rs/user-agent-classifier/latest/user_agent_classifier/)
+- [GitHub](https://github.com/ccouzens/user-agent-classifier)
