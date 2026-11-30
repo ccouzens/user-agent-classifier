@@ -30,136 +30,138 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 	"WebViews & In-App Browsers": {
 		"Android WebView (wv)":
 			"Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.0.0 Mobile Safari/537.36",
-		"Instagram In-App (iPhone)":
-			"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/22H20 Instagram 400.0.0.0 (iPhone17,1; iOS 18_7; en_US; en; scale=3.00; 1206x2622; 123456789)",
 		"Facebook In-App (iPhone)":
 			"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/22H20 [FBAN/FBIOS;FBAV/500.0.0.0.0;FBBV/123456789;FBDV/iPhone17,1;FBMD/iPhone;FBSN/iOS;FBSV/18.7;FBSS/3;FBID/phone;FBLC/en_US;FBOP/5]",
-		"WeChat In-App (iPhone)":
-			"Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.80(0x18005043) NetType/WIFI Language/zh_CN",
-		"TikTok In-App (iPhone)":
-			"Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Safari/604.1 musical_ly_47.6.0 BytedanceWebview/d8a21c6",
-		"TikTok / Douyin In-App (Android)":
-			"Mozilla/5.0 (Linux; Android 10; HD1900 Build/QKQ1.190716.003; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/75.0.3770.156 Mobile Safari/537.36 aweme_230400 JsSdk/1.0 NetType/WIFI AppName/aweme app_version/23.4.0 ByteLocale/zh-CN Region/CN AppSkin/white AppTheme/light BytedanceWebview/d8a21c6 WebView/075113004008",
-		"Threads / Barcelona In-App (iPhone)":
-			"Mozilla/5.0 (iPhone; CPU iPhone OS 26_5_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/23F84 Barcelona 457.0.0.35.70 (iPhone12,1; iOS 26_5_2; en_US; en-US; scale=2.00; 828x1792; IABMV/1; 1120612652)",
-		"Threads / Barcelona In-App (Android)":
-			"Mozilla/5.0 (Linux; Android 16; SM-S938B Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.8103.50 Mobile Safari/537.36 Barcelona 457.0.0.57.74 Android (36/16; 450dpi; 1080x2340; samsung; SM-S938B; pa3q; qcom; en_US; 1122312669)",
-		"Pinterest In-App (Android)":
-			"Mozilla/5.0 (Linux; Android 15; 23124RA7EO Build/AQ3A.240829.003; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.8103.50 Mobile Safari/537.36 [Pinterest/Android]",
+		"Instagram In-App (iPhone)":
+			"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/22H20 Instagram 400.0.0.0 (iPhone17,1; iOS 18_7; en_US; en; scale=3.00; 1206x2622; 123456789)",
 		"Line In-App (iPhone)":
 			"Mozilla/5.0 (iPhone; CPU iPhone OS 15_8_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Safari Line/14.6.3",
-	},
-	"Bots & Crawlers": {
-		HeadlessChrome:
-			"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
-		Googlebot:
-			"Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
-		"Googlebot (Mobile, Chrome 157)":
-			"Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.8103.78 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
-		"Googlebot-News": "Googlebot-News",
-		"AdsBot-Google": "AdsBot-Google (+http://www.google.com/adsbot.html)",
-		"AdsBot-Google-Mobile":
-			"Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.8103.78 Mobile Safari/537.36 (compatible; AdsBot-Google-Mobile; +http://www.google.com/mobile/adsbot.html)",
-		"Google-InspectionTool":
-			"Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.199 Mobile Safari/537.36 (compatible; Google-InspectionTool/1.0)",
-		"Google-Read-Aloud":
-			"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Mobile Safari/537.36 (compatible; Google-Read-Aloud; +https://support.google.com/webmasters/answer/1061943)",
-		bingbot:
-			"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/116.0.1938.76 Safari/537.36",
-		adidxbot:
-			"Mozilla/5.0 (compatible; adidxbot/2.0; +http://www.bing.com/bingbot.htm)",
-		Applebot:
-			"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)",
-		DuckDuckBot: "DuckDuckBot/1.1; (+http://duckduckgo.com/duckduckbot.html)",
-		"GPTBot (1.4)":
-			"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.4; +https://openai.com/gptbot)",
-		"OAI-SearchBot":
-			"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot",
-		"OAI-AdsBot":
-			"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 (compatible; OAI-AdsBot/1.0; +https://openai.com/adsbot)",
-		ClaudeBot:
-			"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)",
-		PerplexityBot:
-			"Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
-		"meta-webindexer":
-			"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-		"meta-externalads": "meta-externalads/1.1",
-		facebookexternalhit:
-			"facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
-		"LinkPresentation (Safari UA)":
-			"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_1) AppleWebKit/601.2.4 (KHTML, like Gecko) Version/9.0.1 Safari/601.2.4 facebookexternalhit/1.1 Facebot Twitterbot/1.0",
-		GoogleMessages:
-			"GoogleMessages/20.2 facebookexternalhit/1.1 Facebot Twitterbot/1.0",
-		Pinterestbot:
-			"Mozilla/5.0 (compatible; Pinterestbot/1.0; +http://www.pinterest.com/bot.html)",
-		"Slackbot-LinkExpanding":
-			"Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)",
-		TelegramBot: "TelegramBot (like TwitterBot)",
-		WhatsApp: "WhatsApp/2.23.20.0",
-		Bytespider:
-			"Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider; spider-feedback@bytedance.com)",
-		Amazonbot:
-			"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot) Chrome/119.0.6045.214 Safari/537.36",
-		"GoogleOther (Mobile)":
-			"Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.8103.78 Mobile Safari/537.36 (compatible; GoogleOther)",
-		GoogleOther: "GoogleOther",
-		Discordbot:
-			"Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)",
-		LinkedInBot:
-			"LinkedInBot/1.0 (compatible; Mozilla/5.0; Apache-HttpClient +http://www.linkedin.com)",
-		Twitterbot: "Twitterbot/1.0",
-		"python-requests": "python-requests/2.32.3",
-		"python-urllib3": "python-urllib3/2.8.0",
-		"Go-http-client": "Go-http-client/2.0",
-		"node-fetch": "node-fetch",
-		curl: "curl/8.7.1",
+		"Pinterest In-App (Android)":
+			"Mozilla/5.0 (Linux; Android 15; 23124RA7EO Build/AQ3A.240829.003; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.8103.50 Mobile Safari/537.36 [Pinterest/Android]",
+		"Threads / Barcelona In-App (Android)":
+			"Mozilla/5.0 (Linux; Android 16; SM-S938B Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.8103.50 Mobile Safari/537.36 Barcelona 457.0.0.57.74 Android (36/16; 450dpi; 1080x2340; samsung; SM-S938B; pa3q; qcom; en_US; 1122312669)",
+		"Threads / Barcelona In-App (iPhone)":
+			"Mozilla/5.0 (iPhone; CPU iPhone OS 26_5_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/23F84 Barcelona 457.0.0.35.70 (iPhone12,1; iOS 26_5_2; en_US; en-US; scale=2.00; 828x1792; IABMV/1; 1120612652)",
+		"TikTok / Douyin In-App (Android)":
+			"Mozilla/5.0 (Linux; Android 10; HD1900 Build/QKQ1.190716.003; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/75.0.3770.156 Mobile Safari/537.36 aweme_230400 JsSdk/1.0 NetType/WIFI AppName/aweme app_version/23.4.0 ByteLocale/zh-CN Region/CN AppSkin/white AppTheme/light BytedanceWebview/d8a21c6 WebView/075113004008",
+		"TikTok In-App (iPhone)":
+			"Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Safari/604.1 musical_ly_47.6.0 BytedanceWebview/d8a21c6",
+		"WeChat In-App (iPhone)":
+			"Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.80(0x18005043) NetType/WIFI Language/zh_CN",
 	},
 	"Email Clients": {
-		OneOutlook:
-			"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0 OneOutlook/1.2026.1103.200",
-		"Microsoft Outlook (Trident)":
-			"Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 10.0; WOW64; Trident/7.0; .NET4.0C; .NET4.0E; Tablet PC 2.0; Microsoft Outlook 16.0.4266; ms-office; MSOffice 16)",
-		"Outlook (Android)": "Outlook-Android/2.0",
-		"Outlook (iOS)": "Outlook-iOS/723.4424384.prod.iphone (4.34.1)",
-		Thunderbird:
-			"Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Thunderbird/161.0",
-		"Gmail (GoogleImageProxy)":
-			"Mozilla/5.0 (Windows NT 5.1; rv:11.0) Gecko Firefox/11.0 (via ggpht.com GoogleImageProxy)",
-		YahooMailProxy:
-			"YahooMailProxy; https://help.yahoo.com/kb/yahoo-mail-proxy-SLN28749.html",
-		SuperhumanProxy:
-			"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [SuperhumanProxy]/1.0 (email hello AT superhuman.com)",
-		"Spark Desktop":
-			"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) SparkDesktop/3.32.5 Chrome/148.0.7778.280 Electron/42.11.18 Safari/537.36",
-		Mailbird:
-			"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Mailbird/3.0.63.0",
-		Postbox:
-			"Mozilla/5.0 (Windows NT 10.0; WOW64; rv:52.0) Gecko/20100101 PostboxApp/7.0.65",
-		Fastmail: "Mozilla/5.0 FastmailUA/1.0",
 		BlueMail:
 			"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) BlueMail/1.143.69 Chrome/150.0.7871.212 Electron/43.3.0 Safari/537.36",
+		Fastmail: "Mozilla/5.0 FastmailUA/1.0",
+		"Gmail (GoogleImageProxy)":
+			"Mozilla/5.0 (Windows NT 5.1; rv:11.0) Gecko Firefox/11.0 (via ggpht.com GoogleImageProxy)",
 		"Mail.ru (MRMail)": "MRMail/60192 CFNetwork/3896.200.61 Darwin/27.2.0",
+		Mailbird:
+			"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Mailbird/3.0.63.0",
+		"Microsoft Outlook (Trident)":
+			"Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 10.0; WOW64; Trident/7.0; .NET4.0C; .NET4.0E; Tablet PC 2.0; Microsoft Outlook 16.0.4266; ms-office; MSOffice 16)",
 		MSOffice: "Mozilla/4.0 (compatible; ms-office; MSOffice 16)",
+		OneOutlook:
+			"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0 OneOutlook/1.2026.1103.200",
+		"Outlook (Android)": "Outlook-Android/2.0",
+		"Outlook (iOS)": "Outlook-iOS/723.4424384.prod.iphone (4.34.1)",
+		Postbox:
+			"Mozilla/5.0 (Windows NT 10.0; WOW64; rv:52.0) Gecko/20100101 PostboxApp/7.0.65",
+		"Spark Desktop":
+			"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) SparkDesktop/3.32.5 Chrome/148.0.7778.280 Electron/42.11.18 Safari/537.36",
+		SuperhumanProxy:
+			"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [SuperhumanProxy]/1.0 (email hello AT superhuman.com)",
+		Thunderbird:
+			"Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Thunderbird/161.0",
+		YahooMailProxy:
+			"YahooMailProxy; https://help.yahoo.com/kb/yahoo-mail-proxy-SLN28749.html",
 	},
 	"TVs & Consoles": {
-		"Samsung Smart TV (Tizen)":
-			"Mozilla/5.0 (SMART-TV; LINUX; Tizen 4.0) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 TV Safari/537.36, _TV_KantM/T-KTM2DEUC-0000.0 (Samsung, UE49NU7100, Wireless)",
 		"LG Smart TV (webOS)":
 			"Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/79.0.3945.79 Safari/537.36 WebAppManager",
 		"PlayStation 4":
 			"Mozilla/5.0 (PlayStation; PlayStation 4/14.02) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15",
 		"PlayStation 5":
 			"Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15",
+		"Samsung Smart TV (Tizen)":
+			"Mozilla/5.0 (SMART-TV; LINUX; Tizen 4.0) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 TV Safari/537.36, _TV_KantM/T-KTM2DEUC-0000.0 (Samsung, UE49NU7100, Wireless)",
 		"Xbox One":
 			"Mozilla/5.0 (Windows NT 10.0; Win64; x64; Xbox; Xbox One) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36 Edge/44.18363.8131",
 	},
 	"VR Headsets": {
-		"Meta Quest 3 (OculusBrowser)":
-			"Mozilla/5.0 (X11; Linux x86_64; Quest 3) AppleWebKit/537.36 (KHTML, like Gecko) OculusBrowser/157.0.0.22.15.1116689667 Chrome/157.0.8103.38 VR Safari/537.36",
 		"Meta Quest 2 (OculusBrowser)":
 			"Mozilla/5.0 (X11; Linux x86_64; Quest 2) AppleWebKit/537.36 (KHTML, like Gecko) OculusBrowser/157.0.0.22.15.1116689667 Chrome/157.0.8103.38 VR Safari/537.36",
+		"Meta Quest 3 (OculusBrowser)":
+			"Mozilla/5.0 (X11; Linux x86_64; Quest 3) AppleWebKit/537.36 (KHTML, like Gecko) OculusBrowser/157.0.0.22.15.1116689667 Chrome/157.0.8103.38 VR Safari/537.36",
 		"PICO 4 Ultra (PicoBrowser)":
 			"Mozilla/5.0 (X11; Linux x86_64; PICO 4 Ultra OS5.15.7 like Quest) AppleWebKit/537.36 (KHTML, like Gecko) PicoBrowser/4.0.38 Chrome/125.0.6422.53 VR Safari/537.36 OculusBrowser/7.0",
+	},
+	"HTTP Clients": {
+		curl: "curl/8.7.1",
+		"Go-http-client": "Go-http-client/2.0",
+		"node-fetch": "node-fetch",
+		"python-requests": "python-requests/2.32.3",
+		"python-urllib3": "python-urllib3/2.8.0",
+	},
+	"Bots & Crawlers": {
+		adidxbot:
+			"Mozilla/5.0 (compatible; adidxbot/2.0; +http://www.bing.com/bingbot.htm)",
+		"AdsBot-Google": "AdsBot-Google (+http://www.google.com/adsbot.html)",
+		"AdsBot-Google-Mobile":
+			"Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.8103.78 Mobile Safari/537.36 (compatible; AdsBot-Google-Mobile; +http://www.google.com/mobile/adsbot.html)",
+		Amazonbot:
+			"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot) Chrome/119.0.6045.214 Safari/537.36",
+		Applebot:
+			"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)",
+		bingbot:
+			"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/116.0.1938.76 Safari/537.36",
+		Bytespider:
+			"Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider; spider-feedback@bytedance.com)",
+		ClaudeBot:
+			"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)",
+		Discordbot:
+			"Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)",
+		DuckDuckBot: "DuckDuckBot/1.1; (+http://duckduckgo.com/duckduckbot.html)",
+		facebookexternalhit:
+			"facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+		Googlebot:
+			"Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+		"Googlebot (Mobile, Chrome 157)":
+			"Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.8103.78 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+		"Googlebot-News": "Googlebot-News",
+		"Google-InspectionTool":
+			"Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.199 Mobile Safari/537.36 (compatible; Google-InspectionTool/1.0)",
+		GoogleMessages:
+			"GoogleMessages/20.2 facebookexternalhit/1.1 Facebot Twitterbot/1.0",
+		GoogleOther: "GoogleOther",
+		"GoogleOther (Mobile)":
+			"Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.8103.78 Mobile Safari/537.36 (compatible; GoogleOther)",
+		"Google-Read-Aloud":
+			"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Mobile Safari/537.36 (compatible; Google-Read-Aloud; +https://support.google.com/webmasters/answer/1061943)",
+		"GPTBot (1.4)":
+			"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.4; +https://openai.com/gptbot)",
+		HeadlessChrome:
+			"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+		LinkedInBot:
+			"LinkedInBot/1.0 (compatible; Mozilla/5.0; Apache-HttpClient +http://www.linkedin.com)",
+		"LinkPresentation (Safari UA)":
+			"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_1) AppleWebKit/601.2.4 (KHTML, like Gecko) Version/9.0.1 Safari/601.2.4 facebookexternalhit/1.1 Facebot Twitterbot/1.0",
+		"meta-externalads": "meta-externalads/1.1",
+		"meta-webindexer":
+			"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
+		"OAI-AdsBot":
+			"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 (compatible; OAI-AdsBot/1.0; +https://openai.com/adsbot)",
+		"OAI-SearchBot":
+			"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot",
+		PerplexityBot:
+			"Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
+		Pinterestbot:
+			"Mozilla/5.0 (compatible; Pinterestbot/1.0; +http://www.pinterest.com/bot.html)",
+		"Slackbot-LinkExpanding":
+			"Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)",
+		TelegramBot: "TelegramBot (like TwitterBot)",
+		Twitterbot: "Twitterbot/1.0",
+		WhatsApp: "WhatsApp/2.23.20.0",
 	},
 };
 
