@@ -1812,7 +1812,7 @@
 		"reported_platform": "Tizen",
 		"engine": {
 			"name": "webkit",
-			"version": [4, 0]
+			"version": null
 		},
 		"browser": {
 			"name": "TV",
@@ -1839,10 +1839,7 @@
 			"name": "webkit",
 			"version": [17, 0]
 		},
-		"browser": {
-			"name": "Safari",
-			"version": [17, 0, 0]
-		},
+		"browser": null,
 		"reported_platform_version": [14, 23, 0]
 	},
 	{
@@ -1865,9 +1862,6 @@
 			"name": "webkit",
 			"version": [17, 0]
 		},
-		"browser": {
-			"name": "Safari",
-			"version": [17, 0, 0]
-		}
+		"browser": null
 	}
 ]

@@ -252,6 +252,11 @@ export function parse(ua: string): Classification {
 			? { name: "LinkPresentation", version: null }
 			: (botBrowser ?? null);
 
+	const isApplePlatform =
+		reportedPlatform.name === "iPhone" ||
+		reportedPlatform.name === "iPad" ||
+		reportedPlatform.name === "Macintosh";
+
 	browser ??= specificBrowser ?? null;
 	if (browser === null && firefox !== undefined) {
 		browser = { name: "Firefox", version: firefox };
@@ -259,16 +264,15 @@ export function parse(ua: string): Classification {
 	if (browser === null && chrome !== undefined) {
 		browser = { name: "Chrome", version: chrome };
 	}
-	if (browser === null && hasSafari && version !== undefined) {
-		browser = { name: "Safari", version: [version[0], version[1], 0] };
-	}
 	if (
 		browser === null &&
-		hasAppleWebKit &&
-		(reportedPlatform.name === "iPhone" ||
-			reportedPlatform.name === "iPad" ||
-			reportedPlatform.name === "Macintosh")
+		hasSafari &&
+		isApplePlatform &&
+		version !== undefined
 	) {
+		browser = { name: "Safari", version: [version[0], version[1], 0] };
+	}
+	if (browser === null && hasAppleWebKit && isApplePlatform) {
 		browser = { name: "WKWebView", version: null };
 	}
 
@@ -284,7 +288,16 @@ export function parse(ua: string): Classification {
 	} else if (hasGecko && geckoRv !== undefined) {
 		engine = { name: "gecko", major: geckoRv };
 	} else if (hasAppleWebKit) {
-		engine = { name: "webkit", version: version ?? null };
+		engine = {
+			name: "webkit",
+			version:
+				!isApplePlatform &&
+				version !== undefined &&
+				version[0] === 4 &&
+				version[1] === 0
+					? null
+					: (version ?? null),
+		};
 	} else if (trident !== undefined) {
 		engine = { name: "trident", major: trident };
 	} else {
@@ -300,9 +313,7 @@ export function parse(ua: string): Classification {
 					version[0] === 4 &&
 					version[1] === 0))) ||
 			(engine.name === "webkit" &&
-				(reportedPlatform.name === "iPhone" ||
-					reportedPlatform.name === "iPad" ||
-					reportedPlatform.name === "Macintosh") &&
+				isApplePlatform &&
 				browser?.name !== "Safari"));
 
 	return {

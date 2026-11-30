@@ -225,6 +225,13 @@ pub fn parse(ua: &str) -> Classification<'_> {
         }
     }
 
+    let is_apple_platform = matches!(
+        reported_platform,
+        ReportedPlatform::IPhone { .. }
+            | ReportedPlatform::IPad { .. }
+            | ReportedPlatform::Macintosh { .. }
+    );
+
     // Apple's iMessage / LinkPresentation sends a composite UA masquerading as
     // Facebook and Twitter crawlers so sites serve Open Graph metadata.
     let browser =
@@ -251,21 +258,14 @@ pub fn parse(ua: &str) -> Classification<'_> {
         })
         .or_else(|| {
             version
-                .filter(|_| has_safari)
+                .filter(|_| has_safari && is_apple_platform)
                 .map(|(major, minor)| Browser {
                     name: "Safari",
                     version: Some((major, minor, 0)),
                 })
         })
         .or_else(|| {
-            (has_apple_webkit
-                && matches!(
-                    reported_platform,
-                    ReportedPlatform::IPhone { .. }
-                        | ReportedPlatform::IPad { .. }
-                        | ReportedPlatform::Macintosh { .. }
-                ))
-            .then_some(Browser {
+            (has_apple_webkit && is_apple_platform).then_some(Browser {
                 name: "WKWebView",
                 version: None,
             })
@@ -282,7 +282,13 @@ pub fn parse(ua: &str) -> Classification<'_> {
     } else if has_gecko && let Some(major) = gecko_rv {
         Engine::Gecko { major }
     } else if has_apple_webkit {
-        Engine::WebKit { version }
+        Engine::WebKit {
+            version: if !is_apple_platform && version == Some((4, 0)) {
+                None
+            } else {
+                version
+            },
+        }
     } else if let Some(major) = trident {
         Engine::Trident { major }
     } else {
@@ -293,12 +299,7 @@ pub fn parse(ua: &str) -> Classification<'_> {
         && ((matches!(reported_platform, ReportedPlatform::Android { .. })
             && (saw_wv || (matches!(engine, Engine::Blink { .. }) && version == Some((4, 0)))))
             || (matches!(engine, Engine::WebKit { .. })
-                && matches!(
-                    reported_platform,
-                    ReportedPlatform::IPhone { .. }
-                        | ReportedPlatform::IPad { .. }
-                        | ReportedPlatform::Macintosh { .. }
-                )
+                && is_apple_platform
                 && !browser.is_some_and(|b| b.name == "Safari")));
 
     Classification {
