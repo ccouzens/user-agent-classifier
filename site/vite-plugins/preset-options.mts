@@ -141,6 +141,18 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 		"Mail.ru (MRMail)": "MRMail/60192 CFNetwork/3896.200.61 Darwin/27.2.0",
 		MSOffice: "Mozilla/4.0 (compatible; ms-office; MSOffice 16)",
 	},
+	"TVs & Consoles": {
+		"Samsung Smart TV (Tizen)":
+			"Mozilla/5.0 (SMART-TV; LINUX; Tizen 4.0) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 TV Safari/537.36, _TV_KantM/T-KTM2DEUC-0000.0 (Samsung, UE49NU7100, Wireless)",
+		"LG Smart TV (webOS)":
+			"Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/79.0.3945.79 Safari/537.36 WebAppManager",
+		"PlayStation 4":
+			"Mozilla/5.0 (PlayStation; PlayStation 4/14.02) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15",
+		"PlayStation 5":
+			"Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15",
+		"Xbox One":
+			"Mozilla/5.0 (Windows NT 10.0; Win64; x64; Xbox; Xbox One) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36 Edge/44.18363.8131",
+	},
 };
 
 function escapeHtml(text: string): string {

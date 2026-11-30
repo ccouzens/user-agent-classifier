@@ -11,6 +11,11 @@ export type ReportedPlatform =
 	| { readonly name: "Linux" }
 	| { readonly name: "Macintosh"; readonly version: PatchVersion | null }
 	| { readonly name: "Windows"; readonly version: PatchVersion | null }
+	| { readonly name: "PlayStation4"; readonly version: PatchVersion | null }
+	| { readonly name: "PlayStation5"; readonly version: PatchVersion | null }
+	| { readonly name: "XboxOne" }
+	| { readonly name: "Tizen"; readonly version: PatchVersion | null }
+	| { readonly name: "WebOS" }
 	| { readonly name: "Other" };
 
 /**
@@ -26,8 +31,13 @@ export function reportedPlatformVersion(
 		case "iPhone":
 		case "Macintosh":
 		case "Windows":
+		case "PlayStation4":
+		case "PlayStation5":
+		case "Tizen":
 			return platform.version;
 		case "Linux":
+		case "XboxOne":
+		case "WebOS":
 		case "Other":
 			return null;
 	}
@@ -165,6 +175,47 @@ export function parsePlatformSegment(
 		}
 		if (word === "Linux" && current === undefined) {
 			return { name: "Linux" };
+		}
+		if (word === "PlayStation" && current === undefined) {
+			const next = words[i + 1];
+			if (next?.startsWith("4/")) {
+				return {
+					name: "PlayStation4",
+					version: parsePlatformVersion(next.slice(2), parseLeadingU16) ?? null,
+				};
+			}
+			if (next?.startsWith("5/")) {
+				return {
+					name: "PlayStation5",
+					version: parsePlatformVersion(next.slice(2), parseLeadingU16) ?? null,
+				};
+			}
+		}
+		if (
+			word === "Xbox" &&
+			(current === undefined || current.name === "Windows") &&
+			words[i + 1] === "One"
+		) {
+			return { name: "XboxOne" };
+		}
+		if (
+			word === "Tizen" &&
+			(current === undefined || current.name === "Linux")
+		) {
+			const next = words[i + 1];
+			return {
+				name: "Tizen",
+				version:
+					next !== undefined
+						? (parsePlatformVersion(next, parseLeadingU16) ?? null)
+						: null,
+			};
+		}
+		if (
+			word === "Web0S" &&
+			(current === undefined || current.name === "Linux")
+		) {
+			return { name: "WebOS" };
 		}
 	}
 	return undefined;

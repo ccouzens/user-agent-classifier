@@ -1806,5 +1806,68 @@
 			"name": "python-urllib3",
 			"version": [2, 8, 0]
 		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 (SMART-TV; LINUX; Tizen 4.0) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 TV Safari/537.36, _TV_KantM/T-KTM2DEUC-0000.0 (Samsung, UE49NU7100, Wireless)",
+		"reported_platform": "Tizen",
+		"engine": {
+			"name": "webkit",
+			"version": [4, 0]
+		},
+		"browser": {
+			"name": "TV",
+			"version": null
+		},
+		"reported_platform_version": [4, 0, 0]
+	},
+	{
+		"user_agent": "Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/79.0.3945.79 Safari/537.36 WebAppManager",
+		"reported_platform": "WebOS",
+		"engine": {
+			"name": "blink",
+			"major": 79
+		},
+		"browser": {
+			"name": "WebAppManager",
+			"version": null
+		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15",
+		"reported_platform": "PlayStation5",
+		"engine": {
+			"name": "webkit",
+			"version": [17, 0]
+		},
+		"browser": {
+			"name": "Safari",
+			"version": [17, 0, 0]
+		},
+		"reported_platform_version": [14, 23, 0]
+	},
+	{
+		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; Xbox; Xbox One) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36 Edge/44.18363.8131",
+		"reported_platform": "XboxOne",
+		"engine": {
+			"name": "blink",
+			"major": 114
+		},
+		"browser": {
+			"name": "Edge",
+			"version": [44, 18363, 8131]
+		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 (PlayStation; PlayStation 4/14.02) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15",
+		"reported_platform": "PlayStation4",
+		"reported_platform_version": [14, 2, 0],
+		"engine": {
+			"name": "webkit",
+			"version": [17, 0]
+		},
+		"browser": {
+			"name": "Safari",
+			"version": [17, 0, 0]
+		}
 	}
 ]

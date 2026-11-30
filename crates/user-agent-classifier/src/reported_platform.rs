@@ -125,6 +125,26 @@ pub enum ReportedPlatform {
     */
     Windows { version: Option<(u16, u16, u16)> },
     /**
+    PlayStation 4 (`PlayStation4`).
+    */
+    PlayStation4 { version: Option<(u16, u16, u16)> },
+    /**
+    PlayStation 5 (`PlayStation5`).
+    */
+    PlayStation5 { version: Option<(u16, u16, u16)> },
+    /**
+    Xbox One (`XboxOne`).
+    */
+    XboxOne,
+    /**
+    Tizen (`Tizen`).
+    */
+    Tizen { version: Option<(u16, u16, u16)> },
+    /**
+    LG webOS (`WebOS`).
+    */
+    WebOS,
+    /**
     Any other or unrecognized platform (e.g. Chromium's `"Fuchsia"`, non-browser
     clients such as `curl`, or omitted platform comments).
     */
@@ -141,6 +161,11 @@ impl ReportedPlatform {
             Self::Linux => "Linux",
             Self::Macintosh { .. } => "Macintosh",
             Self::Windows { .. } => "Windows",
+            Self::PlayStation4 { .. } => "PlayStation4",
+            Self::PlayStation5 { .. } => "PlayStation5",
+            Self::XboxOne => "XboxOne",
+            Self::Tizen { .. } => "Tizen",
+            Self::WebOS => "WebOS",
             Self::Other => "Other",
         }
     }
@@ -152,8 +177,11 @@ impl ReportedPlatform {
             | Self::IPad { version }
             | Self::IPhone { version }
             | Self::Macintosh { version }
-            | Self::Windows { version } => *version,
-            Self::Linux | Self::Other => None,
+            | Self::Windows { version }
+            | Self::PlayStation4 { version }
+            | Self::PlayStation5 { version }
+            | Self::Tizen { version } => *version,
+            Self::Linux | Self::XboxOne | Self::WebOS | Self::Other => None,
         }
     }
 }
@@ -249,6 +277,32 @@ impl ReportedPlatform {
                 }
                 "Linux" if current.is_none() => {
                     return Some(Self::Linux);
+                }
+                "PlayStation" if current.is_none() => {
+                    if let Some(next) = words.next() {
+                        if let Some(ver) = next.strip_prefix("4/") {
+                            return Some(Self::PlayStation4 {
+                                version: parse_platform_version(ver),
+                            });
+                        }
+                        if let Some(ver) = next.strip_prefix("5/") {
+                            return Some(Self::PlayStation5 {
+                                version: parse_platform_version(ver),
+                            });
+                        }
+                    }
+                }
+                "Xbox" if matches!(current, None | Some(Self::Windows { .. })) => {
+                    if words.peek() == Some(&"One") {
+                        return Some(Self::XboxOne);
+                    }
+                }
+                "Tizen" if matches!(current, None | Some(Self::Linux)) => {
+                    let version = words.peek().and_then(|w| parse_platform_version(w));
+                    return Some(Self::Tizen { version });
+                }
+                "Web0S" if matches!(current, None | Some(Self::Linux)) => {
+                    return Some(Self::WebOS);
                 }
                 _ => {}
             }

@@ -25,7 +25,10 @@ test("parsed_user_agent_test_cases.json", () => {
 	for (const c of cases as readonly TestCase[]) {
 		const actual = parse(c.user_agent);
 		const reportedPlatform =
-			c.reported_platform === "Linux" || c.reported_platform === "Other"
+			c.reported_platform === "Linux" ||
+			c.reported_platform === "XboxOne" ||
+			c.reported_platform === "WebOS" ||
+			c.reported_platform === "Other"
 				? { name: c.reported_platform }
 				: {
 						name: c.reported_platform,
