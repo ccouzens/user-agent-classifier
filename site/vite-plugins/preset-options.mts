@@ -28,6 +28,8 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 			"Mozilla/5.0 (Linux; Android 10; JNY-LX1; HMSCore 6.16.4.372) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.6834.79 HuaweiBrowser/17.0.7.302 Mobile Safari/537.36",
 		"Huawei Browser (HarmonyOS)":
 			"Mozilla/5.0 (Linux; Android 12; HarmonyOS; LRT-W09; HMSCore 6.16.4.372; GMSCore 0.3.18.252432) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.6834.79 HuaweiBrowser/17.9.2.301 Safari/537.36",
+		"Edge Mobile (Windows Phone)":
+			"Mozilla/5.0 (Windows Phone 10.0; Android 6.0.1; Microsoft; Lumia 950 XL) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.116 Mobile Safari/537.36 Edge/15.15254",
 	},
 	"WebViews & In-App Browsers": {
 		"Android WebView (wv)":
