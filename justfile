@@ -75,7 +75,7 @@ _cloudflared-preview:
 [parallel]
 check: format-check test check-biome check-toml check-clippy check-no-std check-ts
 
-bench:
+bench-rust:
     mkdir -p crates/benchmarks/data
     test -f crates/benchmarks/data/regexes.yaml || curl -fsSL https://raw.githubusercontent.com/ua-parser/uap-core/73e7340c3ed8055051607b296bf46ead7aa5f19e/regexes.yaml -o crates/benchmarks/data/regexes.yaml
     cargo bench -p benchmarks

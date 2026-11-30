@@ -65,7 +65,7 @@ present on engine variants that carry them (`major` on `blink` and `gecko`,
 | `uaparser`              | 30.78 ms       | 3.118 Kitem/s | 20,386 allocs (1.388 MB) |
 
 Median latency, throughput, and heap allocations reported by `divan`
-(`just bench`).
+(`just bench-rust`).
 
 ## Links
 

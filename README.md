@@ -30,29 +30,9 @@ See [out-of-scope-user-agents.md](out-of-scope-user-agents.md) for `User-Agent`
 strings considered out of scope (such as legacy devices left behind by the HTTPS
 requirements of the modern web).
 
-## Why `reported_platform`?
-
-The platform field is named `reported_platform` because modern browsers
-frequently freeze or spoof the OS reported in `User-Agent` headers:
-
-- **[User-Agent reduction](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/User-agent_reduction):**
-  Browsers freeze OS version tokens to reduce fingerprinting (`Android 10; K`,
-  `Macintosh; Intel Mac OS X 10_15_7` / `10.15`, `Windows NT 10.0; Win64; x64`,
-  and `X11; CrOS x86_64 14541.0.0`). `user-agent-classifier` omits the platform
-  version for these frozen tokens rather than reporting stale constants, while
-  still extracting un-frozen versions (such as in 3rd-party iOS/Android in-app
-  browsers).
-- **iPads as `Macintosh`:** iPadOS browsers default to desktop mode, reporting
-  `Macintosh; Intel Mac OS X 10_15_7`, which is indistinguishable from a Mac in
-  the `User-Agent` string alone.
-- **Chromebooks & Googlebooks as `CrOS`:** ChromeOS devices and Android desktop
-  / XR devices (Googlebooks) both report `X11; CrOS x86_64 14541.0.0`.
-- **Android desktop mode as `Linux`:** Android phones and tablets plugged into
-  external monitors (such as desktop mode or Samsung DeX) report
-  `X11; Linux x86_64` rather than `Android`.
-- **No CPU architecture:** Because browsers also freeze architecture tokens
-  (e.g., `Intel` on Apple Silicon Macs, `x86_64` on ARM Chromebooks, and
-  `Win64; x64` on ARM64 Windows), CPU architecture is not extracted.
+See [user-agent-accuracy.md](user-agent-accuracy.md) for why `User-Agent`
+strings are often frozen or spoofed (and why the platform field is named
+`reported_platform`).
 
 ## Workspace layout
 
@@ -71,7 +51,9 @@ frequently freeze or spoof the OS reported in `User-Agent` headers:
 just check
 just test
 just build-ts
-just bench
+just preview-site
+just bench-rust
+just bench-ts
 just format
 just format-check
 ```

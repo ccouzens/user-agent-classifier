@@ -25,7 +25,7 @@ static WOOTHEE: LazyLock<WootheeParser> = LazyLock::new(WootheeParser::new);
 static USER_AGENT_PARSER: LazyLock<UserAgentParser> = LazyLock::new(|| {
     let path = concat!(env!("CARGO_MANIFEST_DIR"), "/data/regexes.yaml");
     UserAgentParser::from_path(path).unwrap_or_else(|err| {
-        panic!("failed to load {path}: {err} (run `just bench` to fetch regexes.yaml)")
+        panic!("failed to load {path}: {err} (run `just bench-rust` to fetch regexes.yaml)")
     })
 });
 
