@@ -153,6 +153,14 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 		"Xbox One":
 			"Mozilla/5.0 (Windows NT 10.0; Win64; x64; Xbox; Xbox One) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36 Edge/44.18363.8131",
 	},
+	"VR Headsets": {
+		"Meta Quest 3 (OculusBrowser)":
+			"Mozilla/5.0 (X11; Linux x86_64; Quest 3) AppleWebKit/537.36 (KHTML, like Gecko) OculusBrowser/157.0.0.22.15.1116689667 Chrome/157.0.8103.38 VR Safari/537.36",
+		"Meta Quest 2 (OculusBrowser)":
+			"Mozilla/5.0 (X11; Linux x86_64; Quest 2) AppleWebKit/537.36 (KHTML, like Gecko) OculusBrowser/157.0.0.22.15.1116689667 Chrome/157.0.8103.38 VR Safari/537.36",
+		"PICO 4 Ultra (PicoBrowser)":
+			"Mozilla/5.0 (X11; Linux x86_64; PICO 4 Ultra OS5.15.7 like Quest) AppleWebKit/537.36 (KHTML, like Gecko) PicoBrowser/4.0.38 Chrome/125.0.6422.53 VR Safari/537.36 OculusBrowser/7.0",
+	},
 };
 
 function escapeHtml(text: string): string {

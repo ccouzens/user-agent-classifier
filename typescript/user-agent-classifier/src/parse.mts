@@ -140,10 +140,17 @@ export function parse(ua: string): Classification {
 						if (isBotName(name)) {
 							isBot = true;
 						}
-						specificBrowser = {
-							name,
-							version: parsed,
-						};
+						if (
+							!(
+								name === "OculusBrowser" &&
+								specificBrowser?.name === "PicoBrowser"
+							)
+						) {
+							specificBrowser = {
+								name,
+								version: parsed,
+							};
+						}
 						break;
 					}
 				}

@@ -129,10 +129,16 @@ pub fn parse(ua: &str) -> Classification<'_> {
                     if is_bot_name(name) {
                         is_bot = true;
                     }
-                    specific_browser = Some(Browser {
-                        name,
-                        version: parsed,
-                    });
+                    if !(name == "OculusBrowser"
+                        && specific_browser
+                            .as_ref()
+                            .is_some_and(|b| b.name == "PicoBrowser"))
+                    {
+                        specific_browser = Some(Browser {
+                            name,
+                            version: parsed,
+                        });
+                    }
                 }
             },
             UaToken::SquareBrackets(content) => {
