@@ -58,7 +58,10 @@ frequently freeze or spoof the OS reported in `User-Agent` headers:
 
 - `crates/user-agent-classifier`: Core Rust library crate.
 - `crates/benchmarks`: Rust ecosystem benchmark suite (`divan`).
+- `crates/wasm-site`: WebAssembly wrapper for the Rust classifier and
+  benchmarks.
 - `typescript/user-agent-classifier`: Core TypeScript library package.
+- `site`: Interactive browser classifier and benchmark comparison site.
 - `parsed_user_agent_test_cases.json`: Shared JSON test suite used by both Rust
   and TypeScript.
 
@@ -79,6 +82,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Links
 
+- [Live classifier & benchmarks](https://ccouzens.github.io/user-agent-classifier/)
 - [Rust crate on crates.io](https://crates.io/crates/user-agent-classifier)
 - [Rust docs on docs.rs](https://docs.rs/user-agent-classifier/latest/user_agent_classifier/)
+- [TypeScript package on npm](https://www.npmjs.com/package/user-agent-classifier)
 - [GitHub](https://github.com/ccouzens/user-agent-classifier)
