@@ -1899,5 +1899,17 @@
 			"name": "PicoBrowser",
 			"version": [4, 0, 38]
 		}
+	},
+	{
+		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.102 Safari/537.36 Edge/18.18362",
+		"reported_platform": "Windows",
+		"engine": {
+			"name": "edgehtml",
+			"major": 18
+		},
+		"browser": {
+			"name": "Edge",
+			"version": [18, 18362, 0]
+		}
 	}
 ]

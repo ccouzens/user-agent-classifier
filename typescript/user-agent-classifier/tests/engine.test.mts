@@ -21,5 +21,6 @@ test("engineVersion helper", () => {
 		[0, 8, 0],
 	);
 	assert.deepEqual(engineVersion({ name: "trident", major: 7 }), [7, 0, 0]);
+	assert.deepEqual(engineVersion({ name: "edgehtml", major: 18 }), [18, 0, 0]);
 	assert.equal(engineVersion({ name: "other" }), null);
 });

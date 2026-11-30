@@ -8,28 +8,16 @@ Rendering engine and engine version parsed from a `User-Agent` string.
 #[cfg_attr(
     feature = "serde",
     derive(Serialize),
-    serde(tag = "name", rename_all = "snake_case")
+    serde(tag = "name", rename_all = "lowercase")
 )]
 pub enum Engine {
-    Blink {
-        major: u16,
-    },
-    Gecko {
-        major: u16,
-    },
-    #[cfg_attr(feature = "serde", serde(rename = "webkit"))]
-    WebKit {
-        version: Option<(u16, u16)>,
-    },
-    Ladybird {
-        version: Option<(u16, u16, u16)>,
-    },
-    Servo {
-        version: Option<(u16, u16, u16)>,
-    },
-    Trident {
-        major: u16,
-    },
+    Blink { major: u16 },
+    Gecko { major: u16 },
+    WebKit { version: Option<(u16, u16)> },
+    Ladybird { version: Option<(u16, u16, u16)> },
+    Servo { version: Option<(u16, u16, u16)> },
+    Trident { major: u16 },
+    EdgeHTML { major: u16 },
     Other,
 }
 
@@ -42,15 +30,17 @@ impl Engine {
             Self::Ladybird { .. } => "ladybird",
             Self::Servo { .. } => "servo",
             Self::Trident { .. } => "trident",
+            Self::EdgeHTML { .. } => "edgehtml",
             Self::Other => "other",
         }
     }
 
     pub const fn version(&self) -> Option<(u16, u16, u16)> {
         match self {
-            Self::Blink { major } | Self::Gecko { major } | Self::Trident { major } => {
-                Some((*major, 0, 0))
-            }
+            Self::Blink { major }
+            | Self::Gecko { major }
+            | Self::Trident { major }
+            | Self::EdgeHTML { major } => Some((*major, 0, 0)),
             Self::WebKit { version } => match *version {
                 Some((major, minor)) => Some((major, minor, 0)),
                 None => None,
@@ -115,6 +105,8 @@ mod tests {
         );
         assert_eq!(Engine::Trident { major: 7 }.as_str(), "trident");
         assert_eq!(Engine::Trident { major: 7 }.version(), Some((7, 0, 0)));
+        assert_eq!(Engine::EdgeHTML { major: 18 }.as_str(), "edgehtml");
+        assert_eq!(Engine::EdgeHTML { major: 18 }.version(), Some((18, 0, 0)));
         assert_eq!(Engine::Other.as_str(), "other");
         assert_eq!(Engine::Other.version(), None);
     }

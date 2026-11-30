@@ -38,6 +38,7 @@ pub fn parse(ua: &str) -> Classification<'_> {
     let mut chrome = None;
     let mut ladybird = None;
     let mut servo = None;
+    let mut edge_html = None;
     let mut trident = None;
     let mut gecko_rv = None;
     let mut has_gecko = false;
@@ -109,6 +110,14 @@ pub fn parse(ua: &str) -> Classification<'_> {
                 "Servo" => {
                     let parsed = parse_version_3(number);
                     servo = Some(parsed);
+                    specific_browser = Some(Browser {
+                        name,
+                        version: parsed,
+                    });
+                }
+                "Edge" => {
+                    let parsed = parse_version_3(number);
+                    edge_html = parsed.map(|(major, _, _)| major).filter(|&m| m <= 18);
                     specific_browser = Some(Browser {
                         name,
                         version: parsed,
@@ -281,6 +290,8 @@ pub fn parse(ua: &str) -> Classification<'_> {
         Engine::Ladybird { version }
     } else if let Some(version) = servo {
         Engine::Servo { version }
+    } else if let Some(major) = edge_html {
+        Engine::EdgeHTML { major }
     } else if let Some((major, _, _)) = chrome {
         Engine::Blink { major }
     } else if let Some((major, _, _)) = firefox {

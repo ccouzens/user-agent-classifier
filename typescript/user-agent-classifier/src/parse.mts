@@ -22,6 +22,7 @@ export function parse(ua: string): Classification {
 	let chrome: PatchVersion | undefined;
 	let ladybird: PatchVersion | null | undefined;
 	let servo: PatchVersion | null | undefined;
+	let edgeHtml: number | undefined;
 	let trident: number | undefined;
 	let geckoRv: number | undefined;
 	let hasGecko = false;
@@ -119,6 +120,16 @@ export function parse(ua: string): Classification {
 					case "Servo": {
 						const parsed = parseVersion3(number) ?? null;
 						servo = parsed;
+						specificBrowser = {
+							name,
+							version: parsed,
+						};
+						break;
+					}
+					case "Edge": {
+						const parsed = parseVersion3(number) ?? null;
+						edgeHtml =
+							parsed !== null && parsed[0] <= 18 ? parsed[0] : undefined;
 						specificBrowser = {
 							name,
 							version: parsed,
@@ -288,6 +299,8 @@ export function parse(ua: string): Classification {
 		engine = { name: "ladybird", version: ladybird };
 	} else if (servo !== undefined) {
 		engine = { name: "servo", version: servo };
+	} else if (edgeHtml !== undefined) {
+		engine = { name: "edgehtml", major: edgeHtml };
 	} else if (chrome !== undefined) {
 		engine = { name: "blink", major: chrome[0] };
 	} else if (firefox !== undefined) {
