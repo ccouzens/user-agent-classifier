@@ -12,6 +12,10 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 			"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36 Edg/136.0.0.0",
 		"Edge Legacy (EdgeHTML)":
 			"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.102 Safari/537.36 Edge/18.18362",
+		"Internet Explorer 8 (Windows XP x64)":
+			"Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 5.2; Win64; x64; Trident/4.0; .NET4.0C; .NET4.0E)",
+		"Internet Explorer 7 (Windows XP x64)":
+			"Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 5.2; Win64; x64; .NET4.0C; .NET4.0E)",
 	},
 	"Mobile Browsers": {
 		"Chrome (Android Mobile)":

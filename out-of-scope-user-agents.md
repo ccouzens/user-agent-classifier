@@ -20,7 +20,7 @@ Root X1** and **GTS Root R1–R4**):
 
 ## Major Examples That Don't Make the Cut
 
-- **Windows XP, Windows Vista, and IE 8 / IE 9 / IE 10**
+- **Windows XP, Windows Vista, and IE 8 / IE 9**
 - **Android ≤ 7.0**
 - **iOS < 10** and **macOS < 10.12.1**
 - **Firefox < 50.0**
