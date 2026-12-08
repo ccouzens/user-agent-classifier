@@ -22,6 +22,7 @@ pub enum Engine {
 }
 
 impl Engine {
+    #[must_use]
     pub const fn as_str(&self) -> &'static str {
         match self {
             Self::Blink { .. } => "blink",
@@ -35,6 +36,7 @@ impl Engine {
         }
     }
 
+    #[must_use]
     pub const fn version(&self) -> Option<(u16, u16, u16)> {
         match self {
             Self::Blink { major }

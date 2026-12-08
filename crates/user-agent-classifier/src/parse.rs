@@ -321,7 +321,7 @@ pub fn parse<'a, S: UaSlice<'a>>(ua: S) -> Classification<S> {
             && (saw_wv || (matches!(engine, Engine::Blink { .. }) && version == Some((4, 0)))))
             || (matches!(engine, Engine::WebKit { .. })
                 && is_apple_platform
-                && !browser.is_some_and(|b| b.name.as_bytes() == b"Safari")));
+                && browser.is_none_or(|b| b.name.as_bytes() != b"Safari")));
 
     Classification {
         is_mobile,
@@ -390,7 +390,9 @@ pub(super) fn parse_leading_u16(bytes: &[u8]) -> Option<u16> {
             break;
         }
         has_digits = true;
-        value = value.checked_mul(10)?.checked_add(u16::from(b - b'0'))?;
+        value = value
+            .checked_mul(10)?
+            .checked_add(u16::from(b.saturating_sub(b'0')))?;
     }
     has_digits.then_some(value)
 }

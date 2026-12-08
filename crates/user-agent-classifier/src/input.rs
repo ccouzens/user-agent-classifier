@@ -178,16 +178,13 @@ impl<'a, S: UaSlice<'a>> Iterator for SplitWhitespace<S> {
         if trimmed.as_bytes().is_empty() {
             return None;
         }
-        match trimmed.as_bytes().iter().position(u8::is_ascii_whitespace) {
-            Some(idx) => {
-                let (word, rest) = trimmed.split_at_checked(idx)?;
-                self.rest = rest;
-                Some(word)
-            }
-            None => {
-                self.rest = S::empty();
-                Some(trimmed)
-            }
+        if let Some(idx) = trimmed.as_bytes().iter().position(u8::is_ascii_whitespace) {
+            let (word, rest) = trimmed.split_at_checked(idx)?;
+            self.rest = rest;
+            Some(word)
+        } else {
+            self.rest = S::empty();
+            Some(trimmed)
         }
     }
 }
