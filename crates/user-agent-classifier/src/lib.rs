@@ -32,6 +32,15 @@ assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some(("Safari", Some((27
 
 #![no_std]
 #![forbid(unsafe_code)]
+#![cfg_attr(
+    not(test),
+    deny(
+        clippy::indexing_slicing,
+        clippy::unwrap_used,
+        clippy::expect_used,
+        clippy::panic,
+    )
+)]
 
 #[cfg(test)]
 extern crate std;
