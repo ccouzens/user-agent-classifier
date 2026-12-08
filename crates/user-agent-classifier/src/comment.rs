@@ -6,27 +6,19 @@ use super::{
     parse::{parse_version, parse_version_3},
 };
 
-#[derive(Debug, PartialEq, Eq)]
-pub(super) struct CommentInfo<'a, S: ?Sized> {
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) struct CommentInfo<S> {
     pub is_mobile: bool,
     pub is_webview: bool,
     pub is_bot: bool,
     pub trident: Option<u16>,
     pub gecko_rv: Option<u16>,
     pub reported_platform: Option<ReportedPlatform>,
-    pub specific_browser: Option<Browser<'a, S>>,
-    pub bot_browser: Option<Browser<'a, S>>,
+    pub specific_browser: Option<Browser<S>>,
+    pub bot_browser: Option<Browser<S>>,
 }
 
-impl<S: ?Sized> Clone for CommentInfo<'_, S> {
-    fn clone(&self) -> Self {
-        *self
-    }
-}
-
-impl<S: ?Sized> Copy for CommentInfo<'_, S> {}
-
-impl<S: ?Sized> Default for CommentInfo<'_, S> {
+impl<S> Default for CommentInfo<S> {
     fn default() -> Self {
         Self {
             is_mobile: false,
@@ -41,12 +33,12 @@ impl<S: ?Sized> Default for CommentInfo<'_, S> {
     }
 }
 
-pub(super) fn parse_comment<S: UaSlice + ?Sized>(comment: &S) -> CommentInfo<'_, S> {
+pub(super) fn parse_comment<'a, S: UaSlice<'a>>(comment: S) -> CommentInfo<S> {
     let mut info = CommentInfo::default();
     let mut segments = SplitAscii::new(comment, b';')
         .map(trim_ascii_whitespace)
         .peekable();
-    let mut first_segment: Option<&S> = None;
+    let mut first_segment: Option<S> = None;
 
     while let Some(segment) = segments.next() {
         if first_segment.is_none() {
@@ -150,7 +142,7 @@ pub(super) fn parse_comment<S: UaSlice + ?Sized>(comment: &S) -> CommentInfo<'_,
     info
 }
 
-fn parse_comment_browser<S: UaSlice + ?Sized>(segment: &S) -> Option<Browser<'_, S>> {
+fn parse_comment_browser<'a, S: UaSlice<'a>>(segment: S) -> Option<Browser<S>> {
     let token = SplitWhitespace::new(segment).next()?;
     let (name, version) = token
         .split_once_ascii(b'/')
@@ -158,7 +150,7 @@ fn parse_comment_browser<S: UaSlice + ?Sized>(segment: &S) -> Option<Browser<'_,
     Some(Browser { name, version })
 }
 
-fn parse_comment_at_browser<S: UaSlice + ?Sized>(segment: &S) -> Option<Browser<'_, S>> {
+fn parse_comment_at_browser<'a, S: UaSlice<'a>>(segment: S) -> Option<Browser<S>> {
     let (name, rest) = segment.split_once_ascii(b' ')?;
     let (tag, version_str) = rest.split_once_ascii(b'@')?;
     if name.as_bytes().is_empty()

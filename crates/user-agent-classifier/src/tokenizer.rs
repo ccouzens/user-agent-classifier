@@ -5,34 +5,26 @@ use super::input::{
 /**
 A single zero-allocation token produced from a `User-Agent` string.
 */
-#[derive(Debug, PartialEq, Eq)]
-pub(super) enum UaToken<'a, S: ?Sized> {
-    NameSepNumber { name: &'a S, number: &'a S },
-    RoundBrackets(&'a S),
-    SquareBrackets(&'a S),
-    Other(&'a S),
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum UaToken<S> {
+    NameSepNumber { name: S, number: S },
+    RoundBrackets(S),
+    SquareBrackets(S),
+    Other(S),
 }
 
-impl<S: ?Sized> Clone for UaToken<'_, S> {
-    fn clone(&self) -> Self {
-        *self
-    }
+pub(super) struct Tokenizer<S> {
+    rest: S,
 }
 
-impl<S: ?Sized> Copy for UaToken<'_, S> {}
-
-pub(super) struct Tokenizer<'a, S: ?Sized> {
-    rest: &'a S,
-}
-
-impl<'a, S: ?Sized> Tokenizer<'a, S> {
-    pub(super) const fn new(input: &'a S) -> Self {
+impl<S> Tokenizer<S> {
+    pub(super) const fn new(input: S) -> Self {
         Self { rest: input }
     }
 }
 
-impl<'a, S: UaSlice + ?Sized> Iterator for Tokenizer<'a, S> {
-    type Item = UaToken<'a, S>;
+impl<'a, S: UaSlice<'a>> Iterator for Tokenizer<S> {
+    type Item = UaToken<S>;
 
     fn next(&mut self) -> Option<Self::Item> {
         self.rest = trim_start_ascii_whitespace_or_semicolon(self.rest);
@@ -49,7 +41,7 @@ impl<'a, S: UaSlice + ?Sized> Iterator for Tokenizer<'a, S> {
         if let Some(after_open) = self.rest.strip_ascii_prefix("[") {
             let (content, remaining) = after_open
                 .split_once_ascii(b']')
-                .unwrap_or((after_open, S::EMPTY));
+                .unwrap_or_else(|| (after_open, S::empty()));
             if let Some(after_slash) = remaining.strip_ascii_prefix("/") {
                 let (number, next_rest) = split_word(after_slash);
                 if !content.as_bytes().is_empty()
@@ -102,7 +94,7 @@ impl<'a, S: UaSlice + ?Sized> Iterator for Tokenizer<'a, S> {
     }
 }
 
-fn split_round_brackets<S: UaSlice + ?Sized>(after_open: &S) -> (&S, &S) {
+fn split_round_brackets<'a, S: UaSlice<'a>>(after_open: S) -> (S, S) {
     let mut depth = 1usize;
     for (idx, &b) in after_open.as_bytes().iter().enumerate() {
         match b {
@@ -121,10 +113,10 @@ fn split_round_brackets<S: UaSlice + ?Sized>(after_open: &S) -> (&S, &S) {
             _ => {}
         }
     }
-    (after_open, S::EMPTY)
+    (after_open, S::empty())
 }
 
-fn split_word<S: UaSlice + ?Sized>(s: &S) -> (&S, &S) {
+fn split_word<'a, S: UaSlice<'a>>(s: S) -> (S, S) {
     if let Some(end) = s
         .as_bytes()
         .iter()
@@ -133,7 +125,7 @@ fn split_word<S: UaSlice + ?Sized>(s: &S) -> (&S, &S) {
     {
         return pair;
     }
-    (s, S::EMPTY)
+    (s, S::empty())
 }
 
 #[cfg(test)]

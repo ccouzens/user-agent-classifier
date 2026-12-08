@@ -6,8 +6,8 @@ use super::{Browser, Engine, ReportedPlatform};
 /**
 Structured classification parsed from a `User-Agent` string.
 */
-#[derive(Debug, PartialEq, Eq, Hash)]
-pub struct Classification<'a, S: ?Sized = str> {
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct Classification<S> {
     /**
     `true` when a `Mobile` token is present in the `User-Agent` (for example
     `Mobile/15E148`, `Mobile Safari`, or `Mobile` in a parenthesized comment).
@@ -35,19 +35,11 @@ pub struct Classification<'a, S: ?Sized = str> {
     pub is_bot: bool,
     pub reported_platform: ReportedPlatform,
     pub engine: Engine,
-    pub browser: Option<Browser<'a, S>>,
+    pub browser: Option<Browser<S>>,
 }
-
-impl<S: ?Sized> Clone for Classification<'_, S> {
-    fn clone(&self) -> Self {
-        *self
-    }
-}
-
-impl<S: ?Sized> Copy for Classification<'_, S> {}
 
 #[cfg(feature = "serde")]
-impl<S: ?Sized + Serialize> Serialize for Classification<'_, S> {
+impl<S: Serialize> Serialize for Classification<S> {
     fn serialize<Ser: serde::Serializer>(&self, serializer: Ser) -> Result<Ser::Ok, Ser::Error> {
         let len = usize::from(self.is_mobile)
             + usize::from(self.is_webview)

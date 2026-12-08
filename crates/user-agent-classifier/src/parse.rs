@@ -31,7 +31,7 @@ assert_eq!(parsed.engine, Engine::WebKit { version: Some((27, 2)) });
 assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some(("Safari", Some((27, 2, 0)))));
 ```
 */
-pub fn parse<'a, S: UaSlice + ?Sized>(ua: &'a S) -> Classification<'a, S> {
+pub fn parse<'a, S: UaSlice<'a>>(ua: S) -> Classification<S> {
     let mut reported_platform = ReportedPlatform::Other;
     let mut is_mobile = false;
     let mut is_bot = false;
@@ -48,8 +48,8 @@ pub fn parse<'a, S: UaSlice + ?Sized>(ua: &'a S) -> Classification<'a, S> {
     let mut version = None;
     let mut has_safari = false;
     let mut has_apple_webkit = false;
-    let mut specific_browser: Option<Browser<'a, S>> = None;
-    let mut bot_browser: Option<Browser<'a, S>> = None;
+    let mut specific_browser: Option<Browser<S>> = None;
+    let mut bot_browser: Option<Browser<S>> = None;
     let mut saw_facebookexternalhit = false;
     let mut saw_facebot = false;
     let mut saw_twitterbot = false;

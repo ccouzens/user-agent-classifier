@@ -194,8 +194,8 @@ impl Serialize for ReportedPlatform {
 }
 
 impl ReportedPlatform {
-    pub(super) fn parse_segment<S: super::input::UaSlice + ?Sized>(
-        segment: &S,
+    pub(super) fn parse_segment<'a, S: super::input::UaSlice<'a>>(
+        segment: S,
         current: Option<Self>,
     ) -> Option<Self> {
         let mut words = super::input::SplitWhitespace::new(segment).peekable();
