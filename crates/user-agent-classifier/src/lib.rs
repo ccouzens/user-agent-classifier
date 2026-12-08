@@ -56,14 +56,14 @@ mod browser;
 mod classification;
 mod comment;
 mod engine;
-mod input;
 mod parse;
 mod reported_platform;
 mod tokenizer;
+mod ua_slice;
 
 pub use browser::Browser;
 pub use classification::Classification;
 pub use engine::Engine;
-pub use input::UaSlice;
 pub use parse::parse;
 pub use reported_platform::ReportedPlatform;
+pub use ua_slice::UaSlice;

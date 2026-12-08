@@ -1,9 +1,9 @@
 use super::{
     Browser, ReportedPlatform,
-    input::{
+    parse::{parse_version, parse_version_3},
+    ua_slice::{
         SplitAscii, SplitWhitespace, UaSlice, contains_ascii_whitespace, trim_ascii_whitespace,
     },
-    parse::{parse_version, parse_version_3},
 };
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

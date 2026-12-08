@@ -1,4 +1,4 @@
-use super::input::{
+use super::ua_slice::{
     UaSlice, trim_start_ascii_whitespace, trim_start_ascii_whitespace_or_semicolon,
 };
 

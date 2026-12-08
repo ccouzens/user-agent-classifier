@@ -1,8 +1,8 @@
 use super::{
     Browser, Classification, Engine, ReportedPlatform,
     comment::parse_comment,
-    input::{SplitAscii, UaSlice},
     tokenizer::{Tokenizer, UaToken},
+    ua_slice::{SplitAscii, UaSlice},
 };
 
 /**

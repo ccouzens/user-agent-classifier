@@ -196,11 +196,11 @@ impl Serialize for ReportedPlatform {
 }
 
 impl ReportedPlatform {
-    pub(super) fn parse_segment<'a, S: super::input::UaSlice<'a>>(
+    pub(super) fn parse_segment<'a, S: super::ua_slice::UaSlice<'a>>(
         segment: S,
         current: Option<Self>,
     ) -> Option<Self> {
-        let mut words = super::input::SplitWhitespace::new(segment).peekable();
+        let mut words = super::ua_slice::SplitWhitespace::new(segment).peekable();
         while let Some(word) = words.next() {
             match word.as_bytes() {
                 b"Android" if matches!(current, None | Some(Self::Linux)) => {
@@ -223,7 +223,10 @@ impl ReportedPlatform {
                         None | Some(Self::Linux | Self::IPhone { version: None })
                     ) =>
                 {
-                    let version = if words.peek().copied().map(super::input::UaSlice::as_bytes)
+                    let version = if words
+                        .peek()
+                        .copied()
+                        .map(super::ua_slice::UaSlice::as_bytes)
                         == Some(b"OS")
                     {
                         words.next();
@@ -241,7 +244,10 @@ impl ReportedPlatform {
                         None | Some(Self::Linux | Self::IPad { version: None })
                     ) =>
                 {
-                    let version = if words.peek().copied().map(super::input::UaSlice::as_bytes)
+                    let version = if words
+                        .peek()
+                        .copied()
+                        .map(super::ua_slice::UaSlice::as_bytes)
                         == Some(b"OS")
                     {
                         words.next();
@@ -254,7 +260,7 @@ impl ReportedPlatform {
                     return Some(Self::IPad { version });
                 }
                 b"CPU" if matches!(current, Some(Self::IPad { version: None })) => {
-                    if words.next().map(super::input::UaSlice::as_bytes) == Some(b"OS")
+                    if words.next().map(super::ua_slice::UaSlice::as_bytes) == Some(b"OS")
                         && let Some(version) = words
                             .next()
                             .and_then(|w| parse_platform_version(w.as_bytes()))
@@ -265,8 +271,8 @@ impl ReportedPlatform {
                     }
                 }
                 b"Mac" if matches!(current, Some(Self::Macintosh { version: None })) => {
-                    if words.next().map(super::input::UaSlice::as_bytes) == Some(b"OS")
-                        && words.next().map(super::input::UaSlice::as_bytes) == Some(b"X")
+                    if words.next().map(super::ua_slice::UaSlice::as_bytes) == Some(b"OS")
+                        && words.next().map(super::ua_slice::UaSlice::as_bytes) == Some(b"X")
                         && let Some(version) = words
                             .next()
                             .and_then(|w| parse_platform_version(w.as_bytes()))
@@ -278,7 +284,10 @@ impl ReportedPlatform {
                     }
                 }
                 b"Windows" if matches!(current, None | Some(Self::Linux)) => {
-                    let version = if words.peek().copied().map(super::input::UaSlice::as_bytes)
+                    let version = if words
+                        .peek()
+                        .copied()
+                        .map(super::ua_slice::UaSlice::as_bytes)
                         == Some(b"NT")
                     {
                         words.next();
@@ -312,7 +321,12 @@ impl ReportedPlatform {
                     }
                 }
                 b"Xbox" if matches!(current, None | Some(Self::Windows { .. })) => {
-                    if words.peek().copied().map(super::input::UaSlice::as_bytes) == Some(b"One") {
+                    if words
+                        .peek()
+                        .copied()
+                        .map(super::ua_slice::UaSlice::as_bytes)
+                        == Some(b"One")
+                    {
                         return Some(Self::XboxOne);
                     }
                 }
