@@ -1,33 +1,59 @@
 use super::{
     Browser, ReportedPlatform,
+    input::{SplitAscii, SplitWhitespace, UaSlice},
     parse::{parse_version, parse_version_3},
 };
 
-#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
-pub(super) struct CommentInfo<'a> {
+#[derive(Debug, PartialEq, Eq)]
+pub(super) struct CommentInfo<'a, S: ?Sized> {
     pub is_mobile: bool,
     pub is_webview: bool,
     pub is_bot: bool,
     pub trident: Option<u16>,
     pub gecko_rv: Option<u16>,
     pub reported_platform: Option<ReportedPlatform>,
-    pub specific_browser: Option<Browser<'a>>,
-    pub bot_browser: Option<Browser<'a>>,
+    pub specific_browser: Option<Browser<'a, S>>,
+    pub bot_browser: Option<Browser<'a, S>>,
 }
 
-pub(super) fn parse_comment(comment: &str) -> CommentInfo<'_> {
+impl<S: ?Sized> Clone for CommentInfo<'_, S> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+impl<S: ?Sized> Copy for CommentInfo<'_, S> {}
+
+impl<S: ?Sized> Default for CommentInfo<'_, S> {
+    fn default() -> Self {
+        Self {
+            is_mobile: false,
+            is_webview: false,
+            is_bot: false,
+            trident: None,
+            gecko_rv: None,
+            reported_platform: None,
+            specific_browser: None,
+            bot_browser: None,
+        }
+    }
+}
+
+pub(super) fn parse_comment<S: UaSlice + ?Sized>(comment: &S) -> CommentInfo<'_, S> {
     let mut info = CommentInfo::default();
-    let mut segments = comment.split(';').map(str::trim).peekable();
-    let mut first_segment = None;
+    let mut segments = SplitAscii::new(comment, b';')
+        .map(S::trim_whitespace)
+        .peekable();
+    let mut first_segment: Option<&S> = None;
 
     while let Some(segment) = segments.next() {
         if first_segment.is_none() {
             first_segment = Some(segment);
         }
-        match segment {
-            "Mobile" => info.is_mobile = true,
-            "wv" => info.is_webview = true,
-            "K" if matches!(
+        match segment.as_bytes() {
+            b"Mobile" => info.is_mobile = true,
+            b"wv" => info.is_webview = true,
+            b"K" if matches!(
                 info.reported_platform,
                 Some(ReportedPlatform::Android {
                     version: Some((10, 0, 0))
@@ -36,68 +62,70 @@ pub(super) fn parse_comment(comment: &str) -> CommentInfo<'_> {
             {
                 info.reported_platform = Some(ReportedPlatform::Android { version: None });
             }
-            "compatible" => {
+            b"compatible" => {
                 if let Some(&next) = segments.peek() {
-                    if let Some(ver) = next.strip_prefix("MSIE ") {
+                    if let Some(ver) = next.strip_ascii_prefix("MSIE ") {
                         info.specific_browser = Some(Browser {
-                            name: "MSIE",
-                            version: parse_version_3(ver),
+                            name: S::from_ascii_literal("MSIE"),
+                            version: parse_version_3(ver.as_bytes()),
                         });
-                    } else if next == "MSIE" {
+                    } else if next.as_bytes() == b"MSIE" {
                         info.specific_browser = Some(Browser {
-                            name: "MSIE",
+                            name: S::from_ascii_literal("MSIE"),
                             version: None,
                         });
-                    } else if next == "ms-office" {
+                    } else if next.as_bytes() == b"ms-office" {
                     } else {
                         info.is_bot = true;
                         if let Some(browser) = parse_comment_browser(next)
-                            && browser.name != "Mozilla"
+                            && browser.name.as_bytes() != b"Mozilla"
                         {
                             info.bot_browser = Some(browser);
                         }
                     }
                 }
             }
-            _ if let Some(ver) = segment.strip_prefix("Microsoft Outlook ") => {
+            _ if let Some(ver) = segment.strip_ascii_prefix("Microsoft Outlook ") => {
                 info.specific_browser = Some(Browser {
-                    name: "Microsoft Outlook",
-                    version: parse_version_3(ver),
+                    name: S::from_ascii_literal("Microsoft Outlook"),
+                    version: parse_version_3(ver.as_bytes()),
                 });
             }
-            _ if let Some(ver) = segment.strip_prefix("MSOffice ") => {
+            _ if let Some(ver) = segment.strip_ascii_prefix("MSOffice ") => {
                 if info.specific_browser.is_none() {
                     info.specific_browser = Some(Browser {
-                        name: "MSOffice",
-                        version: parse_version_3(ver),
+                        name: S::from_ascii_literal("MSOffice"),
+                        version: parse_version_3(ver.as_bytes()),
                     });
                 }
             }
-            _ if let Some(ver) = segment.strip_prefix("Trident/") => {
-                if let Some((major, _)) = parse_version(ver) {
+            _ if let Some(ver) = segment.strip_ascii_prefix("Trident/") => {
+                if let Some((major, _)) = parse_version(ver.as_bytes()) {
                     info.trident = Some(major);
                 }
             }
-            _ if let Some(ver) = segment.strip_prefix("rv:") => {
-                if let Some((major, _)) = parse_version(ver) {
+            _ if let Some(ver) = segment.strip_ascii_prefix("rv:") => {
+                if let Some((major, _)) = parse_version(ver.as_bytes()) {
                     info.gecko_rv = Some(major);
                 }
             }
-            _ if segment.starts_with("+http://") || segment.starts_with("+https://") => {
+            _ if segment.as_bytes().starts_with(b"+http://")
+                || segment.as_bytes().starts_with(b"+https://") =>
+            {
                 info.is_bot = true;
                 if info.bot_browser.is_none()
                     && let Some(first) = first_segment
-                    && !first.starts_with("+http://")
-                    && !first.starts_with("+https://")
-                    && !first.starts_with("http://")
-                    && !first.starts_with("https://")
+                    && !first.as_bytes().starts_with(b"+http://")
+                    && !first.as_bytes().starts_with(b"+https://")
+                    && !first.as_bytes().starts_with(b"http://")
+                    && !first.as_bytes().starts_with(b"https://")
                 {
                     info.bot_browser = parse_comment_browser(first);
                 }
             }
-            _ if let Some(via) = segment.strip_prefix("via ") => {
+            _ if let Some(via) = segment.strip_ascii_prefix("via ") => {
                 info.is_bot = true;
-                if let Some(name) = via.split_whitespace().last() {
+                if let Some(name) = SplitWhitespace::new(via).last() {
                     info.bot_browser = Some(Browser {
                         name,
                         version: None,
@@ -120,21 +148,22 @@ pub(super) fn parse_comment(comment: &str) -> CommentInfo<'_> {
     info
 }
 
-fn parse_comment_browser(segment: &str) -> Option<Browser<'_>> {
-    let token = segment.split_whitespace().next()?;
+fn parse_comment_browser<S: UaSlice + ?Sized>(segment: &S) -> Option<Browser<'_, S>> {
+    let token = SplitWhitespace::new(segment).next()?;
     let (name, version) = token
-        .split_once('/')
-        .map_or((token, None), |(n, v)| (n, parse_version_3(v)));
+        .split_once_ascii(b'/')
+        .map_or((token, None), |(n, v)| (n, parse_version_3(v.as_bytes())));
     Some(Browser { name, version })
 }
 
-fn parse_comment_at_browser(segment: &str) -> Option<Browser<'_>> {
-    let (name, rest) = segment.split_once(' ')?;
-    let (tag, version_str) = rest.split_once('@')?;
-    if name.is_empty() || tag.is_empty() || version_str.contains(char::is_whitespace) {
+fn parse_comment_at_browser<S: UaSlice + ?Sized>(segment: &S) -> Option<Browser<'_, S>> {
+    let (name, rest) = segment.split_once_ascii(b' ')?;
+    let (tag, version_str) = rest.split_once_ascii(b'@')?;
+    if name.as_bytes().is_empty() || tag.as_bytes().is_empty() || version_str.contains_whitespace()
+    {
         return None;
     }
-    let version = parse_version_3(version_str)?;
+    let version = parse_version_3(version_str.as_bytes())?;
     Some(Browser {
         name,
         version: Some(version),

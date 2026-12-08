@@ -35,16 +35,20 @@ assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some(("Safari", Some((27
 #[cfg(test)]
 extern crate std;
 
+mod ascii;
 mod browser;
 mod classification;
 mod comment;
 mod engine;
+mod input;
 mod parse;
 mod reported_platform;
 mod tokenizer;
 
+pub use ascii::AsciiStr;
 pub use browser::Browser;
 pub use classification::Classification;
 pub use engine::Engine;
+pub use input::{UaInput, UaSlice};
 pub use parse::parse;
 pub use reported_platform::ReportedPlatform;

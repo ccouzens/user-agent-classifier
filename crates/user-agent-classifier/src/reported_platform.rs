@@ -194,65 +194,76 @@ impl Serialize for ReportedPlatform {
 }
 
 impl ReportedPlatform {
-    pub(super) fn parse_segment(segment: &str, current: Option<Self>) -> Option<Self> {
-        let mut words = segment.split_whitespace().peekable();
+    pub(super) fn parse_segment<S: super::input::UaSlice + ?Sized>(
+        segment: &S,
+        current: Option<Self>,
+    ) -> Option<Self> {
+        let mut words = super::input::SplitWhitespace::new(segment).peekable();
         while let Some(word) = words.next() {
-            match word {
-                "Android" if matches!(current, None | Some(Self::Linux)) => {
-                    let version = words.peek().and_then(|w| parse_platform_version(w));
+            match word.as_bytes() {
+                b"Android" if matches!(current, None | Some(Self::Linux)) => {
+                    let version = words
+                        .peek()
+                        .and_then(|w| parse_platform_version(w.as_bytes()));
                     return Some(Self::Android { version });
                 }
-                "CrOS" if matches!(current, None | Some(Self::Linux)) => {
+                b"CrOS" if matches!(current, None | Some(Self::Linux)) => {
                     let _arch = words.next();
                     let version = words
                         .next()
-                        .and_then(parse_platform_version)
+                        .and_then(|w| parse_platform_version(w.as_bytes()))
                         .filter(|&v| v != (14541, 0, 0));
                     return Some(Self::CrOS { version });
                 }
-                "iPhone"
+                b"iPhone"
                     if matches!(
                         current,
                         None | Some(Self::Linux | Self::IPhone { version: None })
                     ) =>
                 {
-                    let version = if words.peek() == Some(&"OS") {
+                    let version = if words.peek().map(|w| w.as_bytes()) == Some(b"OS") {
                         words.next();
-                        words.next().and_then(parse_platform_version)
+                        words
+                            .next()
+                            .and_then(|w| parse_platform_version(w.as_bytes()))
                     } else {
                         None
                     };
                     return Some(Self::IPhone { version });
                 }
-                "iPad"
+                b"iPad"
                     if matches!(
                         current,
                         None | Some(Self::Linux | Self::IPad { version: None })
                     ) =>
                 {
-                    let version = if words.peek() == Some(&"OS") {
+                    let version = if words.peek().map(|w| w.as_bytes()) == Some(b"OS") {
                         words.next();
-                        words.next().and_then(parse_platform_version)
+                        words
+                            .next()
+                            .and_then(|w| parse_platform_version(w.as_bytes()))
                     } else {
                         None
                     };
                     return Some(Self::IPad { version });
                 }
-                "CPU" if matches!(current, Some(Self::IPad { version: None })) => {
-                    if words.next() == Some("OS")
-                        && let Some(version) = words.next().and_then(parse_platform_version)
+                b"CPU" if matches!(current, Some(Self::IPad { version: None })) => {
+                    if words.next().map(|w| w.as_bytes()) == Some(b"OS")
+                        && let Some(version) = words
+                            .next()
+                            .and_then(|w| parse_platform_version(w.as_bytes()))
                     {
                         return Some(Self::IPad {
                             version: Some(version),
                         });
                     }
                 }
-                "Mac" if matches!(current, Some(Self::Macintosh { version: None })) => {
-                    if words.next() == Some("OS")
-                        && words.next() == Some("X")
+                b"Mac" if matches!(current, Some(Self::Macintosh { version: None })) => {
+                    if words.next().map(|w| w.as_bytes()) == Some(b"OS")
+                        && words.next().map(|w| w.as_bytes()) == Some(b"X")
                         && let Some(version) = words
                             .next()
-                            .and_then(parse_platform_version)
+                            .and_then(|w| parse_platform_version(w.as_bytes()))
                             .filter(|&v| v != (10, 15, 7) && v != (10, 15, 0))
                     {
                         return Some(Self::Macintosh {
@@ -260,48 +271,50 @@ impl ReportedPlatform {
                         });
                     }
                 }
-                "Windows" if matches!(current, None | Some(Self::Linux)) => {
-                    let version = if words.peek() == Some(&"NT") {
+                b"Windows" if matches!(current, None | Some(Self::Linux)) => {
+                    let version = if words.peek().map(|w| w.as_bytes()) == Some(b"NT") {
                         words.next();
                         words
                             .next()
-                            .and_then(parse_platform_version)
+                            .and_then(|w| parse_platform_version(w.as_bytes()))
                             .filter(|&v| v != (10, 0, 0))
                     } else {
                         None
                     };
                     return Some(Self::Windows { version });
                 }
-                "Macintosh" if matches!(current, None | Some(Self::Linux)) => {
+                b"Macintosh" if matches!(current, None | Some(Self::Linux)) => {
                     return Some(Self::Macintosh { version: None });
                 }
-                "Linux" if current.is_none() => {
+                b"Linux" if current.is_none() => {
                     return Some(Self::Linux);
                 }
-                "PlayStation" if current.is_none() => {
+                b"PlayStation" if current.is_none() => {
                     if let Some(next) = words.next() {
-                        if let Some(ver) = next.strip_prefix("4/") {
+                        if let Some(ver) = next.strip_ascii_prefix("4/") {
                             return Some(Self::PlayStation4 {
-                                version: parse_platform_version(ver),
+                                version: parse_platform_version(ver.as_bytes()),
                             });
                         }
-                        if let Some(ver) = next.strip_prefix("5/") {
+                        if let Some(ver) = next.strip_ascii_prefix("5/") {
                             return Some(Self::PlayStation5 {
-                                version: parse_platform_version(ver),
+                                version: parse_platform_version(ver.as_bytes()),
                             });
                         }
                     }
                 }
-                "Xbox" if matches!(current, None | Some(Self::Windows { .. })) => {
-                    if words.peek() == Some(&"One") {
+                b"Xbox" if matches!(current, None | Some(Self::Windows { .. })) => {
+                    if words.peek().map(|w| w.as_bytes()) == Some(b"One") {
                         return Some(Self::XboxOne);
                     }
                 }
-                "Tizen" if matches!(current, None | Some(Self::Linux)) => {
-                    let version = words.peek().and_then(|w| parse_platform_version(w));
+                b"Tizen" if matches!(current, None | Some(Self::Linux)) => {
+                    let version = words
+                        .peek()
+                        .and_then(|w| parse_platform_version(w.as_bytes()));
                     return Some(Self::Tizen { version });
                 }
-                "Web0S" if matches!(current, None | Some(Self::Linux)) => {
+                b"Web0S" if matches!(current, None | Some(Self::Linux)) => {
                     return Some(Self::WebOS);
                 }
                 _ => {}
@@ -311,8 +324,8 @@ impl ReportedPlatform {
     }
 }
 
-fn parse_platform_version(version: &str) -> Option<(u16, u16, u16)> {
-    let mut parts = version.split(['.', '_']);
+fn parse_platform_version(version: &[u8]) -> Option<(u16, u16, u16)> {
+    let mut parts = version.split(|&b| b == b'.' || b == b'_');
     let major = super::parse::parse_leading_u16(parts.next()?)?;
     let minor = parts
         .next()

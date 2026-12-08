@@ -1,4 +1,5 @@
 import type { PatchVersion } from "./engine.mts";
+import { opsFor, type UaOps, type UaSlice } from "./input.mts";
 
 /**
  * Bounded platform classification as reported in the `User-Agent` string.
@@ -43,36 +44,37 @@ export function reportedPlatformVersion(
 	}
 }
 
-export function parsePlatformSegment(
-	segment: string,
+export function parsePlatformSegment<T extends UaSlice = string>(
+	segment: T,
 	current: ReportedPlatform | undefined,
-	parseLeadingU16: (s: string) => number | undefined,
+	parseLeadingU16: (s: T) => number | undefined,
+	ops: UaOps<T> = opsFor(segment),
 ): ReportedPlatform | undefined {
-	const words = splitWhitespace(segment);
+	const words = ops.splitWhitespace(segment);
 	for (let i = 0; i < words.length; i++) {
 		const word = words[i];
 		if (word === undefined) {
 			break;
 		}
 		if (
-			word === "Android" &&
+			ops.equalsAscii(word, "Android") &&
 			(current === undefined || current.name === "Linux")
 		) {
 			const next = words[i + 1];
 			const version =
 				next !== undefined
-					? (parsePlatformVersion(next, parseLeadingU16) ?? null)
+					? (parsePlatformVersion(next, parseLeadingU16, ops) ?? null)
 					: null;
 			return { name: "Android", version };
 		}
 		if (
-			word === "CrOS" &&
+			ops.equalsAscii(word, "CrOS") &&
 			(current === undefined || current.name === "Linux")
 		) {
 			const verWord = words[i + 2];
 			const parsed =
 				verWord !== undefined
-					? parsePlatformVersion(verWord, parseLeadingU16)
+					? parsePlatformVersion(verWord, parseLeadingU16, ops)
 					: undefined;
 			const version =
 				parsed !== undefined &&
@@ -82,45 +84,50 @@ export function parsePlatformSegment(
 			return { name: "CrOS", version };
 		}
 		if (
-			word === "iPhone" &&
+			ops.equalsAscii(word, "iPhone") &&
 			(current === undefined ||
 				current.name === "Linux" ||
 				(current.name === "iPhone" && current.version === null))
 		) {
 			let version: PatchVersion | null = null;
-			if (words[i + 1] === "OS") {
+			const next = words[i + 1];
+			if (next !== undefined && ops.equalsAscii(next, "OS")) {
 				const verWord = words[i + 2];
 				if (verWord !== undefined) {
-					version = parsePlatformVersion(verWord, parseLeadingU16) ?? null;
+					version =
+						parsePlatformVersion(verWord, parseLeadingU16, ops) ?? null;
 				}
 			}
 			return { name: "iPhone", version };
 		}
 		if (
-			word === "iPad" &&
+			ops.equalsAscii(word, "iPad") &&
 			(current === undefined ||
 				current.name === "Linux" ||
 				(current.name === "iPad" && current.version === null))
 		) {
 			let version: PatchVersion | null = null;
-			if (words[i + 1] === "OS") {
+			const next = words[i + 1];
+			if (next !== undefined && ops.equalsAscii(next, "OS")) {
 				const verWord = words[i + 2];
 				if (verWord !== undefined) {
-					version = parsePlatformVersion(verWord, parseLeadingU16) ?? null;
+					version =
+						parsePlatformVersion(verWord, parseLeadingU16, ops) ?? null;
 				}
 			}
 			return { name: "iPad", version };
 		}
 		if (
-			word === "CPU" &&
+			ops.equalsAscii(word, "CPU") &&
 			current?.name === "iPad" &&
 			current.version === null
 		) {
-			if (words[i + 1] === "OS") {
+			const next = words[i + 1];
+			if (next !== undefined && ops.equalsAscii(next, "OS")) {
 				const verWord = words[i + 2];
 				const version =
 					verWord !== undefined
-						? parsePlatformVersion(verWord, parseLeadingU16)
+						? parsePlatformVersion(verWord, parseLeadingU16, ops)
 						: undefined;
 				if (version !== undefined) {
 					return { name: "iPad", version };
@@ -128,15 +135,22 @@ export function parsePlatformSegment(
 			}
 		}
 		if (
-			word === "Mac" &&
+			ops.equalsAscii(word, "Mac") &&
 			current?.name === "Macintosh" &&
 			current.version === null
 		) {
-			if (words[i + 1] === "OS" && words[i + 2] === "X") {
+			const next1 = words[i + 1];
+			const next2 = words[i + 2];
+			if (
+				next1 !== undefined &&
+				next2 !== undefined &&
+				ops.equalsAscii(next1, "OS") &&
+				ops.equalsAscii(next2, "X")
+			) {
 				const verWord = words[i + 3];
 				const parsed =
 					verWord !== undefined
-						? parsePlatformVersion(verWord, parseLeadingU16)
+						? parsePlatformVersion(verWord, parseLeadingU16, ops)
 						: undefined;
 				if (
 					parsed !== undefined &&
@@ -148,15 +162,16 @@ export function parsePlatformSegment(
 			}
 		}
 		if (
-			word === "Windows" &&
+			ops.equalsAscii(word, "Windows") &&
 			(current === undefined || current.name === "Linux")
 		) {
 			let version: PatchVersion | null = null;
-			if (words[i + 1] === "NT") {
+			const next = words[i + 1];
+			if (next !== undefined && ops.equalsAscii(next, "NT")) {
 				const verWord = words[i + 2];
 				const parsed =
 					verWord !== undefined
-						? parsePlatformVersion(verWord, parseLeadingU16)
+						? parsePlatformVersion(verWord, parseLeadingU16, ops)
 						: undefined;
 				if (
 					parsed !== undefined &&
@@ -168,38 +183,44 @@ export function parsePlatformSegment(
 			return { name: "Windows", version };
 		}
 		if (
-			word === "Macintosh" &&
+			ops.equalsAscii(word, "Macintosh") &&
 			(current === undefined || current.name === "Linux")
 		) {
 			return { name: "Macintosh", version: null };
 		}
-		if (word === "Linux" && current === undefined) {
+		if (ops.equalsAscii(word, "Linux") && current === undefined) {
 			return { name: "Linux" };
 		}
-		if (word === "PlayStation" && current === undefined) {
+		if (ops.equalsAscii(word, "PlayStation") && current === undefined) {
 			const next = words[i + 1];
-			if (next?.startsWith("4/")) {
-				return {
-					name: "PlayStation4",
-					version: parsePlatformVersion(next.slice(2), parseLeadingU16) ?? null,
-				};
-			}
-			if (next?.startsWith("5/")) {
-				return {
-					name: "PlayStation5",
-					version: parsePlatformVersion(next.slice(2), parseLeadingU16) ?? null,
-				};
+			if (next !== undefined) {
+				const ps4 = ops.stripAsciiPrefix(next, "4/");
+				if (ps4 !== undefined) {
+					return {
+						name: "PlayStation4",
+						version: parsePlatformVersion(ps4, parseLeadingU16, ops) ?? null,
+					};
+				}
+				const ps5 = ops.stripAsciiPrefix(next, "5/");
+				if (ps5 !== undefined) {
+					return {
+						name: "PlayStation5",
+						version: parsePlatformVersion(ps5, parseLeadingU16, ops) ?? null,
+					};
+				}
 			}
 		}
 		if (
-			word === "Xbox" &&
-			(current === undefined || current.name === "Windows") &&
-			words[i + 1] === "One"
+			ops.equalsAscii(word, "Xbox") &&
+			(current === undefined || current.name === "Windows")
 		) {
-			return { name: "XboxOne" };
+			const next = words[i + 1];
+			if (next !== undefined && ops.equalsAscii(next, "One")) {
+				return { name: "XboxOne" };
+			}
 		}
 		if (
-			word === "Tizen" &&
+			ops.equalsAscii(word, "Tizen") &&
 			(current === undefined || current.name === "Linux")
 		) {
 			const next = words[i + 1];
@@ -207,12 +228,12 @@ export function parsePlatformSegment(
 				name: "Tizen",
 				version:
 					next !== undefined
-						? (parsePlatformVersion(next, parseLeadingU16) ?? null)
+						? (parsePlatformVersion(next, parseLeadingU16, ops) ?? null)
 						: null,
 			};
 		}
 		if (
-			word === "Web0S" &&
+			ops.equalsAscii(word, "Web0S") &&
 			(current === undefined || current.name === "Linux")
 		) {
 			return { name: "WebOS" };
@@ -221,11 +242,12 @@ export function parsePlatformSegment(
 	return undefined;
 }
 
-function parsePlatformVersion(
-	version: string,
-	parseLeadingU16: (s: string) => number | undefined,
+function parsePlatformVersion<T extends UaSlice>(
+	version: T,
+	parseLeadingU16: (s: T) => number | undefined,
+	ops: UaOps<T>,
 ): PatchVersion | undefined {
-	const parts = splitDotOrUnderscore(version);
+	const parts = splitDotOrUnderscore(version, ops);
 	const first = parts[0];
 	if (first === undefined) {
 		return undefined;
@@ -241,46 +263,17 @@ function parsePlatformVersion(
 	return [major, minor, patch];
 }
 
-function splitDotOrUnderscore(s: string): string[] {
-	const parts: string[] = [];
+function splitDotOrUnderscore<T extends UaSlice>(s: T, ops: UaOps<T>): T[] {
+	const parts: T[] = [];
 	let start = 0;
-	for (let i = 0; i < s.length; i++) {
-		const code = s.charCodeAt(i);
+	const len = ops.length(s);
+	for (let i = 0; i < len; i++) {
+		const code = ops.byteAt(s, i);
 		if (code === 0x2e /* '.' */ || code === 0x5f /* '_' */) {
-			parts.push(s.slice(start, i));
+			parts.push(ops.slice(s, start, i));
 			start = i + 1;
 		}
 	}
-	parts.push(s.slice(start));
+	parts.push(ops.slice(s, start));
 	return parts;
-}
-
-function isWhitespaceCode(code: number): boolean {
-	return (
-		code === 0x20 ||
-		code === 0x09 ||
-		code === 0x0a ||
-		code === 0x0d ||
-		code === 0x0b ||
-		code === 0x0c
-	);
-}
-
-function splitWhitespace(s: string): string[] {
-	const words: string[] = [];
-	let start = -1;
-	for (let i = 0; i < s.length; i++) {
-		if (isWhitespaceCode(s.charCodeAt(i))) {
-			if (start !== -1) {
-				words.push(s.slice(start, i));
-				start = -1;
-			}
-		} else if (start === -1) {
-			start = i;
-		}
-	}
-	if (start !== -1) {
-		words.push(s.slice(start));
-	}
-	return words;
 }

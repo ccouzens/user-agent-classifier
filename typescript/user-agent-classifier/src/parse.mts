@@ -2,17 +2,19 @@ import type { Browser } from "./browser.mts";
 import type { Classification } from "./classification.mts";
 import { parseComment } from "./comment.mts";
 import type { Engine, MinorVersion, PatchVersion } from "./engine.mts";
+import { opsFor, type UaOps, type UaSlice } from "./input.mts";
 import type { ReportedPlatform } from "./reported_platform.mts";
 import { Tokenizer } from "./tokenizer.mts";
 
 /**
- * Parses a `User-Agent` header string in a single pass without regular
- * expressions, returning a {@link Classification}.
+ * Parses a `User-Agent` header string or `Uint8Array` in a single pass without
+ * regular expressions, returning a {@link Classification}.
  *
  * Note that `browser.name` is unbounded; do not use it directly as a
  * high-cardinality metric label without an allowlist or cap.
  */
-export function parse(ua: string): Classification {
+export function parse<T extends UaSlice>(ua: T): Classification<T> {
+	const ops = opsFor(ua);
 	let reportedPlatform: ReportedPlatform = { name: "Other" };
 	let isMobile = false;
 	let isBot = false;
@@ -29,21 +31,23 @@ export function parse(ua: string): Classification {
 	let version: MinorVersion | undefined;
 	let hasSafari = false;
 	let hasAppleWebKit = false;
-	let specificBrowser: Browser | undefined;
-	let botBrowser: Browser | undefined;
+	let specificBrowser: Browser<T> | undefined;
+	let botBrowser: Browser<T> | undefined;
 	let sawFacebookexternalhit = false;
 	let sawFacebot = false;
 	let sawTwitterbot = false;
 
-	const tokens = new Tokenizer(ua);
+	const commentParsers = {
+		parseVersion: (raw: T) => parseVersion(raw, ops),
+		parseVersion3: (raw: T) => parseVersion3(raw, ops),
+		parseLeadingU16,
+	};
+
+	const tokens = new Tokenizer(ua, ops);
 	for (let token = tokens.next(); token !== undefined; token = tokens.next()) {
 		switch (token.kind) {
 			case "round_brackets": {
-				const info = parseComment(token.content, {
-					parseVersion,
-					parseVersion3,
-					parseLeadingU16,
-				});
+				const info = parseComment(token.content, commentParsers, ops);
 				isMobile ||= info.is_mobile;
 				sawWv ||= info.is_webview;
 				isBot ||= info.is_bot;
@@ -70,99 +74,85 @@ export function parse(ua: string): Classification {
 			}
 			case "name_sep_number": {
 				const { name, number } = token;
-				switch (name) {
-					case "Mozilla":
-					case "FBNV":
-					case "NW":
-					case "NV":
-					case "Electron":
-					case "CFNetwork":
-					case "Darwin":
-					case "WebView":
-						break;
-					case "Gecko":
-						hasGecko = true;
-						break;
-					case "AppleWebKit":
-						hasAppleWebKit = true;
-						break;
-					case "Mobile":
-						isMobile = true;
-						break;
-					case "Version":
-						version = parseVersion(number);
-						break;
-					case "Safari":
-						hasSafari = true;
-						break;
-					case "Chrome":
-						chrome = parseVersion3(number);
-						break;
-					case "HeadlessChrome": {
-						const parsed = parseVersion3(number);
+				if (
+					ops.equalsAscii(name, "Mozilla") ||
+					ops.equalsAscii(name, "FBNV") ||
+					ops.equalsAscii(name, "NW") ||
+					ops.equalsAscii(name, "NV") ||
+					ops.equalsAscii(name, "Electron") ||
+					ops.equalsAscii(name, "CFNetwork") ||
+					ops.equalsAscii(name, "Darwin") ||
+					ops.equalsAscii(name, "WebView")
+				) {
+					break;
+				}
+				if (ops.equalsAscii(name, "Gecko")) {
+					hasGecko = true;
+				} else if (ops.equalsAscii(name, "AppleWebKit")) {
+					hasAppleWebKit = true;
+				} else if (ops.equalsAscii(name, "Mobile")) {
+					isMobile = true;
+				} else if (ops.equalsAscii(name, "Version")) {
+					version = parseVersion(number, ops);
+				} else if (ops.equalsAscii(name, "Safari")) {
+					hasSafari = true;
+				} else if (ops.equalsAscii(name, "Chrome")) {
+					chrome = parseVersion3(number, ops);
+				} else if (ops.equalsAscii(name, "HeadlessChrome")) {
+					const parsed = parseVersion3(number, ops);
+					isBot = true;
+					chrome = parsed;
+					specificBrowser = { name, version: parsed ?? null };
+				} else if (ops.equalsAscii(name, "Firefox")) {
+					firefox = parseVersion3(number, ops);
+				} else if (ops.equalsAscii(name, "Ladybird")) {
+					const parsed = parseVersion3(number, ops) ?? null;
+					ladybird = parsed;
+					specificBrowser = {
+						name,
+						version: parsed,
+					};
+				} else if (ops.equalsAscii(name, "Servo")) {
+					const parsed = parseVersion3(number, ops) ?? null;
+					servo = parsed;
+					specificBrowser = {
+						name,
+						version: parsed,
+					};
+				} else if (ops.equalsAscii(name, "Edge")) {
+					const parsed = parseVersion3(number, ops) ?? null;
+					edgeHtml =
+						parsed !== null && parsed[0] <= 18 ? parsed[0] : undefined;
+					specificBrowser = {
+						name,
+						version: parsed,
+					};
+				} else {
+					const parsed = parseVersion3(number, ops) ?? null;
+					if (ops.equalsAscii(name, "GoogleMessages")) {
+						botBrowser = {
+							name,
+							version: parsed,
+						};
+					} else if (ops.equalsAscii(name, "facebookexternalhit")) {
+						sawFacebookexternalhit = true;
+					} else if (ops.equalsAscii(name, "Twitterbot")) {
+						sawTwitterbot = true;
+					}
+					if (isBotName(name, ops)) {
 						isBot = true;
-						chrome = parsed;
-						specificBrowser = { name, version: parsed ?? null };
-						break;
 					}
-					case "Firefox":
-						firefox = parseVersion3(number);
-						break;
-					case "Ladybird": {
-						const parsed = parseVersion3(number) ?? null;
-						ladybird = parsed;
+					if (
+						!(
+							ops.equalsAscii(name, "OculusBrowser") &&
+							specificBrowser !== undefined &&
+							ops.equalsAscii(specificBrowser.name, "PicoBrowser")
+						)
+					) {
 						specificBrowser = {
 							name,
 							version: parsed,
 						};
-						break;
-					}
-					case "Servo": {
-						const parsed = parseVersion3(number) ?? null;
-						servo = parsed;
-						specificBrowser = {
-							name,
-							version: parsed,
-						};
-						break;
-					}
-					case "Edge": {
-						const parsed = parseVersion3(number) ?? null;
-						edgeHtml =
-							parsed !== null && parsed[0] <= 18 ? parsed[0] : undefined;
-						specificBrowser = {
-							name,
-							version: parsed,
-						};
-						break;
-					}
-					default: {
-						const parsed = parseVersion3(number) ?? null;
-						if (name === "GoogleMessages") {
-							botBrowser = {
-								name,
-								version: parsed,
-							};
-						} else if (name === "facebookexternalhit") {
-							sawFacebookexternalhit = true;
-						} else if (name === "Twitterbot") {
-							sawTwitterbot = true;
-						}
-						if (isBotName(name)) {
-							isBot = true;
-						}
-						if (
-							!(
-								name === "OculusBrowser" &&
-								specificBrowser?.name === "PicoBrowser"
-							)
-						) {
-							specificBrowser = {
-								name,
-								version: parsed,
-							};
-						}
-						break;
 					}
 				}
 				break;
@@ -171,37 +161,41 @@ export function parse(ua: string): Classification {
 				const { content } = token;
 				let isFacebook = false;
 				let fbVersion: PatchVersion | undefined;
-				for (const entry of content.split(";")) {
-					const pair = splitOnce(entry, "/");
+				for (const entry of ops.splitAscii(content, 0x3b /* ';' */)) {
+					const pair = ops.splitOnceAscii(entry, 0x2f /* '/' */);
 					if (pair !== undefined) {
 						const [key, val] = pair;
-						if (key === "FBAN" || key === "FB_IAB") {
+						if (
+							ops.equalsAscii(key, "FBAN") ||
+							ops.equalsAscii(key, "FB_IAB")
+						) {
 							isFacebook = true;
-						} else if (key === "FBAV") {
+						} else if (ops.equalsAscii(key, "FBAV")) {
 							isFacebook = true;
-							fbVersion = parseVersion3(val);
+							fbVersion = parseVersion3(val, ops);
 						}
 					}
 				}
 				if (isFacebook) {
 					sawWv = true;
 					specificBrowser = {
-						name: "Facebook",
+						name: ops.fromAsciiLiteral("Facebook"),
 						version: fbVersion ?? null,
 					};
-				} else if (!content.includes(";")) {
-					const pair = splitOnce(content, "/");
+				} else if (!ops.containsAscii(content, ";")) {
+					const pair = ops.splitOnceAscii(content, 0x2f /* '/' */);
 					if (pair !== undefined) {
 						const [name, val] = pair;
-						const ver = name.length > 0 ? parseVersion3(val) : undefined;
+						const ver =
+							ops.length(name) > 0 ? parseVersion3(val, ops) : undefined;
 						if (ver !== undefined) {
-							if (isBotName(name)) {
+							if (isBotName(name, ops)) {
 								isBot = true;
 							}
 							specificBrowser = { name, version: ver };
 						} else if (
-							name.length > 0 &&
-							(val === "Android" || val === "iOS")
+							ops.length(name) > 0 &&
+							(ops.equalsAscii(val, "Android") || ops.equalsAscii(val, "iOS"))
 						) {
 							specificBrowser = { name, version: null };
 						}
@@ -211,48 +205,46 @@ export function parse(ua: string): Classification {
 			}
 			case "other": {
 				const word = token.value;
-				switch (word) {
-					case "Mobile":
-						isMobile = true;
-						break;
-					case "Mozilla":
-					case "Gecko":
-					case "AppleWebKit":
-					case "Version":
-					case "Safari":
-					case "Chrome":
-					case "Firefox":
-					case "like":
-						break;
-					case "compatible": {
-						isBot = true;
-						const next = tokens.next();
-						if (next?.kind === "name_sep_number") {
-							botBrowser = {
-								name: next.name,
-								version: parseVersion3(next.number) ?? null,
-							};
-						} else if (next?.kind === "other") {
-							botBrowser = { name: next.value, version: null };
-						}
-						break;
+				if (ops.equalsAscii(word, "Mobile")) {
+					isMobile = true;
+				} else if (
+					ops.equalsAscii(word, "Mozilla") ||
+					ops.equalsAscii(word, "Gecko") ||
+					ops.equalsAscii(word, "AppleWebKit") ||
+					ops.equalsAscii(word, "Version") ||
+					ops.equalsAscii(word, "Safari") ||
+					ops.equalsAscii(word, "Chrome") ||
+					ops.equalsAscii(word, "Firefox") ||
+					ops.equalsAscii(word, "like")
+				) {
+				} else if (ops.equalsAscii(word, "compatible")) {
+					isBot = true;
+					const next = tokens.next();
+					if (next?.kind === "name_sep_number") {
+						botBrowser = {
+							name: next.name,
+							version: parseVersion3(next.number, ops) ?? null,
+						};
+					} else if (next?.kind === "other") {
+						botBrowser = { name: next.value, version: null };
 					}
-					default: {
-						if (word === "Facebot") {
-							sawFacebot = true;
-						} else if (word.startsWith("BytedanceWebview/")) {
-							specificBrowser = { name: "BytedanceWebview", version: null };
+				} else {
+					if (ops.equalsAscii(word, "Facebot")) {
+						sawFacebot = true;
+					} else if (ops.startsWithAscii(word, "BytedanceWebview/")) {
+						specificBrowser = {
+							name: ops.fromAsciiLiteral("BytedanceWebview"),
+							version: null,
+						};
+					}
+					if (
+						specificBrowser === undefined &&
+						isAsciiAlnumDashUnderscore(word, ops)
+					) {
+						if (isBotName(word, ops)) {
+							isBot = true;
 						}
-						if (
-							specificBrowser === undefined &&
-							isAsciiAlnumDashUnderscore(word)
-						) {
-							if (isBotName(word)) {
-								isBot = true;
-							}
-							specificBrowser = { name: word, version: null };
-						}
-						break;
+						specificBrowser = { name: word, version: null };
 					}
 				}
 				break;
@@ -262,12 +254,12 @@ export function parse(ua: string): Classification {
 
 	// Apple's iMessage / LinkPresentation sends a composite UA masquerading as
 	// Facebook and Twitter crawlers so sites serve Open Graph metadata.
-	let browser: Browser | null =
+	let browser: Browser<T> | null =
 		botBrowser === undefined &&
 		sawFacebookexternalhit &&
 		sawFacebot &&
 		sawTwitterbot
-			? { name: "LinkPresentation", version: null }
+			? { name: ops.fromAsciiLiteral("LinkPresentation"), version: null }
 			: (botBrowser ?? null);
 
 	const isApplePlatform =
@@ -277,10 +269,10 @@ export function parse(ua: string): Classification {
 
 	browser ??= specificBrowser ?? null;
 	if (browser === null && firefox !== undefined) {
-		browser = { name: "Firefox", version: firefox };
+		browser = { name: ops.fromAsciiLiteral("Firefox"), version: firefox };
 	}
 	if (browser === null && chrome !== undefined) {
-		browser = { name: "Chrome", version: chrome };
+		browser = { name: ops.fromAsciiLiteral("Chrome"), version: chrome };
 	}
 	if (
 		browser === null &&
@@ -288,10 +280,13 @@ export function parse(ua: string): Classification {
 		isApplePlatform &&
 		version !== undefined
 	) {
-		browser = { name: "Safari", version: [version[0], version[1], 0] };
+		browser = {
+			name: ops.fromAsciiLiteral("Safari"),
+			version: [version[0], version[1], 0],
+		};
 	}
 	if (browser === null && hasAppleWebKit && isApplePlatform) {
-		browser = { name: "WKWebView", version: null };
+		browser = { name: ops.fromAsciiLiteral("WKWebView"), version: null };
 	}
 
 	let engine: Engine;
@@ -334,7 +329,7 @@ export function parse(ua: string): Classification {
 					version[1] === 0))) ||
 			(engine.name === "webkit" &&
 				isApplePlatform &&
-				browser?.name !== "Safari"));
+				(browser === null || !ops.equalsAscii(browser.name, "Safari"))));
 
 	return {
 		is_mobile: isMobile,
@@ -357,33 +352,39 @@ const BOT_SUFFIXES = [
 	"Proxy",
 ] as const;
 
-function isBotName(name: string): boolean {
+function isBotName<T extends UaSlice>(name: T, ops: UaOps<T>): boolean {
 	if (
-		name === "Chrome-Lighthouse" ||
-		name === "WhatsApp" ||
-		name === "curl" ||
-		name === "GoogleOther" ||
-		name === "Go-http-client" ||
-		name === "node-fetch" ||
-		name.startsWith("meta-") ||
-		name.startsWith("python-") ||
-		name.includes("bot-") ||
-		name.includes("Bot-")
+		ops.equalsAscii(name, "Chrome-Lighthouse") ||
+		ops.equalsAscii(name, "WhatsApp") ||
+		ops.equalsAscii(name, "curl") ||
+		ops.equalsAscii(name, "GoogleOther") ||
+		ops.equalsAscii(name, "Go-http-client") ||
+		ops.equalsAscii(name, "node-fetch") ||
+		ops.startsWithAscii(name, "meta-") ||
+		ops.startsWithAscii(name, "python-") ||
+		ops.containsAscii(name, "bot-") ||
+		ops.containsAscii(name, "Bot-")
 	) {
 		return true;
 	}
 	for (const suffix of BOT_SUFFIXES) {
-		if (name.endsWith(suffix)) {
+		if (ops.endsWithAscii(name, suffix)) {
 			return true;
 		}
 	}
 	return false;
 }
 
-export function parseVersion(raw: string): MinorVersion | undefined {
+export function parseVersion<T extends UaSlice = string>(
+	raw: T,
+	ops: UaOps<T> = opsFor(raw),
+): MinorVersion | undefined {
+	const firstByte = ops.byteAt(raw, 0);
 	const version =
-		raw.startsWith("v") || raw.startsWith("V") ? raw.slice(1) : raw;
-	const parts = version.split(".");
+		firstByte === 0x76 /* 'v' */ || firstByte === 0x56 /* 'V' */
+			? ops.slice(raw, 1)
+			: raw;
+	const parts = ops.splitAscii(version, 0x2e /* '.' */);
 	const first = parts[0];
 	if (first === undefined) {
 		return undefined;
@@ -397,10 +398,16 @@ export function parseVersion(raw: string): MinorVersion | undefined {
 	return [major, minor];
 }
 
-export function parseVersion3(raw: string): PatchVersion | undefined {
+export function parseVersion3<T extends UaSlice = string>(
+	raw: T,
+	ops: UaOps<T> = opsFor(raw),
+): PatchVersion | undefined {
+	const firstByte = ops.byteAt(raw, 0);
 	const version =
-		raw.startsWith("v") || raw.startsWith("V") ? raw.slice(1) : raw;
-	const parts = version.split(".");
+		firstByte === 0x76 /* 'v' */ || firstByte === 0x56 /* 'V' */
+			? ops.slice(raw, 1)
+			: raw;
+	const parts = ops.splitAscii(version, 0x2e /* '.' */);
 	const first = parts[0];
 	if (first === undefined) {
 		return undefined;
@@ -416,37 +423,34 @@ export function parseVersion3(raw: string): PatchVersion | undefined {
 	return [major, minor, patch];
 }
 
-export function parseLeadingU16(s: string): number | undefined {
-	let digitsEnd = 0;
-	while (digitsEnd < s.length) {
-		const code = s.charCodeAt(digitsEnd);
-		if (code >= 0x30 /* '0' */ && code <= 0x39 /* '9' */) {
-			digitsEnd += 1;
-		} else {
+export function parseLeadingU16(s: UaSlice): number | undefined {
+	let value = 0;
+	let hasDigits = false;
+	const isStr = typeof s === "string";
+	for (let i = 0; i < s.length; i++) {
+		const code = isStr ? s.charCodeAt(i) : s[i];
+		if (code === undefined || code < 0x30 /* '0' */ || code > 0x39 /* '9' */) {
 			break;
 		}
+		hasDigits = true;
+		value = value * 10 + (code - 0x30);
+		if (value > 65535) {
+			return undefined;
+		}
 	}
-	if (digitsEnd === 0) {
-		return undefined;
-	}
-	const value = Number(s.slice(0, digitsEnd));
-	if (!Number.isInteger(value) || value < 0 || value > 65535) {
-		return undefined;
-	}
-	return value;
+	return hasDigits ? value : undefined;
 }
 
-function splitOnce(s: string, sep: string): [string, string] | undefined {
-	const idx = s.indexOf(sep);
-	if (idx === -1) {
-		return undefined;
-	}
-	return [s.slice(0, idx), s.slice(idx + sep.length)];
-}
-
-function isAsciiAlnumDashUnderscore(s: string): boolean {
-	for (let i = 0; i < s.length; i++) {
-		const code = s.charCodeAt(i);
+function isAsciiAlnumDashUnderscore<T extends UaSlice>(
+	s: T,
+	ops: UaOps<T>,
+): boolean {
+	const len = ops.length(s);
+	for (let i = 0; i < len; i++) {
+		const code = ops.byteAt(s, i);
+		if (code === undefined) {
+			return false;
+		}
 		const isAlnum =
 			(code >= 0x30 && code <= 0x39) ||
 			(code >= 0x41 && code <= 0x5a) ||

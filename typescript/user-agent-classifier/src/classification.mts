@@ -1,11 +1,12 @@
 import type { Browser } from "./browser.mts";
 import type { Engine } from "./engine.mts";
+import type { UaSlice } from "./input.mts";
 import type { ReportedPlatform } from "./reported_platform.mts";
 
 /**
  * Structured classification parsed from a `User-Agent` string.
  */
-export interface Classification {
+export interface Classification<T extends UaSlice = string> {
 	/**
 	 * `true` when a `Mobile` token is present in the `User-Agent` (for example
 	 * `Mobile/15E148`, `Mobile Safari`, or `Mobile` in a parenthesized comment).
@@ -26,5 +27,5 @@ export interface Classification {
 	readonly is_bot: boolean;
 	readonly reported_platform: ReportedPlatform;
 	readonly engine: Engine;
-	readonly browser: Browser | null;
+	readonly browser: Browser<T> | null;
 }

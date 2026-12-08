@@ -43,5 +43,23 @@ test("parsed_user_agent_test_cases.json", () => {
 			browser: c.browser,
 		} as Classification;
 		assert.deepEqual(actual, expected, `Failed for UA: ${c.user_agent}`);
+
+		const encoder = new TextEncoder();
+		const decoder = new TextDecoder();
+		const bytesActual = parse(encoder.encode(c.user_agent));
+		assert.deepEqual(
+			{
+				...bytesActual,
+				browser:
+					bytesActual.browser === null
+						? null
+						: {
+								name: decoder.decode(bytesActual.browser.name),
+								version: bytesActual.browser.version,
+							},
+			},
+			expected,
+			`Failed for Uint8Array UA: ${c.user_agent}`,
+		);
 	}
 });

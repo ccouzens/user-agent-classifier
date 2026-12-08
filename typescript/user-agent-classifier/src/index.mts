@@ -6,6 +6,7 @@ export {
 	type MinorVersion,
 	type PatchVersion,
 } from "./engine.mts";
+export type { UaSlice } from "./input.mts";
 export { parse } from "./parse.mts";
 export {
 	type ReportedPlatform,

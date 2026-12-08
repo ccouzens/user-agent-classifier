@@ -1,47 +1,60 @@
+use super::input::UaSlice;
+
 /**
 A single zero-allocation token produced from a `User-Agent` string.
 */
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) enum UaToken<'a> {
-    NameSepNumber { name: &'a str, number: &'a str },
-    RoundBrackets(&'a str),
-    SquareBrackets(&'a str),
-    Other(&'a str),
+#[derive(Debug, PartialEq, Eq)]
+pub(super) enum UaToken<'a, S: ?Sized> {
+    NameSepNumber { name: &'a S, number: &'a S },
+    RoundBrackets(&'a S),
+    SquareBrackets(&'a S),
+    Other(&'a S),
 }
 
-pub(super) struct Tokenizer<'a> {
-    rest: &'a str,
+impl<S: ?Sized> Clone for UaToken<'_, S> {
+    fn clone(&self) -> Self {
+        *self
+    }
 }
 
-impl<'a> Tokenizer<'a> {
-    pub(super) const fn new(input: &'a str) -> Self {
+impl<S: ?Sized> Copy for UaToken<'_, S> {}
+
+pub(super) struct Tokenizer<'a, S: ?Sized> {
+    rest: &'a S,
+}
+
+impl<'a, S: ?Sized> Tokenizer<'a, S> {
+    pub(super) const fn new(input: &'a S) -> Self {
         Self { rest: input }
     }
 }
 
-impl<'a> Iterator for Tokenizer<'a> {
-    type Item = UaToken<'a>;
+impl<'a, S: UaSlice + ?Sized> Iterator for Tokenizer<'a, S> {
+    type Item = UaToken<'a, S>;
 
     fn next(&mut self) -> Option<Self::Item> {
-        self.rest = self
-            .rest
-            .trim_start_matches(|c: char| c.is_whitespace() || c == ';');
-        if self.rest.is_empty() {
+        self.rest = self.rest.trim_start_whitespace_or_semicolon();
+        if self.rest.as_bytes().is_empty() {
             return None;
         }
 
-        if let Some(after_open) = self.rest.strip_prefix('(') {
+        if let Some(after_open) = self.rest.strip_ascii_prefix("(") {
             let (content, remaining) = split_round_brackets(after_open);
             self.rest = remaining;
             return Some(UaToken::RoundBrackets(content));
         }
 
-        if let Some(after_open) = self.rest.strip_prefix('[') {
-            let (content, remaining) = after_open.split_once(']').unwrap_or((after_open, ""));
-            if let Some(after_slash) = remaining.strip_prefix('/') {
+        if let Some(after_open) = self.rest.strip_ascii_prefix("[") {
+            let (content, remaining) = after_open
+                .split_once_ascii(b']')
+                .unwrap_or((after_open, S::EMPTY));
+            if let Some(after_slash) = remaining.strip_ascii_prefix("/") {
                 let (number, next_rest) = split_word(after_slash);
-                if !content.is_empty()
-                    && !content.contains([';', '/', ' '])
+                if !content.as_bytes().is_empty()
+                    && !content
+                        .as_bytes()
+                        .iter()
+                        .any(|&b| matches!(b, b';' | b'/' | b' '))
                     && number.as_bytes().first().is_some_and(u8::is_ascii_digit)
                 {
                     self.rest = next_rest;
@@ -57,20 +70,24 @@ impl<'a> Iterator for Tokenizer<'a> {
 
         let (word, rest) = split_word(self.rest);
 
-        if let Some((name, number)) = word.rsplit_once('/') {
-            if !name.is_empty()
-                && !name.contains("://")
+        if let Some((name, number)) = word.rsplit_once_ascii(b'/') {
+            if !name.as_bytes().is_empty()
+                && !name.as_bytes().windows(3).any(|w| w == b"://")
                 && number.as_bytes().first().is_some_and(u8::is_ascii_digit)
             {
                 self.rest = rest;
                 return Some(UaToken::NameSepNumber { name, number });
             }
         } else {
-            let after_ws = rest.trim_start();
-            if !after_ws.starts_with(['(', '[']) {
+            let after_ws = rest.trim_start_whitespace();
+            if !after_ws
+                .as_bytes()
+                .first()
+                .is_some_and(|&b| matches!(b, b'(' | b'['))
+            {
                 let (number, next_rest) = split_word(after_ws);
                 if number.as_bytes().first().is_some_and(u8::is_ascii_digit)
-                    && !number.contains('/')
+                    && !number.as_bytes().contains(&b'/')
                 {
                     self.rest = next_rest;
                     return Some(UaToken::NameSepNumber { name: word, number });
@@ -83,26 +100,38 @@ impl<'a> Iterator for Tokenizer<'a> {
     }
 }
 
-fn split_round_brackets(after_open: &str) -> (&str, &str) {
+fn split_round_brackets<S: UaSlice + ?Sized>(after_open: &S) -> (&S, &S) {
     let mut depth = 1usize;
-    for (idx, b) in after_open.bytes().enumerate() {
+    for (idx, &b) in after_open.as_bytes().iter().enumerate() {
         match b {
-            b'(' => depth += 1,
+            b'(' => depth = depth.saturating_add(1),
             b')' => {
-                depth -= 1;
+                depth = depth.saturating_sub(1);
                 if depth == 0 {
-                    return (&after_open[..idx], &after_open[idx + 1..]);
+                    if let Some((content, with_close)) = after_open.split_at_checked(idx)
+                        && let Some(remaining) = with_close.strip_ascii_prefix(")")
+                    {
+                        return (content, remaining);
+                    }
+                    break;
                 }
             }
             _ => {}
         }
     }
-    (after_open, "")
+    (after_open, S::EMPTY)
 }
 
-fn split_word(s: &str) -> (&str, &str) {
-    let end = s.find([' ', '\t', ';', '(', '[']).unwrap_or(s.len());
-    s.split_at(end)
+fn split_word<S: UaSlice + ?Sized>(s: &S) -> (&S, &S) {
+    if let Some(end) = s
+        .as_bytes()
+        .iter()
+        .position(|&b| matches!(b, b' ' | b'\t' | b';' | b'(' | b'['))
+        && let Some(pair) = s.split_at_checked(end)
+    {
+        return pair;
+    }
+    (s, S::EMPTY)
 }
 
 #[cfg(test)]
