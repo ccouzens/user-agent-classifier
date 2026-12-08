@@ -10,7 +10,7 @@ Parses a `User-Agent` header string in a single pass without heap allocations
 or regular expressions, returning a [`Classification`] with `browser.name`
 borrowed from `ua`.
 
-Accepts `&str`, `&[u8]`, or [`&AsciiStr`](crate::AsciiStr).
+Accepts `&str`, `&[u8]`, or [`AsciiStr`](crate::AsciiStr).
 
 Note that `browser.name` is unbounded; do not use it directly as a
 high-cardinality metric label without an allowlist or cap.

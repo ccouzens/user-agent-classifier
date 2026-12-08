@@ -1,10 +1,10 @@
 use crate::ascii::AsciiStr;
 
 /**
-Slice reference types accepted by [`parse`](crate::parse) and stored in
+Slice types accepted by [`parse`](crate::parse) and stored in
 [`Browser::name`](crate::Browser::name).
 
-Implemented for `&'a str`, `&'a [u8]`, and [`&'a AsciiStr`](AsciiStr).
+Implemented for `&'a str`, `&'a [u8]`, and [`AsciiStr<'a>`](AsciiStr).
 */
 pub trait UaSlice<'a>: Copy {
     fn empty() -> Self;
@@ -90,7 +90,7 @@ impl<'a> UaSlice<'a> for &'a [u8] {
     }
 }
 
-impl<'a> UaSlice<'a> for &'a AsciiStr {
+impl<'a> UaSlice<'a> for AsciiStr<'a> {
     fn empty() -> Self {
         AsciiStr::EMPTY
     }
