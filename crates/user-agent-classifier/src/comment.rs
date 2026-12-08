@@ -1,6 +1,8 @@
 use super::{
     Browser, ReportedPlatform,
-    input::{SplitAscii, SplitWhitespace, UaSlice},
+    input::{
+        SplitAscii, SplitWhitespace, UaSlice, contains_ascii_whitespace, trim_ascii_whitespace,
+    },
     parse::{parse_version, parse_version_3},
 };
 
@@ -42,7 +44,7 @@ impl<S: ?Sized> Default for CommentInfo<'_, S> {
 pub(super) fn parse_comment<S: UaSlice + ?Sized>(comment: &S) -> CommentInfo<'_, S> {
     let mut info = CommentInfo::default();
     let mut segments = SplitAscii::new(comment, b';')
-        .map(S::trim_whitespace)
+        .map(trim_ascii_whitespace)
         .peekable();
     let mut first_segment: Option<&S> = None;
 
@@ -159,7 +161,9 @@ fn parse_comment_browser<S: UaSlice + ?Sized>(segment: &S) -> Option<Browser<'_,
 fn parse_comment_at_browser<S: UaSlice + ?Sized>(segment: &S) -> Option<Browser<'_, S>> {
     let (name, rest) = segment.split_once_ascii(b' ')?;
     let (tag, version_str) = rest.split_once_ascii(b'@')?;
-    if name.as_bytes().is_empty() || tag.as_bytes().is_empty() || version_str.contains_whitespace()
+    if name.as_bytes().is_empty()
+        || tag.as_bytes().is_empty()
+        || contains_ascii_whitespace(version_str)
     {
         return None;
     }

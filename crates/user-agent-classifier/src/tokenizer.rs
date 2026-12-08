@@ -1,4 +1,6 @@
-use super::input::UaSlice;
+use super::input::{
+    UaSlice, trim_start_ascii_whitespace, trim_start_ascii_whitespace_or_semicolon,
+};
 
 /**
 A single zero-allocation token produced from a `User-Agent` string.
@@ -33,7 +35,7 @@ impl<'a, S: UaSlice + ?Sized> Iterator for Tokenizer<'a, S> {
     type Item = UaToken<'a, S>;
 
     fn next(&mut self) -> Option<Self::Item> {
-        self.rest = self.rest.trim_start_whitespace_or_semicolon();
+        self.rest = trim_start_ascii_whitespace_or_semicolon(self.rest);
         if self.rest.as_bytes().is_empty() {
             return None;
         }
@@ -79,7 +81,7 @@ impl<'a, S: UaSlice + ?Sized> Iterator for Tokenizer<'a, S> {
                 return Some(UaToken::NameSepNumber { name, number });
             }
         } else {
-            let after_ws = rest.trim_start_whitespace();
+            let after_ws = trim_start_ascii_whitespace(rest);
             if !after_ws
                 .as_bytes()
                 .first()

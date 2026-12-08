@@ -1,5 +1,4 @@
 import type { PatchVersion } from "./engine.mts";
-import { opsFor, type UaOps, type UaSlice } from "./input.mts";
 
 /**
  * Bounded platform classification as reported in the `User-Agent` string.
@@ -44,37 +43,36 @@ export function reportedPlatformVersion(
 	}
 }
 
-export function parsePlatformSegment<T extends UaSlice = string>(
-	segment: T,
+export function parsePlatformSegment(
+	segment: string,
 	current: ReportedPlatform | undefined,
-	parseLeadingU16: (s: T) => number | undefined,
-	ops: UaOps<T> = opsFor(segment),
+	parseLeadingU16: (s: string) => number | undefined,
 ): ReportedPlatform | undefined {
-	const words = ops.splitWhitespace(segment);
+	const words = splitWhitespace(segment);
 	for (let i = 0; i < words.length; i++) {
 		const word = words[i];
 		if (word === undefined) {
 			break;
 		}
 		if (
-			ops.equalsAscii(word, "Android") &&
+			word === "Android" &&
 			(current === undefined || current.name === "Linux")
 		) {
 			const next = words[i + 1];
 			const version =
 				next !== undefined
-					? (parsePlatformVersion(next, parseLeadingU16, ops) ?? null)
+					? (parsePlatformVersion(next, parseLeadingU16) ?? null)
 					: null;
 			return { name: "Android", version };
 		}
 		if (
-			ops.equalsAscii(word, "CrOS") &&
+			word === "CrOS" &&
 			(current === undefined || current.name === "Linux")
 		) {
 			const verWord = words[i + 2];
 			const parsed =
 				verWord !== undefined
-					? parsePlatformVersion(verWord, parseLeadingU16, ops)
+					? parsePlatformVersion(verWord, parseLeadingU16)
 					: undefined;
 			const version =
 				parsed !== undefined &&
@@ -84,50 +82,45 @@ export function parsePlatformSegment<T extends UaSlice = string>(
 			return { name: "CrOS", version };
 		}
 		if (
-			ops.equalsAscii(word, "iPhone") &&
+			word === "iPhone" &&
 			(current === undefined ||
 				current.name === "Linux" ||
 				(current.name === "iPhone" && current.version === null))
 		) {
 			let version: PatchVersion | null = null;
-			const next = words[i + 1];
-			if (next !== undefined && ops.equalsAscii(next, "OS")) {
+			if (words[i + 1] === "OS") {
 				const verWord = words[i + 2];
 				if (verWord !== undefined) {
-					version =
-						parsePlatformVersion(verWord, parseLeadingU16, ops) ?? null;
+					version = parsePlatformVersion(verWord, parseLeadingU16) ?? null;
 				}
 			}
 			return { name: "iPhone", version };
 		}
 		if (
-			ops.equalsAscii(word, "iPad") &&
+			word === "iPad" &&
 			(current === undefined ||
 				current.name === "Linux" ||
 				(current.name === "iPad" && current.version === null))
 		) {
 			let version: PatchVersion | null = null;
-			const next = words[i + 1];
-			if (next !== undefined && ops.equalsAscii(next, "OS")) {
+			if (words[i + 1] === "OS") {
 				const verWord = words[i + 2];
 				if (verWord !== undefined) {
-					version =
-						parsePlatformVersion(verWord, parseLeadingU16, ops) ?? null;
+					version = parsePlatformVersion(verWord, parseLeadingU16) ?? null;
 				}
 			}
 			return { name: "iPad", version };
 		}
 		if (
-			ops.equalsAscii(word, "CPU") &&
+			word === "CPU" &&
 			current?.name === "iPad" &&
 			current.version === null
 		) {
-			const next = words[i + 1];
-			if (next !== undefined && ops.equalsAscii(next, "OS")) {
+			if (words[i + 1] === "OS") {
 				const verWord = words[i + 2];
 				const version =
 					verWord !== undefined
-						? parsePlatformVersion(verWord, parseLeadingU16, ops)
+						? parsePlatformVersion(verWord, parseLeadingU16)
 						: undefined;
 				if (version !== undefined) {
 					return { name: "iPad", version };
@@ -135,22 +128,15 @@ export function parsePlatformSegment<T extends UaSlice = string>(
 			}
 		}
 		if (
-			ops.equalsAscii(word, "Mac") &&
+			word === "Mac" &&
 			current?.name === "Macintosh" &&
 			current.version === null
 		) {
-			const next1 = words[i + 1];
-			const next2 = words[i + 2];
-			if (
-				next1 !== undefined &&
-				next2 !== undefined &&
-				ops.equalsAscii(next1, "OS") &&
-				ops.equalsAscii(next2, "X")
-			) {
+			if (words[i + 1] === "OS" && words[i + 2] === "X") {
 				const verWord = words[i + 3];
 				const parsed =
 					verWord !== undefined
-						? parsePlatformVersion(verWord, parseLeadingU16, ops)
+						? parsePlatformVersion(verWord, parseLeadingU16)
 						: undefined;
 				if (
 					parsed !== undefined &&
@@ -162,16 +148,15 @@ export function parsePlatformSegment<T extends UaSlice = string>(
 			}
 		}
 		if (
-			ops.equalsAscii(word, "Windows") &&
+			word === "Windows" &&
 			(current === undefined || current.name === "Linux")
 		) {
 			let version: PatchVersion | null = null;
-			const next = words[i + 1];
-			if (next !== undefined && ops.equalsAscii(next, "NT")) {
+			if (words[i + 1] === "NT") {
 				const verWord = words[i + 2];
 				const parsed =
 					verWord !== undefined
-						? parsePlatformVersion(verWord, parseLeadingU16, ops)
+						? parsePlatformVersion(verWord, parseLeadingU16)
 						: undefined;
 				if (
 					parsed !== undefined &&
@@ -183,44 +168,38 @@ export function parsePlatformSegment<T extends UaSlice = string>(
 			return { name: "Windows", version };
 		}
 		if (
-			ops.equalsAscii(word, "Macintosh") &&
+			word === "Macintosh" &&
 			(current === undefined || current.name === "Linux")
 		) {
 			return { name: "Macintosh", version: null };
 		}
-		if (ops.equalsAscii(word, "Linux") && current === undefined) {
+		if (word === "Linux" && current === undefined) {
 			return { name: "Linux" };
 		}
-		if (ops.equalsAscii(word, "PlayStation") && current === undefined) {
+		if (word === "PlayStation" && current === undefined) {
 			const next = words[i + 1];
-			if (next !== undefined) {
-				const ps4 = ops.stripAsciiPrefix(next, "4/");
-				if (ps4 !== undefined) {
-					return {
-						name: "PlayStation4",
-						version: parsePlatformVersion(ps4, parseLeadingU16, ops) ?? null,
-					};
-				}
-				const ps5 = ops.stripAsciiPrefix(next, "5/");
-				if (ps5 !== undefined) {
-					return {
-						name: "PlayStation5",
-						version: parsePlatformVersion(ps5, parseLeadingU16, ops) ?? null,
-					};
-				}
+			if (next?.startsWith("4/")) {
+				return {
+					name: "PlayStation4",
+					version: parsePlatformVersion(next.slice(2), parseLeadingU16) ?? null,
+				};
+			}
+			if (next?.startsWith("5/")) {
+				return {
+					name: "PlayStation5",
+					version: parsePlatformVersion(next.slice(2), parseLeadingU16) ?? null,
+				};
 			}
 		}
 		if (
-			ops.equalsAscii(word, "Xbox") &&
-			(current === undefined || current.name === "Windows")
+			word === "Xbox" &&
+			(current === undefined || current.name === "Windows") &&
+			words[i + 1] === "One"
 		) {
-			const next = words[i + 1];
-			if (next !== undefined && ops.equalsAscii(next, "One")) {
-				return { name: "XboxOne" };
-			}
+			return { name: "XboxOne" };
 		}
 		if (
-			ops.equalsAscii(word, "Tizen") &&
+			word === "Tizen" &&
 			(current === undefined || current.name === "Linux")
 		) {
 			const next = words[i + 1];
@@ -228,12 +207,12 @@ export function parsePlatformSegment<T extends UaSlice = string>(
 				name: "Tizen",
 				version:
 					next !== undefined
-						? (parsePlatformVersion(next, parseLeadingU16, ops) ?? null)
+						? (parsePlatformVersion(next, parseLeadingU16) ?? null)
 						: null,
 			};
 		}
 		if (
-			ops.equalsAscii(word, "Web0S") &&
+			word === "Web0S" &&
 			(current === undefined || current.name === "Linux")
 		) {
 			return { name: "WebOS" };
@@ -242,12 +221,11 @@ export function parsePlatformSegment<T extends UaSlice = string>(
 	return undefined;
 }
 
-function parsePlatformVersion<T extends UaSlice>(
-	version: T,
-	parseLeadingU16: (s: T) => number | undefined,
-	ops: UaOps<T>,
+function parsePlatformVersion(
+	version: string,
+	parseLeadingU16: (s: string) => number | undefined,
 ): PatchVersion | undefined {
-	const parts = splitDotOrUnderscore(version, ops);
+	const parts = splitDotOrUnderscore(version);
 	const first = parts[0];
 	if (first === undefined) {
 		return undefined;
@@ -263,17 +241,46 @@ function parsePlatformVersion<T extends UaSlice>(
 	return [major, minor, patch];
 }
 
-function splitDotOrUnderscore<T extends UaSlice>(s: T, ops: UaOps<T>): T[] {
-	const parts: T[] = [];
+function splitDotOrUnderscore(s: string): string[] {
+	const parts: string[] = [];
 	let start = 0;
-	const len = ops.length(s);
-	for (let i = 0; i < len; i++) {
-		const code = ops.byteAt(s, i);
+	for (let i = 0; i < s.length; i++) {
+		const code = s.charCodeAt(i);
 		if (code === 0x2e /* '.' */ || code === 0x5f /* '_' */) {
-			parts.push(ops.slice(s, start, i));
+			parts.push(s.slice(start, i));
 			start = i + 1;
 		}
 	}
-	parts.push(ops.slice(s, start));
+	parts.push(s.slice(start));
 	return parts;
+}
+
+function isWhitespaceCode(code: number): boolean {
+	return (
+		code === 0x20 ||
+		code === 0x09 ||
+		code === 0x0a ||
+		code === 0x0d ||
+		code === 0x0b ||
+		code === 0x0c
+	);
+}
+
+function splitWhitespace(s: string): string[] {
+	const words: string[] = [];
+	let start = -1;
+	for (let i = 0; i < s.length; i++) {
+		if (isWhitespaceCode(s.charCodeAt(i))) {
+			if (start !== -1) {
+				words.push(s.slice(start, i));
+				start = -1;
+			}
+		} else if (start === -1) {
+			start = i;
+		}
+	}
+	if (start !== -1) {
+		words.push(s.slice(start));
+	}
+	return words;
 }

@@ -24,11 +24,6 @@ pub trait UaSlice: UaInput<Slice = Self> + 'static {
     fn strip_ascii_prefix(&self, prefix: &str) -> Option<&Self>;
     fn split_once_ascii(&self, sep: u8) -> Option<(&Self, &Self)>;
     fn rsplit_once_ascii(&self, sep: u8) -> Option<(&Self, &Self)>;
-    fn trim_whitespace(&self) -> &Self;
-    fn trim_start_whitespace(&self) -> &Self;
-    fn trim_start_whitespace_or_semicolon(&self) -> &Self;
-    fn contains_whitespace(&self) -> bool;
-    fn next_whitespace_word(&self) -> Option<(&Self, &Self)>;
 }
 
 impl UaInput for str {
@@ -71,33 +66,6 @@ impl UaSlice for str {
             str::rsplit_once(self, sep as char)
         } else {
             None
-        }
-    }
-
-    fn trim_whitespace(&self) -> &Self {
-        str::trim(self)
-    }
-
-    fn trim_start_whitespace(&self) -> &Self {
-        str::trim_start(self)
-    }
-
-    fn trim_start_whitespace_or_semicolon(&self) -> &Self {
-        str::trim_start_matches(self, |c: char| c.is_whitespace() || c == ';')
-    }
-
-    fn contains_whitespace(&self) -> bool {
-        str::contains(self, char::is_whitespace)
-    }
-
-    fn next_whitespace_word(&self) -> Option<(&Self, &Self)> {
-        let trimmed = self.trim_start();
-        if trimmed.is_empty() {
-            return None;
-        }
-        match trimmed.find(char::is_whitespace) {
-            Some(idx) => trimmed.split_at_checked(idx),
-            None => Some((trimmed, "")),
         }
     }
 }
@@ -149,39 +117,6 @@ impl UaSlice for [u8] {
         let (head, tail) = <[u8]>::split_at_checked(self, idx)?;
         let (_, rest) = <[u8]>::split_at_checked(tail, 1)?;
         Some((head, rest))
-    }
-
-    fn trim_whitespace(&self) -> &Self {
-        self.trim_ascii()
-    }
-
-    fn trim_start_whitespace(&self) -> &Self {
-        self.trim_ascii_start()
-    }
-
-    fn trim_start_whitespace_or_semicolon(&self) -> &Self {
-        match self
-            .iter()
-            .position(|&b| !(b.is_ascii_whitespace() || b == b';'))
-        {
-            Some(idx) => self.get(idx..).unwrap_or(b""),
-            None => b"",
-        }
-    }
-
-    fn contains_whitespace(&self) -> bool {
-        self.iter().any(u8::is_ascii_whitespace)
-    }
-
-    fn next_whitespace_word(&self) -> Option<(&Self, &Self)> {
-        let trimmed = self.trim_ascii_start();
-        if trimmed.is_empty() {
-            return None;
-        }
-        match trimmed.iter().position(u8::is_ascii_whitespace) {
-            Some(idx) => <[u8]>::split_at_checked(trimmed, idx),
-            None => Some((trimmed, b"")),
-        }
     }
 }
 
@@ -242,38 +177,45 @@ impl UaSlice for AsciiStr {
             )
         })
     }
+}
 
-    fn trim_whitespace(&self) -> &Self {
-        // SAFETY: `self` is valid ASCII, so any subslice of `self` is valid ASCII.
-        unsafe { AsciiStr::from_bytes_unchecked(self.as_bytes().trim_ascii()) }
-    }
+pub(crate) fn trim_ascii_whitespace<S: UaSlice + ?Sized>(s: &S) -> &S {
+    let bytes = s.as_bytes();
+    let Some(start) = bytes.iter().position(|b| !b.is_ascii_whitespace()) else {
+        return S::EMPTY;
+    };
+    let Some(end_rev) = bytes.iter().rposition(|b| !b.is_ascii_whitespace()) else {
+        return S::EMPTY;
+    };
+    let Some((_, from_start)) = s.split_at_checked(start) else {
+        return S::EMPTY;
+    };
+    let len = end_rev.saturating_sub(start).saturating_add(1);
+    from_start
+        .split_at_checked(len)
+        .map_or(from_start, |(trimmed, _)| trimmed)
+}
 
-    fn trim_start_whitespace(&self) -> &Self {
-        // SAFETY: `self` is valid ASCII, so any subslice of `self` is valid ASCII.
-        unsafe { AsciiStr::from_bytes_unchecked(self.as_bytes().trim_ascii_start()) }
+pub(crate) fn trim_start_ascii_whitespace<S: UaSlice + ?Sized>(s: &S) -> &S {
+    match s.as_bytes().iter().position(|b| !b.is_ascii_whitespace()) {
+        Some(start) => s.split_at_checked(start).map_or(S::EMPTY, |(_, rest)| rest),
+        None => S::EMPTY,
     }
+}
 
-    fn trim_start_whitespace_or_semicolon(&self) -> &Self {
-        // SAFETY: `self` is valid ASCII, so any subslice of `self` is valid ASCII.
-        unsafe {
-            AsciiStr::from_bytes_unchecked(self.as_bytes().trim_start_whitespace_or_semicolon())
-        }
+pub(crate) fn trim_start_ascii_whitespace_or_semicolon<S: UaSlice + ?Sized>(s: &S) -> &S {
+    match s
+        .as_bytes()
+        .iter()
+        .position(|&b| !(b.is_ascii_whitespace() || b == b';'))
+    {
+        Some(start) => s.split_at_checked(start).map_or(S::EMPTY, |(_, rest)| rest),
+        None => S::EMPTY,
     }
+}
 
-    fn contains_whitespace(&self) -> bool {
-        self.as_bytes().contains_whitespace()
-    }
-
-    fn next_whitespace_word(&self) -> Option<(&Self, &Self)> {
-        let (a, b) = self.as_bytes().next_whitespace_word()?;
-        // SAFETY: `self` is valid ASCII, so any subslice of `self` is valid ASCII.
-        Some(unsafe {
-            (
-                AsciiStr::from_bytes_unchecked(a),
-                AsciiStr::from_bytes_unchecked(b),
-            )
-        })
-    }
+pub(crate) fn contains_ascii_whitespace<S: UaSlice + ?Sized>(s: &S) -> bool {
+    s.as_bytes().iter().any(u8::is_ascii_whitespace)
 }
 
 pub(crate) struct SplitAscii<'a, S: ?Sized> {
@@ -319,8 +261,20 @@ impl<'a, S: UaSlice + ?Sized> Iterator for SplitWhitespace<'a, S> {
     type Item = &'a S;
 
     fn next(&mut self) -> Option<Self::Item> {
-        let (word, rest) = self.rest.next_whitespace_word()?;
-        self.rest = rest;
-        Some(word)
+        let trimmed = trim_start_ascii_whitespace(self.rest);
+        if trimmed.as_bytes().is_empty() {
+            return None;
+        }
+        match trimmed.as_bytes().iter().position(u8::is_ascii_whitespace) {
+            Some(idx) => {
+                let (word, rest) = trimmed.split_at_checked(idx)?;
+                self.rest = rest;
+                Some(word)
+            }
+            None => {
+                self.rest = S::EMPTY;
+                Some(trimmed)
+            }
+        }
     }
 }
