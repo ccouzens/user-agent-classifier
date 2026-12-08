@@ -31,6 +31,7 @@ assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some(("Safari", Some((27
 */
 
 #![no_std]
+#![forbid(unsafe_code)]
 
 #[cfg(test)]
 extern crate std;
