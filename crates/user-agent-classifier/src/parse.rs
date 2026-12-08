@@ -1,7 +1,7 @@
 use super::{
     Browser, Classification, Engine, ReportedPlatform,
     comment::parse_comment,
-    input::{SplitAscii, UaInput, UaSlice},
+    input::{SplitAscii, UaSlice},
     tokenizer::{Tokenizer, UaToken},
 };
 
@@ -10,7 +10,7 @@ Parses a `User-Agent` header string in a single pass without heap allocations
 or regular expressions, returning a [`Classification`] with `browser.name`
 borrowed from `ua`.
 
-Accepts `&str`, `&[u8]`, `&[u8; N]`, or [`&AsciiStr`](crate::AsciiStr).
+Accepts `&str`, `&[u8]`, or [`&AsciiStr`](crate::AsciiStr).
 
 Note that `browser.name` is unbounded; do not use it directly as a
 high-cardinality metric label without an allowlist or cap.
@@ -31,11 +31,7 @@ assert_eq!(parsed.engine, Engine::WebKit { version: Some((27, 2)) });
 assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some(("Safari", Some((27, 2, 0)))));
 ```
 */
-pub fn parse<'a, S: UaInput + ?Sized>(ua: &'a S) -> Classification<'a, S::Slice> {
-    parse_slice(ua.as_ua_slice())
-}
-
-fn parse_slice<'a, S: UaSlice + ?Sized>(ua: &'a S) -> Classification<'a, S> {
+pub fn parse<'a, S: UaSlice + ?Sized>(ua: &'a S) -> Classification<'a, S> {
     let mut reported_platform = ReportedPlatform::Other;
     let mut is_mobile = false;
     let mut is_bot = false;
@@ -456,24 +452,19 @@ mod tests {
     }
 
     #[test]
-    fn test_parse_byte_array_and_ascii() {
+    fn test_parse_bytes_and_ascii() {
         let ua_bytes = b"Mozilla/5.0 (iPhone; CPU iPhone OS 27_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1";
-        let from_array = crate::parse(ua_bytes);
-        let from_slice = crate::parse(ua_bytes.as_slice());
+        let from_slice = crate::parse(&ua_bytes[..]);
         let from_ascii = crate::parse(AsciiStr::from_bytes(ua_bytes).unwrap());
 
-        assert_eq!(
-            from_array.browser.map(|b| b.name),
-            Some(b"Safari".as_slice())
-        );
         assert_eq!(
             from_slice.browser.map(|b| b.name),
             Some(b"Safari".as_slice())
         );
         assert_eq!(from_ascii.browser.map(|b| b.name.as_str()), Some("Safari"));
-        assert!(from_array.is_mobile);
+        assert!(from_slice.is_mobile);
         assert_eq!(
-            from_array.reported_platform,
+            from_slice.reported_platform,
             ReportedPlatform::IPhone {
                 version: Some((27, 2, 0))
             }

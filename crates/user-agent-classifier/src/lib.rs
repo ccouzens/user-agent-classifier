@@ -49,6 +49,6 @@ pub use ascii::AsciiStr;
 pub use browser::Browser;
 pub use classification::Classification;
 pub use engine::Engine;
-pub use input::{UaInput, UaSlice};
+pub use input::UaSlice;
 pub use parse::parse;
 pub use reported_platform::ReportedPlatform;

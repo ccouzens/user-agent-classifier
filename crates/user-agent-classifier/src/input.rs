@@ -1,21 +1,12 @@
 use crate::ascii::AsciiStr;
 
 /**
-Input types accepted by [`parse`](crate::parse).
-
-Implemented for `str`, `[u8]`, `[u8; N]`, and [`AsciiStr`].
-*/
-pub trait UaInput {
-    type Slice: UaSlice + ?Sized;
-
-    fn as_ua_slice(&self) -> &Self::Slice;
-}
-
-/**
-Slice representation used internally by [`parse`](crate::parse) and returned in
+Slice types accepted by [`parse`](crate::parse) and returned in
 [`Browser::name`](crate::Browser::name).
+
+Implemented for `str`, `[u8]`, and [`AsciiStr`].
 */
-pub trait UaSlice: UaInput<Slice = Self> + 'static {
+pub trait UaSlice: 'static {
     const EMPTY: &'static Self;
 
     fn from_ascii_literal(s: &'static str) -> &'static Self;
@@ -24,14 +15,6 @@ pub trait UaSlice: UaInput<Slice = Self> + 'static {
     fn strip_ascii_prefix(&self, prefix: &str) -> Option<&Self>;
     fn split_once_ascii(&self, sep: u8) -> Option<(&Self, &Self)>;
     fn rsplit_once_ascii(&self, sep: u8) -> Option<(&Self, &Self)>;
-}
-
-impl UaInput for str {
-    type Slice = str;
-
-    fn as_ua_slice(&self) -> &Self::Slice {
-        self
-    }
 }
 
 impl UaSlice for str {
@@ -70,22 +53,6 @@ impl UaSlice for str {
     }
 }
 
-impl UaInput for [u8] {
-    type Slice = [u8];
-
-    fn as_ua_slice(&self) -> &Self::Slice {
-        self
-    }
-}
-
-impl<const N: usize> UaInput for [u8; N] {
-    type Slice = [u8];
-
-    fn as_ua_slice(&self) -> &Self::Slice {
-        self.as_slice()
-    }
-}
-
 impl UaSlice for [u8] {
     const EMPTY: &'static Self = b"";
 
@@ -117,14 +84,6 @@ impl UaSlice for [u8] {
         let (head, tail) = <[u8]>::split_at_checked(self, idx)?;
         let (_, rest) = <[u8]>::split_at_checked(tail, 1)?;
         Some((head, rest))
-    }
-}
-
-impl UaInput for AsciiStr {
-    type Slice = AsciiStr;
-
-    fn as_ua_slice(&self) -> &Self::Slice {
-        self
     }
 }
 
