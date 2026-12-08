@@ -1,10 +1,8 @@
-use crate::ascii::AsciiStr;
-
 /**
 Slice types accepted by [`parse`](crate::parse) and stored in
 [`Browser::name`](crate::Browser::name).
 
-Implemented for `&'a str`, `&'a [u8]`, and [`AsciiStr<'a>`](AsciiStr).
+Implemented for `&'a str` and `&'a [u8]`.
 */
 pub trait UaSlice<'a>: Copy {
     fn empty() -> Self;
@@ -87,59 +85,6 @@ impl<'a> UaSlice<'a> for &'a [u8] {
         let (head, tail) = <[u8]>::split_at_checked(self, idx)?;
         let (_, rest) = <[u8]>::split_at_checked(tail, 1)?;
         Some((head, rest))
-    }
-}
-
-impl<'a> UaSlice<'a> for AsciiStr<'a> {
-    fn empty() -> Self {
-        AsciiStr::EMPTY
-    }
-
-    fn from_ascii_literal(s: &'static str) -> Self {
-        AsciiStr::from_str(s).unwrap_or(AsciiStr::EMPTY)
-    }
-
-    fn as_bytes(self) -> &'a [u8] {
-        AsciiStr::as_bytes(self)
-    }
-
-    fn split_at_checked(self, mid: usize) -> Option<(Self, Self)> {
-        let (a, b) = <[u8]>::split_at_checked(self.as_bytes(), mid)?;
-        // SAFETY: `self` is valid ASCII, so any subslice of `self` is valid ASCII.
-        Some(unsafe {
-            (
-                AsciiStr::from_bytes_unchecked(a),
-                AsciiStr::from_bytes_unchecked(b),
-            )
-        })
-    }
-
-    fn strip_ascii_prefix(self, prefix: &str) -> Option<Self> {
-        let rest = <[u8]>::strip_prefix(self.as_bytes(), prefix.as_bytes())?;
-        // SAFETY: `self` is valid ASCII, so any subslice of `self` is valid ASCII.
-        Some(unsafe { AsciiStr::from_bytes_unchecked(rest) })
-    }
-
-    fn split_once_ascii(self, sep: u8) -> Option<(Self, Self)> {
-        let (a, b) = self.as_bytes().split_once_ascii(sep)?;
-        // SAFETY: `self` is valid ASCII, so any subslice of `self` is valid ASCII.
-        Some(unsafe {
-            (
-                AsciiStr::from_bytes_unchecked(a),
-                AsciiStr::from_bytes_unchecked(b),
-            )
-        })
-    }
-
-    fn rsplit_once_ascii(self, sep: u8) -> Option<(Self, Self)> {
-        let (a, b) = self.as_bytes().rsplit_once_ascii(sep)?;
-        // SAFETY: `self` is valid ASCII, so any subslice of `self` is valid ASCII.
-        Some(unsafe {
-            (
-                AsciiStr::from_bytes_unchecked(a),
-                AsciiStr::from_bytes_unchecked(b),
-            )
-        })
     }
 }
 

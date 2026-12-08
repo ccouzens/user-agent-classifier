@@ -10,7 +10,7 @@ Parses a `User-Agent` header string in a single pass without heap allocations
 or regular expressions, returning a [`Classification`] with `browser.name`
 borrowed from `ua`.
 
-Accepts `&str`, `&[u8]`, or [`AsciiStr`](crate::AsciiStr).
+Accepts `&str` or `&[u8]`.
 
 Note that `browser.name` is unbounded; do not use it directly as a
 high-cardinality metric label without an allowlist or cap.
@@ -398,7 +398,6 @@ pub(super) fn parse_leading_u16(bytes: &[u8]) -> Option<u16> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::AsciiStr;
     #[cfg(feature = "serde")]
     use std::{string::String, vec::Vec};
 
@@ -443,25 +442,18 @@ mod tests {
                     .browser
                     .map(|b| (b.name.as_bytes(), b.version))
             );
-
-            if let Some(ascii) = AsciiStr::from_str(&case.user_agent) {
-                let ascii_actual = serde_json::to_value(parse(ascii)).unwrap();
-                assert_json_diff::assert_json_eq!(ascii_actual, case.expected);
-            }
         }
     }
 
     #[test]
-    fn test_parse_bytes_and_ascii() {
+    fn test_parse_bytes() {
         let ua_bytes = b"Mozilla/5.0 (iPhone; CPU iPhone OS 27_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1";
         let from_slice = crate::parse(&ua_bytes[..]);
-        let from_ascii = crate::parse(AsciiStr::from_bytes(ua_bytes).unwrap());
 
         assert_eq!(
             from_slice.browser.map(|b| b.name),
             Some(b"Safari".as_slice())
         );
-        assert_eq!(from_ascii.browser.map(|b| b.name.as_str()), Some("Safari"));
         assert!(from_slice.is_mobile);
         assert_eq!(
             from_slice.reported_platform,
