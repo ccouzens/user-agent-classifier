@@ -23,7 +23,7 @@ impl<S: UaSlice> Iterator for SplitWhitespace<S> {
             self.rest = rest;
             Some(word)
         } else {
-            self.rest = S::empty();
+            self.rest = S::default();
             Some(trimmed)
         }
     }

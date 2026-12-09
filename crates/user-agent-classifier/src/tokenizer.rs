@@ -41,7 +41,7 @@ impl<S: UaSlice> Iterator for Tokenizer<S> {
         if let Some(after_open) = self.rest.strip_ascii_prefix("[") {
             let (content, remaining) = after_open
                 .split_once_ascii(b']')
-                .unwrap_or_else(|| (after_open, S::empty()));
+                .unwrap_or_else(|| (after_open, S::default()));
             if let Some(after_slash) = remaining.strip_ascii_prefix("/") {
                 let (number, next_rest) = split_word(after_slash);
                 if !content.as_bytes().is_empty()
@@ -113,7 +113,7 @@ fn split_round_brackets<S: UaSlice>(after_open: S) -> (S, S) {
             _ => {}
         }
     }
-    (after_open, S::empty())
+    (after_open, S::default())
 }
 
 fn split_word<S: UaSlice>(s: S) -> (S, S) {
@@ -125,7 +125,7 @@ fn split_word<S: UaSlice>(s: S) -> (S, S) {
     {
         return pair;
     }
-    (s, S::empty())
+    (s, S::default())
 }
 
 #[cfg(test)]

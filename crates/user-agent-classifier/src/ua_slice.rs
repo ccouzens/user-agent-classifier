@@ -4,8 +4,7 @@ Slice types accepted by [`parse`](crate::parse) and stored in
 
 Implemented for `&str` and `&[u8]`.
 */
-pub trait UaSlice: Copy {
-    fn empty() -> Self;
+pub trait UaSlice: Copy + Default {
     fn from_ascii_literal(s: &'static str) -> Self;
     fn as_bytes(&self) -> &[u8];
     fn split_at_checked(self, mid: usize) -> Option<(Self, Self)>;
@@ -15,10 +14,6 @@ pub trait UaSlice: Copy {
 }
 
 impl UaSlice for &str {
-    fn empty() -> Self {
-        ""
-    }
-
     fn from_ascii_literal(s: &'static str) -> Self {
         s
     }
@@ -53,10 +48,6 @@ impl UaSlice for &str {
 }
 
 impl UaSlice for &[u8] {
-    fn empty() -> Self {
-        b""
-    }
-
     fn from_ascii_literal(s: &'static str) -> Self {
         s.as_bytes()
     }
@@ -91,13 +82,13 @@ impl UaSlice for &[u8] {
 pub(crate) fn trim_ascii_whitespace<S: UaSlice>(s: S) -> S {
     let bytes = s.as_bytes();
     let Some(start) = bytes.iter().position(|b| !b.is_ascii_whitespace()) else {
-        return S::empty();
+        return S::default();
     };
     let Some(end_rev) = bytes.iter().rposition(|b| !b.is_ascii_whitespace()) else {
-        return S::empty();
+        return S::default();
     };
     let Some((_, from_start)) = s.split_at_checked(start) else {
-        return S::empty();
+        return S::default();
     };
     let len = end_rev.saturating_sub(start).saturating_add(1);
     from_start
@@ -109,8 +100,8 @@ pub(crate) fn trim_start_ascii_whitespace<S: UaSlice>(s: S) -> S {
     match s.as_bytes().iter().position(|b| !b.is_ascii_whitespace()) {
         Some(start) => s
             .split_at_checked(start)
-            .map_or_else(S::empty, |(_, rest)| rest),
-        None => S::empty(),
+            .map_or_else(S::default, |(_, rest)| rest),
+        None => S::default(),
     }
 }
 
@@ -122,8 +113,8 @@ pub(crate) fn trim_start_ascii_whitespace_or_semicolon<S: UaSlice>(s: S) -> S {
     {
         Some(start) => s
             .split_at_checked(start)
-            .map_or_else(S::empty, |(_, rest)| rest),
-        None => S::empty(),
+            .map_or_else(S::default, |(_, rest)| rest),
+        None => S::default(),
     }
 }
 

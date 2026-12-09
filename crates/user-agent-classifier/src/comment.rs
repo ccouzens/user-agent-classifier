@@ -6,7 +6,7 @@ use super::{
     },
 };
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub(super) struct CommentInfo<S> {
     pub is_mobile: bool,
     pub is_webview: bool,
@@ -16,21 +16,6 @@ pub(super) struct CommentInfo<S> {
     pub reported_platform: Option<ReportedPlatform>,
     pub specific_browser: Option<Browser<S>>,
     pub bot_browser: Option<Browser<S>>,
-}
-
-impl<S> Default for CommentInfo<S> {
-    fn default() -> Self {
-        Self {
-            is_mobile: false,
-            is_webview: false,
-            is_bot: false,
-            trident: None,
-            gecko_rv: None,
-            reported_platform: None,
-            specific_browser: None,
-            bot_browser: None,
-        }
-    }
 }
 
 pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
