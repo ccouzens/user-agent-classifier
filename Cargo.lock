@@ -35,7 +35,7 @@ dependencies = [
 
 [[package]]
 name = "benchmarks"
-version = "0.1.16"
+version = "0.1.17"
 dependencies = [
  "divan",
  "serde",
@@ -371,7 +371,7 @@ checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
 
 [[package]]
 name = "user-agent-classifier"
-version = "0.1.16"
+version = "0.1.17"
 dependencies = [
  "assert-json-diff",
  "serde",
@@ -390,7 +390,7 @@ dependencies = [
 
 [[package]]
 name = "wasm-site"
-version = "0.1.16"
+version = "0.1.17"
 dependencies = [
  "serde",
  "serde_json",
