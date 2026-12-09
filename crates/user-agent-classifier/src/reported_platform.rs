@@ -327,7 +327,7 @@ impl ReportedPlatform {
 }
 
 fn parse_platform_version(version: &[u8]) -> Option<(u16, u16, u16)> {
-    let mut parts = version.split(|&b| b == b'.' || b == b'_');
+    let mut parts = version.split(|&b| matches!(b, b'.' | b'_'));
     let major = super::parse::parse_leading_u16(parts.next()?)?;
     let minor = parts
         .next()

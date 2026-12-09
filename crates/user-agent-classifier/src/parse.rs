@@ -344,7 +344,7 @@ fn is_bot_name(name: &[u8]) -> bool {
             | b"node-fetch"
     ) || name.starts_with(b"meta-")
         || name.starts_with(b"python-")
-        || name.windows(4).any(|w| w == b"bot-" || w == b"Bot-")
+        || name.windows(4).any(|w| matches!(w, b"bot-" | b"Bot-"))
         || [
             b"bot".as_slice(),
             b"Bot",
