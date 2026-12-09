@@ -7,7 +7,7 @@ use super::{Browser, Engine, ReportedPlatform};
 Structured classification parsed from a `User-Agent` string.
 */
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub struct Classification<'a> {
+pub struct Classification<S> {
     /**
     `true` when a `Mobile` token is present in the `User-Agent` (for example
     `Mobile/15E148`, `Mobile Safari`, or `Mobile` in a parenthesized comment).
@@ -35,18 +35,17 @@ pub struct Classification<'a> {
     pub is_bot: bool,
     pub reported_platform: ReportedPlatform,
     pub engine: Engine,
-    pub browser: Option<Browser<'a>>,
+    pub browser: Option<Browser<S>>,
 }
 
 #[cfg(feature = "serde")]
-impl Serialize for Classification<'_> {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        let len = usize::from(self.is_mobile)
-            + usize::from(self.is_webview)
-            + usize::from(self.is_bot)
-            + 1
-            + usize::from(self.reported_platform.version().is_some())
-            + 2;
+impl<S: Serialize> Serialize for Classification<S> {
+    fn serialize<Ser: serde::Serializer>(&self, serializer: Ser) -> Result<Ser::Ok, Ser::Error> {
+        let len = 3usize
+            .saturating_add(usize::from(self.is_mobile))
+            .saturating_add(usize::from(self.is_webview))
+            .saturating_add(usize::from(self.is_bot))
+            .saturating_add(usize::from(self.reported_platform.version().is_some()));
         let mut state = serializer.serialize_struct("Classification", len)?;
         if self.is_mobile {
             state.serialize_field("is_mobile", &true)?;

@@ -417,23 +417,20 @@ export function parseVersion3(raw: string): PatchVersion | undefined {
 }
 
 export function parseLeadingU16(s: string): number | undefined {
-	let digitsEnd = 0;
-	while (digitsEnd < s.length) {
-		const code = s.charCodeAt(digitsEnd);
-		if (code >= 0x30 /* '0' */ && code <= 0x39 /* '9' */) {
-			digitsEnd += 1;
-		} else {
+	let value = 0;
+	let hasDigits = false;
+	for (let i = 0; i < s.length; i++) {
+		const code = s.charCodeAt(i);
+		if (code < 0x30 /* '0' */ || code > 0x39 /* '9' */) {
 			break;
 		}
+		hasDigits = true;
+		value = value * 10 + (code - 0x30);
+		if (value > 65535) {
+			return undefined;
+		}
 	}
-	if (digitsEnd === 0) {
-		return undefined;
-	}
-	const value = Number(s.slice(0, digitsEnd));
-	if (!Number.isInteger(value) || value < 0 || value > 65535) {
-		return undefined;
-	}
-	return value;
+	return hasDigits ? value : undefined;
 }
 
 function splitOnce(s: string, sep: string): [string, string] | undefined {

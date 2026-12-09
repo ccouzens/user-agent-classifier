@@ -31,6 +31,23 @@ assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some(("Safari", Some((27
 */
 
 #![no_std]
+#![forbid(unsafe_code)]
+#![cfg_attr(
+    not(test),
+    deny(
+        clippy::arithmetic_side_effects,
+        clippy::expect_used,
+        clippy::indexing_slicing,
+        clippy::panic,
+        clippy::pedantic,
+        clippy::string_slice,
+        clippy::todo,
+        clippy::unimplemented,
+        clippy::unreachable,
+        clippy::unwrap_used,
+    ),
+    allow(clippy::doc_markdown, clippy::too_many_lines)
+)]
 
 #[cfg(test)]
 extern crate std;
@@ -42,9 +59,11 @@ mod engine;
 mod parse;
 mod reported_platform;
 mod tokenizer;
+mod ua_slice;
 
 pub use browser::Browser;
 pub use classification::Classification;
 pub use engine::Engine;
 pub use parse::parse;
 pub use reported_platform::ReportedPlatform;
+pub use ua_slice::UaSlice;
