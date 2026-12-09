@@ -131,60 +131,8 @@ pub(crate) fn contains_ascii_whitespace<S: UaSlice>(s: S) -> bool {
     s.as_bytes().iter().any(u8::is_ascii_whitespace)
 }
 
-pub(crate) struct SplitAscii<S> {
-    rest: Option<S>,
-    sep: u8,
-}
+mod split_ascii;
+mod split_whitespace;
 
-impl<S> SplitAscii<S> {
-    pub(crate) const fn new(slice: S, sep: u8) -> Self {
-        Self {
-            rest: Some(slice),
-            sep,
-        }
-    }
-}
-
-impl<S: UaSlice> Iterator for SplitAscii<S> {
-    type Item = S;
-
-    fn next(&mut self) -> Option<Self::Item> {
-        let rest = self.rest?;
-        if let Some((head, tail)) = rest.split_once_ascii(self.sep) {
-            self.rest = Some(tail);
-            Some(head)
-        } else {
-            self.rest = None;
-            Some(rest)
-        }
-    }
-}
-
-pub(crate) struct SplitWhitespace<S> {
-    rest: S,
-}
-
-impl<S> SplitWhitespace<S> {
-    pub(crate) const fn new(slice: S) -> Self {
-        Self { rest: slice }
-    }
-}
-
-impl<S: UaSlice> Iterator for SplitWhitespace<S> {
-    type Item = S;
-
-    fn next(&mut self) -> Option<Self::Item> {
-        let trimmed = trim_start_ascii_whitespace(self.rest);
-        if trimmed.as_bytes().is_empty() {
-            return None;
-        }
-        if let Some(idx) = trimmed.as_bytes().iter().position(u8::is_ascii_whitespace) {
-            let (word, rest) = trimmed.split_at_checked(idx)?;
-            self.rest = rest;
-            Some(word)
-        } else {
-            self.rest = S::empty();
-            Some(trimmed)
-        }
-    }
-}
+pub(crate) use split_ascii::SplitAscii;
+pub(crate) use split_whitespace::SplitWhitespace;
