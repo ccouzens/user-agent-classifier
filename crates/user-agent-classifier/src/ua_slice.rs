@@ -2,19 +2,19 @@
 Slice types accepted by [`parse`](crate::parse) and stored in
 [`Browser::name`](crate::Browser::name).
 
-Implemented for `&'a str` and `&'a [u8]`.
+Implemented for `&str` and `&[u8]`.
 */
-pub trait UaSlice<'a>: Copy {
+pub trait UaSlice: Copy {
     fn empty() -> Self;
     fn from_ascii_literal(s: &'static str) -> Self;
-    fn as_bytes(self) -> &'a [u8];
+    fn as_bytes(&self) -> &[u8];
     fn split_at_checked(self, mid: usize) -> Option<(Self, Self)>;
     fn strip_ascii_prefix(self, prefix: &str) -> Option<Self>;
     fn split_once_ascii(self, sep: u8) -> Option<(Self, Self)>;
     fn rsplit_once_ascii(self, sep: u8) -> Option<(Self, Self)>;
 }
 
-impl<'a> UaSlice<'a> for &'a str {
+impl UaSlice for &str {
     fn empty() -> Self {
         ""
     }
@@ -23,7 +23,7 @@ impl<'a> UaSlice<'a> for &'a str {
         s
     }
 
-    fn as_bytes(self) -> &'a [u8] {
+    fn as_bytes(&self) -> &[u8] {
         str::as_bytes(self)
     }
 
@@ -52,7 +52,7 @@ impl<'a> UaSlice<'a> for &'a str {
     }
 }
 
-impl<'a> UaSlice<'a> for &'a [u8] {
+impl UaSlice for &[u8] {
     fn empty() -> Self {
         b""
     }
@@ -61,7 +61,7 @@ impl<'a> UaSlice<'a> for &'a [u8] {
         s.as_bytes()
     }
 
-    fn as_bytes(self) -> &'a [u8] {
+    fn as_bytes(&self) -> &[u8] {
         self
     }
 
@@ -88,7 +88,7 @@ impl<'a> UaSlice<'a> for &'a [u8] {
     }
 }
 
-pub(crate) fn trim_ascii_whitespace<'a, S: UaSlice<'a>>(s: S) -> S {
+pub(crate) fn trim_ascii_whitespace<S: UaSlice>(s: S) -> S {
     let bytes = s.as_bytes();
     let Some(start) = bytes.iter().position(|b| !b.is_ascii_whitespace()) else {
         return S::empty();
@@ -105,7 +105,7 @@ pub(crate) fn trim_ascii_whitespace<'a, S: UaSlice<'a>>(s: S) -> S {
         .map_or(from_start, |(trimmed, _)| trimmed)
 }
 
-pub(crate) fn trim_start_ascii_whitespace<'a, S: UaSlice<'a>>(s: S) -> S {
+pub(crate) fn trim_start_ascii_whitespace<S: UaSlice>(s: S) -> S {
     match s.as_bytes().iter().position(|b| !b.is_ascii_whitespace()) {
         Some(start) => s
             .split_at_checked(start)
@@ -114,7 +114,7 @@ pub(crate) fn trim_start_ascii_whitespace<'a, S: UaSlice<'a>>(s: S) -> S {
     }
 }
 
-pub(crate) fn trim_start_ascii_whitespace_or_semicolon<'a, S: UaSlice<'a>>(s: S) -> S {
+pub(crate) fn trim_start_ascii_whitespace_or_semicolon<S: UaSlice>(s: S) -> S {
     match s
         .as_bytes()
         .iter()
@@ -127,7 +127,7 @@ pub(crate) fn trim_start_ascii_whitespace_or_semicolon<'a, S: UaSlice<'a>>(s: S)
     }
 }
 
-pub(crate) fn contains_ascii_whitespace<'a, S: UaSlice<'a>>(s: S) -> bool {
+pub(crate) fn contains_ascii_whitespace<S: UaSlice>(s: S) -> bool {
     s.as_bytes().iter().any(u8::is_ascii_whitespace)
 }
 
@@ -145,7 +145,7 @@ impl<S> SplitAscii<S> {
     }
 }
 
-impl<'a, S: UaSlice<'a>> Iterator for SplitAscii<S> {
+impl<S: UaSlice> Iterator for SplitAscii<S> {
     type Item = S;
 
     fn next(&mut self) -> Option<Self::Item> {
@@ -170,7 +170,7 @@ impl<S> SplitWhitespace<S> {
     }
 }
 
-impl<'a, S: UaSlice<'a>> Iterator for SplitWhitespace<S> {
+impl<S: UaSlice> Iterator for SplitWhitespace<S> {
     type Item = S;
 
     fn next(&mut self) -> Option<Self::Item> {

@@ -23,7 +23,7 @@ impl<S> Tokenizer<S> {
     }
 }
 
-impl<'a, S: UaSlice<'a>> Iterator for Tokenizer<S> {
+impl<S: UaSlice> Iterator for Tokenizer<S> {
     type Item = UaToken<S>;
 
     fn next(&mut self) -> Option<Self::Item> {
@@ -94,7 +94,7 @@ impl<'a, S: UaSlice<'a>> Iterator for Tokenizer<S> {
     }
 }
 
-fn split_round_brackets<'a, S: UaSlice<'a>>(after_open: S) -> (S, S) {
+fn split_round_brackets<S: UaSlice>(after_open: S) -> (S, S) {
     let mut depth = 1usize;
     for (idx, &b) in after_open.as_bytes().iter().enumerate() {
         match b {
@@ -116,7 +116,7 @@ fn split_round_brackets<'a, S: UaSlice<'a>>(after_open: S) -> (S, S) {
     (after_open, S::empty())
 }
 
-fn split_word<'a, S: UaSlice<'a>>(s: S) -> (S, S) {
+fn split_word<S: UaSlice>(s: S) -> (S, S) {
     if let Some(end) = s
         .as_bytes()
         .iter()

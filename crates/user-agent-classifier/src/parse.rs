@@ -31,7 +31,7 @@ assert_eq!(parsed.engine, Engine::WebKit { version: Some((27, 2)) });
 assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some(("Safari", Some((27, 2, 0)))));
 ```
 */
-pub fn parse<'a, S: UaSlice<'a>>(ua: S) -> Classification<S> {
+pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
     let mut reported_platform = ReportedPlatform::Other;
     let mut is_mobile = false;
     let mut is_bot = false;

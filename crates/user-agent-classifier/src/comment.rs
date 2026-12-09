@@ -33,7 +33,7 @@ impl<S> Default for CommentInfo<S> {
     }
 }
 
-pub(super) fn parse_comment<'a, S: UaSlice<'a>>(comment: S) -> CommentInfo<S> {
+pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
     let mut info = CommentInfo::default();
     let mut segments = SplitAscii::new(comment, b';')
         .map(trim_ascii_whitespace)
@@ -142,7 +142,7 @@ pub(super) fn parse_comment<'a, S: UaSlice<'a>>(comment: S) -> CommentInfo<S> {
     info
 }
 
-fn parse_comment_browser<'a, S: UaSlice<'a>>(segment: S) -> Option<Browser<S>> {
+fn parse_comment_browser<S: UaSlice>(segment: S) -> Option<Browser<S>> {
     let token = SplitWhitespace::new(segment).next()?;
     let (name, version) = token
         .split_once_ascii(b'/')
@@ -150,7 +150,7 @@ fn parse_comment_browser<'a, S: UaSlice<'a>>(segment: S) -> Option<Browser<S>> {
     Some(Browser { name, version })
 }
 
-fn parse_comment_at_browser<'a, S: UaSlice<'a>>(segment: S) -> Option<Browser<S>> {
+fn parse_comment_at_browser<S: UaSlice>(segment: S) -> Option<Browser<S>> {
     let (name, rest) = segment.split_once_ascii(b' ')?;
     let (tag, version_str) = rest.split_once_ascii(b'@')?;
     if name.as_bytes().is_empty()

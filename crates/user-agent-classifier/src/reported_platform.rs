@@ -196,7 +196,7 @@ impl Serialize for ReportedPlatform {
 }
 
 impl ReportedPlatform {
-    pub(super) fn parse_segment<'a, S: super::ua_slice::UaSlice<'a>>(
+    pub(super) fn parse_segment<S: super::ua_slice::UaSlice>(
         segment: S,
         current: Option<Self>,
     ) -> Option<Self> {
@@ -223,12 +223,7 @@ impl ReportedPlatform {
                         None | Some(Self::Linux | Self::IPhone { version: None })
                     ) =>
                 {
-                    let version = if words
-                        .peek()
-                        .copied()
-                        .map(super::ua_slice::UaSlice::as_bytes)
-                        == Some(b"OS")
-                    {
+                    let version = if words.peek().is_some_and(|w| w.as_bytes() == b"OS") {
                         words.next();
                         words
                             .next()
@@ -244,12 +239,7 @@ impl ReportedPlatform {
                         None | Some(Self::Linux | Self::IPad { version: None })
                     ) =>
                 {
-                    let version = if words
-                        .peek()
-                        .copied()
-                        .map(super::ua_slice::UaSlice::as_bytes)
-                        == Some(b"OS")
-                    {
+                    let version = if words.peek().is_some_and(|w| w.as_bytes() == b"OS") {
                         words.next();
                         words
                             .next()
@@ -260,7 +250,7 @@ impl ReportedPlatform {
                     return Some(Self::IPad { version });
                 }
                 b"CPU" if matches!(current, Some(Self::IPad { version: None })) => {
-                    if words.next().map(super::ua_slice::UaSlice::as_bytes) == Some(b"OS")
+                    if words.next().is_some_and(|w| w.as_bytes() == b"OS")
                         && let Some(version) = words
                             .next()
                             .and_then(|w| parse_platform_version(w.as_bytes()))
@@ -271,8 +261,8 @@ impl ReportedPlatform {
                     }
                 }
                 b"Mac" if matches!(current, Some(Self::Macintosh { version: None })) => {
-                    if words.next().map(super::ua_slice::UaSlice::as_bytes) == Some(b"OS")
-                        && words.next().map(super::ua_slice::UaSlice::as_bytes) == Some(b"X")
+                    if words.next().is_some_and(|w| w.as_bytes() == b"OS")
+                        && words.next().is_some_and(|w| w.as_bytes() == b"X")
                         && let Some(version) = words
                             .next()
                             .and_then(|w| parse_platform_version(w.as_bytes()))
@@ -284,12 +274,7 @@ impl ReportedPlatform {
                     }
                 }
                 b"Windows" if matches!(current, None | Some(Self::Linux)) => {
-                    let version = if words
-                        .peek()
-                        .copied()
-                        .map(super::ua_slice::UaSlice::as_bytes)
-                        == Some(b"NT")
-                    {
+                    let version = if words.peek().is_some_and(|w| w.as_bytes() == b"NT") {
                         words.next();
                         words
                             .next()
@@ -321,12 +306,7 @@ impl ReportedPlatform {
                     }
                 }
                 b"Xbox" if matches!(current, None | Some(Self::Windows { .. })) => {
-                    if words
-                        .peek()
-                        .copied()
-                        .map(super::ua_slice::UaSlice::as_bytes)
-                        == Some(b"One")
-                    {
+                    if words.peek().is_some_and(|w| w.as_bytes() == b"One") {
                         return Some(Self::XboxOne);
                     }
                 }
