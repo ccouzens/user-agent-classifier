@@ -68,15 +68,15 @@ assert.deepEqual(parse(ua), {
 over the `User-Agent` strings in `parsed_user_agent_test_cases.json` using
 `mitata` (`just bench-ts`):
 
-| Library                             | Mean Latency | p75 Latency |
-| ----------------------------------- | ------------ | ----------- |
-| `user-agent-classifier`             | 1.10 ms      | 1.07 ms     |
-| `user-agent-classifier-wasm`        | 438.31 µs    | 453.34 µs   |
-| `user-agent-classifier-wasm-ascii`  | 457.47 µs    | 459.70 µs   |
-| `ua-parser-js (v1)`                 | 9.34 ms      | 9.63 ms     |
-| `ua-parser-js (v2)`                 | 25.46 ms     | 25.99 ms    |
-| `bowser`                            | 4.39 ms      | 4.59 ms     |
-| `device-detector-js`                | 500.03 ms    | 531.16 ms   |
+| Library                            | Mean Latency | p75 Latency |
+| ---------------------------------- | ------------ | ----------- |
+| `user-agent-classifier`            | 1.10 ms      | 1.07 ms     |
+| `user-agent-classifier-wasm`       | 438.31 µs    | 453.34 µs   |
+| `user-agent-classifier-wasm-ascii` | 457.47 µs    | 459.70 µs   |
+| `ua-parser-js (v1)`                | 9.34 ms      | 9.63 ms     |
+| `ua-parser-js (v2)`                | 25.46 ms     | 25.99 ms    |
+| `bowser`                           | 4.39 ms      | 4.59 ms     |
+| `device-detector-js`               | 500.03 ms    | 531.16 ms   |
 
 ## Links
 
