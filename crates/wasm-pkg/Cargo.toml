@@ -5,11 +5,11 @@ edition.workspace = true
 license.workspace = true
 publish = false
 
-[features]
-ascii = []
-
 [lib]
 crate-type = ["cdylib"]
 
 [dependencies]
 user-agent-classifier = { path = "../user-agent-classifier", default-features = false }
+
+[features]
+ascii = []
