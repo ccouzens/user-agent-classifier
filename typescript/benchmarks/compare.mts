@@ -6,17 +6,39 @@ import { bench, do_not_optimize, run } from "mitata";
 import { UAParser } from "ua-parser-js";
 import UAParserV1 from "ua-parser-js-v1";
 import { parse } from "user-agent-classifier";
+import {
+	init as initWasm,
+	parse as parseWasm,
+} from "user-agent-classifier-wasm";
+import {
+	init as initWasmAscii,
+	parse as parseWasmAscii,
+} from "user-agent-classifier-wasm-ascii";
 import cases from "../../parsed_user_agent_test_cases.json" with {
 	type: "json",
 };
 
 const corpus: readonly string[] = cases.map((c) => c.user_agent);
 
+await Promise.all([initWasm(), initWasmAscii()]);
+
 const deviceDetector = new DeviceDetector();
 
 bench(`user-agent-classifier (${corpus.length} UAs)`, () => {
 	for (const ua of corpus) {
 		do_not_optimize(parse(ua));
+	}
+});
+
+bench(`user-agent-classifier-wasm (${corpus.length} UAs)`, () => {
+	for (const ua of corpus) {
+		do_not_optimize(parseWasm(ua));
+	}
+});
+
+bench(`user-agent-classifier-wasm-ascii (${corpus.length} UAs)`, () => {
+	for (const ua of corpus) {
+		do_not_optimize(parseWasmAscii(ua));
 	}
 });
 

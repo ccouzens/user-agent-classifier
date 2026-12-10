@@ -37,12 +37,21 @@ test-default:
 test-no-default-features:
     cargo test -p user-agent-classifier --no-default-features
 
-test-ts:
-    node --test typescript/user-agent-classifier/tests/*.test.mts
+test-ts: build-wasm-pkg
+    node --test typescript/user-agent-classifier/tests/*.test.mts typescript/user-agent-classifier-wasm/tests/*.test.mts typescript/user-agent-classifier-wasm-ascii/tests/*.test.mts
 
-[working-directory('typescript/user-agent-classifier')]
-build-ts:
-    tsc
+build-ts: build-wasm-pkg
+    tsc -p typescript/user-agent-classifier/tsconfig.json
+    tsc -p typescript/user-agent-classifier-wasm/tsconfig.json
+    cp typescript/user-agent-classifier-wasm/src/wasm_pkg.wasm typescript/user-agent-classifier-wasm/dist/wasm_pkg.wasm
+    tsc -p typescript/user-agent-classifier-wasm-ascii/tsconfig.json
+    cp typescript/user-agent-classifier-wasm-ascii/src/wasm_pkg.wasm typescript/user-agent-classifier-wasm-ascii/dist/wasm_pkg.wasm
+
+build-wasm-pkg:
+    cargo build -p wasm-pkg --target wasm32-unknown-unknown --release
+    cp target/wasm32-unknown-unknown/release/wasm_pkg.wasm typescript/user-agent-classifier-wasm/src/wasm_pkg.wasm
+    cargo build -p wasm-pkg --target wasm32-unknown-unknown --release --features ascii
+    cp target/wasm32-unknown-unknown/release/wasm_pkg.wasm typescript/user-agent-classifier-wasm-ascii/src/wasm_pkg.wasm
 
 build-wasm:
     cargo build -p wasm-site --target wasm32-unknown-unknown --release
@@ -96,7 +105,7 @@ check-no-std:
     cargo check -p user-agent-classifier
 
 [parallel]
-check-ts: check-ts-src check-ts-tests check-ts-benchmarks check-ts-site check-ts-site-worker
+check-ts: check-ts-src check-ts-tests check-ts-wasm-src check-ts-wasm-tests check-ts-wasm-ascii-src check-ts-wasm-ascii-tests check-ts-benchmarks check-ts-site check-ts-site-worker
 
 [working-directory('typescript/user-agent-classifier')]
 check-ts-src:
@@ -104,6 +113,22 @@ check-ts-src:
 
 [working-directory('typescript/user-agent-classifier')]
 check-ts-tests:
+    tsc -p tsconfig.test.json
+
+[working-directory('typescript/user-agent-classifier-wasm')]
+check-ts-wasm-src:
+    tsc --noEmit
+
+[working-directory('typescript/user-agent-classifier-wasm')]
+check-ts-wasm-tests:
+    tsc -p tsconfig.test.json
+
+[working-directory('typescript/user-agent-classifier-wasm-ascii')]
+check-ts-wasm-ascii-src:
+    tsc --noEmit
+
+[working-directory('typescript/user-agent-classifier-wasm-ascii')]
+check-ts-wasm-ascii-tests:
     tsc -p tsconfig.test.json
 
 [working-directory('typescript/benchmarks')]

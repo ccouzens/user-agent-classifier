@@ -6,6 +6,8 @@ import type {
 
 const LIBRARIES: readonly LibraryId[] = [
 	"user-agent-classifier",
+	"user-agent-classifier-wasm",
+	"user-agent-classifier-wasm-ascii",
 	"ua-parser-js (v1)",
 	"ua-parser-js (v2)",
 	"bowser",

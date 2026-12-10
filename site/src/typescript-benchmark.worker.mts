@@ -1,10 +1,20 @@
 import Bowser from "bowser";
 import UAParserV1 from "ua-parser-js";
 import { parse } from "user-agent-classifier";
+import {
+	init as initWasm,
+	parse as parseWasm,
+} from "user-agent-classifier-wasm";
+import {
+	init as initWasmAscii,
+	parse as parseWasmAscii,
+} from "user-agent-classifier-wasm-ascii";
 import { loadDeviceDetector, loadUaParserV2 } from "./cdn-parsers.mts";
 
 export type LibraryId =
 	| "user-agent-classifier"
+	| "user-agent-classifier-wasm"
+	| "user-agent-classifier-wasm-ascii"
 	| "ua-parser-js (v1)"
 	| "ua-parser-js (v2)"
 	| "bowser"
@@ -60,6 +70,20 @@ const RUNNERS: readonly Runner[] = [
 	{
 		id: "user-agent-classifier",
 		createBatchRunner: async () => makeBatchFn(parse),
+	},
+	{
+		id: "user-agent-classifier-wasm",
+		createBatchRunner: async () => {
+			await initWasm();
+			return makeBatchFn(parseWasm);
+		},
+	},
+	{
+		id: "user-agent-classifier-wasm-ascii",
+		createBatchRunner: async () => {
+			await initWasmAscii();
+			return makeBatchFn(parseWasmAscii);
+		},
 	},
 	{
 		id: "ua-parser-js (v1)",

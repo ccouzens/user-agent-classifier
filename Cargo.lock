@@ -389,6 +389,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "wasm-pkg"
+version = "0.1.17"
+dependencies = [
+ "user-agent-classifier",
+]
+
+[[package]]
 name = "wasm-site"
 version = "0.1.17"
 dependencies = [

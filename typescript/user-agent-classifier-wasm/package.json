@@ -1,0 +1,17 @@
+{
+	"name": "user-agent-classifier-wasm",
+	"version": "0.1.17",
+	"private": true,
+	"description": "WebAssembly (UTF-8) wrapper for the Rust User-Agent classifier.",
+	"license": "MIT",
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.mts",
+			"default": "./dist/index.mjs"
+		}
+	},
+	"devDependencies": {
+		"@types/node": "^26.6.6"
+	}
+}
