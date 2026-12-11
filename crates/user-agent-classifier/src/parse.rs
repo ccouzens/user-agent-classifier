@@ -27,7 +27,7 @@ assert!(parsed.is_mobile);
 assert!(!parsed.is_webview);
 assert!(!parsed.is_bot);
 assert_eq!(parsed.reported_platform, ReportedPlatform::IPhone { version: Some((27, 2, 0)) });
-assert_eq!(parsed.engine, Engine::WebKit { version: Some((27, 2)) });
+assert_eq!(parsed.engine, Engine::WebKit { version: Some((27, 2, 0)) });
 assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some((BrowserName::Sliced("Safari"), Some((27, 2, 0)))));
 ```
 */
@@ -92,7 +92,7 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                 b"Version" => version = parse_version(number.as_bytes()),
                 b"Safari" => safari_name = Some(name),
                 _ => {
-                    let parsed = parse_version_3(number.as_bytes());
+                    let parsed = parse_version(number.as_bytes());
                     let browser = Browser {
                         name: BrowserName::Sliced(name),
                         version: parsed,
@@ -140,7 +140,7 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                             b"FBAN" | b"FB_IAB" => is_facebook = true,
                             b"FBAV" => {
                                 is_facebook = true;
-                                fb_version = parse_version_3(val.as_bytes());
+                                fb_version = parse_version(val.as_bytes());
                             }
                             _ => {}
                         }
@@ -156,7 +156,7 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                     && let Some((name, val)) = content.split_once_ascii(b'/')
                     && !name.as_bytes().is_empty()
                 {
-                    if let Some(ver) = parse_version_3(val.as_bytes()) {
+                    if let Some(ver) = parse_version(val.as_bytes()) {
                         if is_bot_name(name.as_bytes()) {
                             is_bot = true;
                         }
@@ -188,7 +188,7 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                         Some(UaToken::NameSepNumber { name, number }) => {
                             bot_browser = Some(Browser {
                                 name: BrowserName::Sliced(name),
-                                version: parse_version_3(number.as_bytes()),
+                                version: parse_version(number.as_bytes()),
                             });
                         }
                         Some(UaToken::Other(name)) => {
@@ -253,9 +253,9 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
             safari_name
                 .zip(version)
                 .filter(|_| is_apple_platform)
-                .map(|(name, (major, minor))| Browser {
+                .map(|(name, ver)| Browser {
                     name: BrowserName::Sliced(name),
-                    version: Some((major, minor, 0)),
+                    version: Some(ver),
                 })
         })
         .or_else(|| {
@@ -276,38 +276,48 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
     } else if let Some(version) = servo {
         Engine::Servo { version }
     } else if let Some(major) = edge_html {
-        Engine::EdgeHTML { major }
+        Engine::EdgeHTML {
+            version: Some((major, 0, 0)),
+        }
     } else if let Some(Browser {
         version: Some((major, _, _)),
         ..
     }) = chrome
     {
-        Engine::Blink { major }
+        Engine::Blink {
+            version: Some((major, 0, 0)),
+        }
     } else if let Some(Browser {
         version: Some((major, _, _)),
         ..
     }) = firefox
     {
-        Engine::Gecko { major }
+        Engine::Gecko {
+            version: Some((major, 0, 0)),
+        }
     } else if has_gecko && let Some(major) = rv {
-        Engine::Gecko { major }
+        Engine::Gecko {
+            version: Some((major, 0, 0)),
+        }
     } else if has_apple_webkit {
         Engine::WebKit {
-            version: if !is_apple_platform && version == Some((4, 0)) {
+            version: if !is_apple_platform && version == Some((4, 0, 0)) {
                 None
             } else {
                 version
             },
         }
     } else if let Some(major) = trident {
-        Engine::Trident { major }
+        Engine::Trident {
+            version: Some((major, 0, 0)),
+        }
     } else {
         Engine::Other
     };
 
     let is_webview = !is_bot
         && ((matches!(reported_platform, ReportedPlatform::Android { .. })
-            && (saw_wv || (matches!(engine, Engine::Blink { .. }) && version == Some((4, 0)))))
+            && (saw_wv || (matches!(engine, Engine::Blink { .. }) && version == Some((4, 0, 0)))))
             || (matches!(engine, Engine::WebKit { .. })
                 && is_apple_platform
                 && browser
@@ -350,18 +360,7 @@ fn is_bot_name(name: &[u8]) -> bool {
         .any(|suffix| name.ends_with(suffix))
 }
 
-pub(super) fn parse_version(version: &[u8]) -> Option<(u16, u16)> {
-    let version = version
-        .strip_prefix(b"v")
-        .or_else(|| version.strip_prefix(b"V"))
-        .unwrap_or(version);
-    let mut parts = version.split(|&b| b == b'.');
-    let major = parse_leading_u16(parts.next()?)?;
-    let minor = parts.next().and_then(parse_leading_u16).unwrap_or(0);
-    Some((major, minor))
-}
-
-pub(super) fn parse_version_3(version: &[u8]) -> Option<(u16, u16, u16)> {
+pub(super) fn parse_version(version: &[u8]) -> Option<(u16, u16, u16)> {
     let version = version
         .strip_prefix(b"v")
         .or_else(|| version.strip_prefix(b"V"))

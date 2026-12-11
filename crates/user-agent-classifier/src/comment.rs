@@ -1,6 +1,6 @@
 use super::{
     Browser, BrowserName, ReportedPlatform,
-    parse::{parse_version, parse_version_3},
+    parse::parse_version,
     ua_slice::{
         SplitAscii, SplitWhitespace, UaSlice, contains_ascii_whitespace, trim_ascii_whitespace,
     },
@@ -67,7 +67,7 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
                     if let Some(ver) = next.strip_ascii_prefix("MSIE ") {
                         info.specific_browser = Some(Browser {
                             name: BrowserName::MSIE,
-                            version: parse_version_3(ver.as_bytes()),
+                            version: parse_version(ver.as_bytes()),
                         });
                     } else if next.as_bytes() == b"MSIE" {
                         info.specific_browser = Some(Browser {
@@ -88,24 +88,24 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
             _ if let Some(ver) = segment.strip_ascii_prefix("Microsoft Outlook ") => {
                 info.specific_browser = Some(Browser {
                     name: BrowserName::MicrosoftOutlook,
-                    version: parse_version_3(ver.as_bytes()),
+                    version: parse_version(ver.as_bytes()),
                 });
             }
             _ if let Some(ver) = segment.strip_ascii_prefix("MSOffice ") => {
                 if info.specific_browser.is_none() {
                     info.specific_browser = Some(Browser {
                         name: BrowserName::MSOffice,
-                        version: parse_version_3(ver.as_bytes()),
+                        version: parse_version(ver.as_bytes()),
                     });
                 }
             }
             _ if let Some(ver) = segment.strip_ascii_prefix("Trident/") => {
-                if let Some((major, _)) = parse_version(ver.as_bytes()) {
+                if let Some((major, _, _)) = parse_version(ver.as_bytes()) {
                     info.trident = Some(major);
                 }
             }
             _ if let Some(ver) = segment.strip_ascii_prefix("rv:") => {
-                if let Some((major, _)) = parse_version(ver.as_bytes()) {
+                if let Some((major, _, _)) = parse_version(ver.as_bytes()) {
                     info.rv = Some(major);
                 }
             }
@@ -152,7 +152,7 @@ fn parse_comment_browser<S: UaSlice>(segment: S) -> Option<Browser<S>> {
     let token = SplitWhitespace::new(segment).next()?;
     let (name, version) = token
         .split_once_ascii(b'/')
-        .map_or((token, None), |(n, v)| (n, parse_version_3(v.as_bytes())));
+        .map_or((token, None), |(n, v)| (n, parse_version(v.as_bytes())));
     Some(Browser {
         name: BrowserName::Sliced(name),
         version,
@@ -168,7 +168,7 @@ fn parse_comment_at_browser<S: UaSlice>(segment: S) -> Option<Browser<S>> {
     {
         return None;
     }
-    let version = parse_version_3(version_str.as_bytes())?;
+    let version = parse_version(version_str.as_bytes())?;
     Some(Browser {
         name: BrowserName::Sliced(name),
         version: Some(version),

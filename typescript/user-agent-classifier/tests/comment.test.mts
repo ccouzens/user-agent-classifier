@@ -4,9 +4,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { parseComment } from "../src/comment.mts";
-import { parseLeadingU16, parseVersion, parseVersion3 } from "../src/parse.mts";
+import { parseLeadingU16, parseVersion } from "../src/parse.mts";
 
-const parsers = { parseVersion, parseVersion3, parseLeadingU16 };
+const parsers = { parseVersion, parseLeadingU16 };
 
 test("android webview comment", () => {
 	assert.deepEqual(

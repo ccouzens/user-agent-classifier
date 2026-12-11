@@ -1,7 +1,7 @@
 import type { Browser } from "./browser.mts";
 import type { Classification } from "./classification.mts";
 import { parseComment } from "./comment.mts";
-import type { Engine, MinorVersion, PatchVersion } from "./engine.mts";
+import type { Engine, PatchVersion } from "./engine.mts";
 import type { ReportedPlatform } from "./reported_platform.mts";
 import { Tokenizer } from "./tokenizer.mts";
 
@@ -26,7 +26,7 @@ export function parse(ua: string): Classification {
 	let trident: number | undefined;
 	let rv: number | undefined;
 	let hasGecko = false;
-	let version: MinorVersion | undefined;
+	let version: PatchVersion | undefined;
 	let hasSafari = false;
 	let hasAppleWebKit = false;
 	let specificBrowser: Browser | undefined;
@@ -41,7 +41,6 @@ export function parse(ua: string): Classification {
 			case "round_brackets": {
 				const info = parseComment(token.content, {
 					parseVersion,
-					parseVersion3,
 					parseLeadingU16,
 				});
 				isMobile ||= info.is_mobile;
@@ -96,13 +95,13 @@ export function parse(ua: string): Classification {
 						hasSafari = true;
 						break;
 					case "Chrome":
-						chrome = parseVersion3(number);
+						chrome = parseVersion(number);
 						break;
 					case "Firefox":
-						firefox = parseVersion3(number);
+						firefox = parseVersion(number);
 						break;
 					default: {
-						const parsed = parseVersion3(number) ?? null;
+						const parsed = parseVersion(number) ?? null;
 						const browser: Browser = { name, version: parsed };
 						switch (name) {
 							case "HeadlessChrome":
@@ -157,7 +156,7 @@ export function parse(ua: string): Classification {
 							isFacebook = true;
 						} else if (key === "FBAV") {
 							isFacebook = true;
-							fbVersion = parseVersion3(val);
+							fbVersion = parseVersion(val);
 						}
 					}
 				}
@@ -171,7 +170,7 @@ export function parse(ua: string): Classification {
 					const pair = splitOnce(content, "/");
 					if (pair !== undefined) {
 						const [name, val] = pair;
-						const ver = name.length > 0 ? parseVersion3(val) : undefined;
+						const ver = name.length > 0 ? parseVersion(val) : undefined;
 						if (ver !== undefined) {
 							if (isBotName(name)) {
 								isBot = true;
@@ -211,7 +210,7 @@ export function parse(ua: string): Classification {
 						if (next?.kind === "name_sep_number") {
 							botBrowser = {
 								name: next.name,
-								version: parseVersion3(next.number) ?? null,
+								version: parseVersion(next.number) ?? null,
 							};
 						} else if (next?.kind === "other") {
 							botBrowser = { name: next.value, version: null };
@@ -269,7 +268,7 @@ export function parse(ua: string): Classification {
 		isApplePlatform &&
 		version !== undefined
 	) {
-		browser = { name: "Safari", version: [version[0], version[1], 0] };
+		browser = { name: "Safari", version };
 	}
 	if (browser === null && hasAppleWebKit && isApplePlatform) {
 		browser = { name: "WKWebView", version: null };
@@ -287,13 +286,13 @@ export function parse(ua: string): Classification {
 	} else if (servo !== undefined) {
 		engine = { name: "servo", version: servo };
 	} else if (edgeHtml !== undefined) {
-		engine = { name: "edgehtml", major: edgeHtml };
+		engine = { name: "edgehtml", version: [edgeHtml, 0, 0] };
 	} else if (chrome !== undefined) {
-		engine = { name: "blink", major: chrome[0] };
+		engine = { name: "blink", version: [chrome[0], 0, 0] };
 	} else if (firefox !== undefined) {
-		engine = { name: "gecko", major: firefox[0] };
+		engine = { name: "gecko", version: [firefox[0], 0, 0] };
 	} else if (hasGecko && rv !== undefined) {
-		engine = { name: "gecko", major: rv };
+		engine = { name: "gecko", version: [rv, 0, 0] };
 	} else if (hasAppleWebKit) {
 		engine = {
 			name: "webkit",
@@ -301,12 +300,13 @@ export function parse(ua: string): Classification {
 				!isApplePlatform &&
 				version !== undefined &&
 				version[0] === 4 &&
-				version[1] === 0
+				version[1] === 0 &&
+				version[2] === 0
 					? null
 					: (version ?? null),
 		};
 	} else if (trident !== undefined) {
-		engine = { name: "trident", major: trident };
+		engine = { name: "trident", version: [trident, 0, 0] };
 	} else {
 		engine = { name: "other" };
 	}
@@ -318,7 +318,8 @@ export function parse(ua: string): Classification {
 				(engine.name === "blink" &&
 					version !== undefined &&
 					version[0] === 4 &&
-					version[1] === 0))) ||
+					version[1] === 0 &&
+					version[2] === 0))) ||
 			(engine.name === "webkit" &&
 				isApplePlatform &&
 				browser?.name !== "Safari"));
@@ -367,24 +368,7 @@ function isBotName(name: string): boolean {
 	return false;
 }
 
-export function parseVersion(raw: string): MinorVersion | undefined {
-	const version =
-		raw.startsWith("v") || raw.startsWith("V") ? raw.slice(1) : raw;
-	const parts = version.split(".");
-	const first = parts[0];
-	if (first === undefined) {
-		return undefined;
-	}
-	const major = parseLeadingU16(first);
-	if (major === undefined) {
-		return undefined;
-	}
-	const second = parts[1];
-	const minor = second !== undefined ? (parseLeadingU16(second) ?? 0) : 0;
-	return [major, minor];
-}
-
-export function parseVersion3(raw: string): PatchVersion | undefined {
+export function parseVersion(raw: string): PatchVersion | undefined {
 	const version =
 		raw.startsWith("v") || raw.startsWith("V") ? raw.slice(1) : raw;
 	const parts = version.split(".");

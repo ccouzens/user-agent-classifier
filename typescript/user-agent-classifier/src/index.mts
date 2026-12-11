@@ -3,7 +3,6 @@ export type { Classification } from "./classification.mts";
 export {
 	type Engine,
 	engineVersion,
-	type MinorVersion,
 	type PatchVersion,
 } from "./engine.mts";
 export { parse } from "./parse.mts";
