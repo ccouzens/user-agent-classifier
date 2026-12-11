@@ -1,5 +1,5 @@
 import type { Browser } from "./browser.mts";
-import type { MinorVersion, PatchVersion } from "./engine.mts";
+import type { PatchVersion } from "./engine.mts";
 import {
 	parsePlatformSegment,
 	type ReportedPlatform,
@@ -17,14 +17,13 @@ export interface CommentInfo {
 }
 
 export interface CommentParsers {
-	readonly parseVersion: (raw: string) => MinorVersion | undefined;
-	readonly parseVersion3: (raw: string) => PatchVersion | undefined;
+	readonly parseVersion: (raw: string) => PatchVersion | undefined;
 	readonly parseLeadingU16: (s: string) => number | undefined;
 }
 
 export function parseComment(
 	comment: string,
-	{ parseVersion, parseVersion3, parseLeadingU16 }: CommentParsers,
+	{ parseVersion, parseLeadingU16 }: CommentParsers,
 ): CommentInfo {
 	let isMobile = false;
 	let isWebview = false;
@@ -77,7 +76,7 @@ export function parseComment(
 				if (next.startsWith("MSIE ")) {
 					specificBrowser = {
 						name: "MSIE",
-						version: parseVersion3(next.slice(5)) ?? null,
+						version: parseVersion(next.slice(5)) ?? null,
 					};
 				} else if (next === "MSIE") {
 					specificBrowser = {
@@ -87,7 +86,7 @@ export function parseComment(
 				} else if (next === "ms-office") {
 				} else {
 					isBot = true;
-					const browser = parseCommentBrowser(next, parseVersion3);
+					const browser = parseCommentBrowser(next, parseVersion);
 					if (browser !== undefined && browser.name !== "Mozilla") {
 						botBrowser = browser;
 					}
@@ -96,13 +95,13 @@ export function parseComment(
 		} else if (segment.startsWith("Microsoft Outlook ")) {
 			specificBrowser = {
 				name: "Microsoft Outlook",
-				version: parseVersion3(segment.slice(18)) ?? null,
+				version: parseVersion(segment.slice(18)) ?? null,
 			};
 		} else if (segment.startsWith("MSOffice ")) {
 			if (specificBrowser === undefined) {
 				specificBrowser = {
 					name: "MSOffice",
-					version: parseVersion3(segment.slice(9)) ?? null,
+					version: parseVersion(segment.slice(9)) ?? null,
 				};
 			}
 		} else if (segment.startsWith("Trident/")) {
@@ -128,7 +127,7 @@ export function parseComment(
 				!firstSegment.startsWith("http://") &&
 				!firstSegment.startsWith("https://")
 			) {
-				botBrowser = parseCommentBrowser(firstSegment, parseVersion3);
+				botBrowser = parseCommentBrowser(firstSegment, parseVersion);
 			}
 		} else if (segment.startsWith("via ")) {
 			isBot = true;
@@ -137,7 +136,7 @@ export function parseComment(
 				botBrowser = { name, version: null };
 			}
 		} else {
-			const atBrowser = parseCommentAtBrowser(segment, parseVersion3);
+			const atBrowser = parseCommentAtBrowser(segment, parseVersion);
 			if (atBrowser !== undefined) {
 				specificBrowser = atBrowser;
 			} else {
@@ -167,7 +166,7 @@ export function parseComment(
 
 function parseCommentBrowser(
 	segment: string,
-	parseVersion3: (raw: string) => PatchVersion | undefined,
+	parseVersion: (raw: string) => PatchVersion | undefined,
 ): Browser | undefined {
 	const token = firstWhitespaceWord(segment);
 	if (token === undefined) {
@@ -177,12 +176,12 @@ function parseCommentBrowser(
 	if (pair === undefined) {
 		return { name: token, version: null };
 	}
-	return { name: pair[0], version: parseVersion3(pair[1]) ?? null };
+	return { name: pair[0], version: parseVersion(pair[1]) ?? null };
 }
 
 function parseCommentAtBrowser(
 	segment: string,
-	parseVersion3: (raw: string) => PatchVersion | undefined,
+	parseVersion: (raw: string) => PatchVersion | undefined,
 ): Browser | undefined {
 	const spacePair = splitOnce(segment, " ");
 	if (spacePair === undefined) {
@@ -197,7 +196,7 @@ function parseCommentAtBrowser(
 	if (name.length === 0 || tag.length === 0 || hasWhitespace(versionStr)) {
 		return undefined;
 	}
-	const version = parseVersion3(versionStr);
+	const version = parseVersion(versionStr);
 	if (version === undefined) {
 		return undefined;
 	}

@@ -4,7 +4,7 @@
 		"reported_platform": "Linux",
 		"engine": {
 			"name": "blink",
-			"major": 156
+			"version": [156, 0, 0]
 		},
 		"browser": {
 			"name": "Chrome",
@@ -17,7 +17,7 @@
 		"reported_platform": "Linux",
 		"engine": {
 			"name": "blink",
-			"major": 158
+			"version": [158, 0, 0]
 		},
 		"browser": {
 			"name": "HeadlessChrome",
@@ -30,7 +30,7 @@
 		"reported_platform": "Linux",
 		"engine": {
 			"name": "blink",
-			"major": 136
+			"version": [136, 0, 0]
 		},
 		"browser": {
 			"name": "Edg",
@@ -43,7 +43,7 @@
 		"reported_platform": "Android",
 		"engine": {
 			"name": "blink",
-			"major": 157
+			"version": [157, 0, 0]
 		},
 		"browser": {
 			"name": "Chrome",
@@ -55,7 +55,7 @@
 		"reported_platform": "Android",
 		"engine": {
 			"name": "blink",
-			"major": 157
+			"version": [157, 0, 0]
 		},
 		"browser": {
 			"name": "Chrome",
@@ -69,7 +69,7 @@
 		"reported_platform": "Android",
 		"engine": {
 			"name": "blink",
-			"major": 157
+			"version": [157, 0, 0]
 		},
 		"browser": {
 			"name": "Chrome",
@@ -82,7 +82,7 @@
 		"reported_platform_version": [10, 0, 0],
 		"engine": {
 			"name": "blink",
-			"major": 157
+			"version": [157, 0, 0]
 		},
 		"browser": {
 			"name": "Chrome",
@@ -97,7 +97,7 @@
 		"reported_platform_version": [11, 0, 0],
 		"engine": {
 			"name": "blink",
-			"major": 130
+			"version": [130, 0, 0]
 		},
 		"browser": {
 			"name": "Chrome",
@@ -124,7 +124,7 @@
 		"reported_platform": "Linux",
 		"engine": {
 			"name": "gecko",
-			"major": 160
+			"version": [160, 0, 0]
 		},
 		"browser": {
 			"name": "Firefox",
@@ -151,7 +151,7 @@
 		"reported_platform": "Macintosh",
 		"engine": {
 			"name": "webkit",
-			"version": [27, 2]
+			"version": [27, 2, 0]
 		},
 		"browser": {
 			"name": "Safari",
@@ -165,7 +165,7 @@
 		"reported_platform_version": [18, 0, 0],
 		"engine": {
 			"name": "webkit",
-			"version": [18, 3]
+			"version": [18, 3, 0]
 		},
 		"browser": {
 			"name": "Safari",
@@ -177,7 +177,7 @@
 		"reported_platform": "Windows",
 		"engine": {
 			"name": "blink",
-			"major": 156
+			"version": [156, 0, 0]
 		},
 		"browser": {
 			"name": "Edg",
@@ -192,7 +192,7 @@
 		"reported_platform_version": [18, 0, 0],
 		"engine": {
 			"name": "webkit",
-			"version": [18, 0]
+			"version": [18, 0, 0]
 		},
 		"browser": {
 			"name": "EdgiOS",
@@ -204,7 +204,7 @@
 		"reported_platform": "CrOS",
 		"engine": {
 			"name": "blink",
-			"major": 156
+			"version": [156, 0, 0]
 		},
 		"browser": {
 			"name": "OPR",
@@ -217,7 +217,7 @@
 		"reported_platform": "Android",
 		"engine": {
 			"name": "blink",
-			"major": 140
+			"version": [140, 0, 0]
 		},
 		"browser": {
 			"name": "SamsungBrowser",
@@ -229,7 +229,7 @@
 		"reported_platform": "Android",
 		"engine": {
 			"name": "blink",
-			"major": 130
+			"version": [130, 0, 0]
 		},
 		"browser": {
 			"name": "Silk",
@@ -242,7 +242,7 @@
 		"reported_platform": "Android",
 		"engine": {
 			"name": "blink",
-			"major": 156
+			"version": [156, 0, 0]
 		},
 		"browser": {
 			"name": "DuckDuckGo",
@@ -256,7 +256,7 @@
 		"reported_platform": "Android",
 		"engine": {
 			"name": "blink",
-			"major": 156
+			"version": [156, 0, 0]
 		},
 		"browser": {
 			"name": "Facebook",
@@ -285,7 +285,7 @@
 		"reported_platform": "Android",
 		"engine": {
 			"name": "blink",
-			"major": 156
+			"version": [156, 0, 0]
 		},
 		"browser": {
 			"name": "Instagram",
@@ -340,9 +340,7 @@
 	{
 		"user_agent": "curl/8.7.1",
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "curl",
 			"version": [8, 7, 1]
@@ -355,7 +353,7 @@
 		"reported_platform": "Macintosh",
 		"engine": {
 			"name": "blink",
-			"major": 145
+			"version": [145, 0, 0]
 		},
 		"browser": {
 			"name": "meta-webindexer",
@@ -368,7 +366,7 @@
 		"reported_platform": "Windows",
 		"engine": {
 			"name": "blink",
-			"major": 145
+			"version": [145, 0, 0]
 		},
 		"browser": {
 			"name": "meta-webindexer",
@@ -381,7 +379,7 @@
 		"reported_platform": "Macintosh",
 		"engine": {
 			"name": "gecko",
-			"major": 147
+			"version": [147, 0, 0]
 		},
 		"browser": {
 			"name": "meta-webindexer",
@@ -396,7 +394,7 @@
 		"reported_platform_version": [6, 0, 1],
 		"engine": {
 			"name": "blink",
-			"major": 157
+			"version": [157, 0, 0]
 		},
 		"browser": {
 			"name": "Googlebot",
@@ -411,7 +409,7 @@
 		"reported_platform_version": [6, 0, 1],
 		"engine": {
 			"name": "blink",
-			"major": 157
+			"version": [157, 0, 0]
 		},
 		"browser": {
 			"name": "AdsBot-Google-Mobile",
@@ -426,7 +424,7 @@
 		"reported_platform_version": [17, 4, 0],
 		"engine": {
 			"name": "webkit",
-			"version": [17, 4]
+			"version": [17, 4, 0]
 		},
 		"browser": {
 			"name": "Google-HotelAdsVerifier",
@@ -437,9 +435,7 @@
 		"user_agent": "Mozilla/5.0 (compatible; Baiduspider-render/2.0; +http://www.baidu.com/search/spider.html)",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "Baiduspider-render",
 			"version": [2, 0, 0]
@@ -451,7 +447,7 @@
 		"reported_platform": "Other",
 		"engine": {
 			"name": "blink",
-			"major": 116
+			"version": [116, 0, 0]
 		},
 		"browser": {
 			"name": "bingbot",
@@ -462,9 +458,7 @@
 		"user_agent": "Mozilla/5.0 (compatible; SemrushBot/7~bl; +http://www.semrush.com/bot.html)",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "SemrushBot",
 			"version": [7, 0, 0]
@@ -474,9 +468,7 @@
 		"user_agent": "Mozilla/5.0 (compatible; MJ12bot/v1.4.8; http://mj12bot.com/)",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "MJ12bot",
 			"version": [1, 4, 8]
@@ -488,7 +480,7 @@
 		"reported_platform_version": [6, 1, 0],
 		"engine": {
 			"name": "trident",
-			"major": 6
+			"version": [6, 0, 0]
 		},
 		"browser": {
 			"name": "MSIE",
@@ -499,9 +491,7 @@
 		"user_agent": "Mozilla/5.0 (compatible) AI2Bot (+https://www.allenai.org/crawler)",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "AI2Bot",
 			"version": null
@@ -513,7 +503,7 @@
 		"reported_platform": "Macintosh",
 		"engine": {
 			"name": "blink",
-			"major": 131
+			"version": [131, 0, 0]
 		},
 		"browser": {
 			"name": "OAI-SearchBot",
@@ -552,7 +542,7 @@
 		"reported_platform": "Macintosh",
 		"engine": {
 			"name": "webkit",
-			"version": [17, 4]
+			"version": [17, 4, 0]
 		},
 		"browser": {
 			"name": "Applebot",
@@ -567,7 +557,7 @@
 		"reported_platform_version": [11, 0, 0],
 		"engine": {
 			"name": "blink",
-			"major": 136
+			"version": [136, 0, 0]
 		},
 		"browser": {
 			"name": "Chrome-Lighthouse",
@@ -581,7 +571,7 @@
 		"reported_platform_version": [10, 11, 1],
 		"engine": {
 			"name": "webkit",
-			"version": [9, 0]
+			"version": [9, 0, 1]
 		},
 		"browser": {
 			"name": "LinkPresentation",
@@ -595,7 +585,7 @@
 		"reported_platform_version": [5, 1, 0],
 		"engine": {
 			"name": "gecko",
-			"major": 11
+			"version": [11, 0, 0]
 		},
 		"browser": {
 			"name": "GoogleImageProxy",
@@ -609,7 +599,7 @@
 		"reported_platform": "Android",
 		"engine": {
 			"name": "blink",
-			"major": 158
+			"version": [158, 0, 0]
 		},
 		"browser": {
 			"name": "Facebook",
@@ -637,7 +627,7 @@
 		"reported_platform": "Android",
 		"engine": {
 			"name": "blink",
-			"major": 148
+			"version": [148, 0, 0]
 		},
 		"browser": {
 			"name": "SamsungBrowser",
@@ -649,7 +639,7 @@
 		"reported_platform": "Linux",
 		"engine": {
 			"name": "blink",
-			"major": 148
+			"version": [148, 0, 0]
 		},
 		"browser": {
 			"name": "SamsungBrowser",
@@ -690,7 +680,7 @@
 		"reported_platform_version": [17, 0, 0],
 		"engine": {
 			"name": "gecko",
-			"major": 160
+			"version": [160, 0, 0]
 		},
 		"browser": {
 			"name": "Firefox",
@@ -705,7 +695,7 @@
 		"reported_platform_version": [18, 7, 0],
 		"engine": {
 			"name": "webkit",
-			"version": [26, 6]
+			"version": [26, 6, 1]
 		},
 		"browser": {
 			"name": "Snapchat",
@@ -720,7 +710,7 @@
 		"reported_platform_version": [18, 7, 0],
 		"engine": {
 			"name": "webkit",
-			"version": [27, 2]
+			"version": [27, 2, 0]
 		},
 		"browser": {
 			"name": "Ddg",
@@ -747,7 +737,7 @@
 		"reported_platform": "Windows",
 		"engine": {
 			"name": "blink",
-			"major": 157
+			"version": [157, 0, 0]
 		},
 		"browser": {
 			"name": "OneOutlook",
@@ -759,7 +749,7 @@
 		"reported_platform": "Windows",
 		"engine": {
 			"name": "blink",
-			"major": 156
+			"version": [156, 0, 0]
 		},
 		"browser": {
 			"name": "Claude",
@@ -773,7 +763,7 @@
 		"reported_platform_version": [16, 0, 0],
 		"engine": {
 			"name": "blink",
-			"major": 135
+			"version": [135, 0, 0]
 		},
 		"browser": {
 			"name": "XiaoMi/MiuiBrowser",
@@ -788,7 +778,7 @@
 		"reported_platform_version": [27, 2, 1],
 		"engine": {
 			"name": "webkit",
-			"version": [27, 2]
+			"version": [27, 2, 1]
 		},
 		"browser": {
 			"name": "Ecosia",
@@ -801,7 +791,7 @@
 		"reported_platform": "Android",
 		"engine": {
 			"name": "blink",
-			"major": 154
+			"version": [154, 0, 0]
 		},
 		"browser": {
 			"name": "Ecosia",
@@ -816,7 +806,7 @@
 		"reported_platform_version": [18, 7, 0],
 		"engine": {
 			"name": "webkit",
-			"version": [27, 2]
+			"version": [27, 2, 1]
 		},
 		"browser": {
 			"name": "Brave",
@@ -831,7 +821,7 @@
 		"reported_platform_version": [18, 7, 0],
 		"engine": {
 			"name": "webkit",
-			"version": [26, 5]
+			"version": [26, 5, 0]
 		},
 		"browser": {
 			"name": "Startpage",
@@ -846,7 +836,7 @@
 		"reported_platform_version": [18, 7, 0],
 		"engine": {
 			"name": "webkit",
-			"version": [27, 2]
+			"version": [27, 2, 0]
 		},
 		"browser": {
 			"name": "PayPalMobile",
@@ -861,7 +851,7 @@
 		"reported_platform_version": [14, 0, 0],
 		"engine": {
 			"name": "blink",
-			"major": 157
+			"version": [157, 0, 0]
 		},
 		"browser": {
 			"name": "PayPalMobile",
@@ -876,7 +866,7 @@
 		"reported_platform_version": [15, 7, 2],
 		"engine": {
 			"name": "webkit",
-			"version": [16, 5]
+			"version": [16, 5, 0]
 		},
 		"browser": {
 			"name": "NAVER",
@@ -889,7 +879,7 @@
 		"reported_platform_version": [11, 7, 0],
 		"engine": {
 			"name": "blink",
-			"major": 136
+			"version": [136, 0, 0]
 		},
 		"browser": {
 			"name": "Facebook",
@@ -904,7 +894,7 @@
 		"reported_platform_version": [27, 0, 1],
 		"engine": {
 			"name": "webkit",
-			"version": [27, 0]
+			"version": [27, 0, 1]
 		},
 		"browser": {
 			"name": "WAiOS",
@@ -932,7 +922,7 @@
 		"reported_platform": "Macintosh",
 		"engine": {
 			"name": "blink",
-			"major": 140
+			"version": [140, 0, 0]
 		},
 		"browser": {
 			"name": "SuperhumanProxy",
@@ -962,7 +952,7 @@
 		"reported_platform_version": [17, 0, 0],
 		"engine": {
 			"name": "blink",
-			"major": 157
+			"version": [157, 0, 0]
 		},
 		"browser": {
 			"name": "Facebook",
@@ -992,7 +982,7 @@
 		"reported_platform_version": [10, 0, 0],
 		"engine": {
 			"name": "blink",
-			"major": 128
+			"version": [128, 0, 0]
 		},
 		"browser": {
 			"name": "Facebook",
@@ -1028,7 +1018,7 @@
 		"reported_platform": "Windows",
 		"engine": {
 			"name": "trident",
-			"major": 7
+			"version": [7, 0, 0]
 		},
 		"browser": {
 			"name": "MSIE",
@@ -1041,7 +1031,7 @@
 		"reported_platform_version": [6, 3, 0],
 		"engine": {
 			"name": "trident",
-			"major": 7
+			"version": [7, 0, 0]
 		},
 		"browser": {
 			"name": "MSIE",
@@ -1054,7 +1044,7 @@
 		"reported_platform_version": [6, 1, 0],
 		"engine": {
 			"name": "trident",
-			"major": 4
+			"version": [4, 0, 0]
 		},
 		"browser": {
 			"name": "MSIE",
@@ -1066,7 +1056,7 @@
 		"reported_platform": "Windows",
 		"engine": {
 			"name": "trident",
-			"major": 7
+			"version": [7, 0, 0]
 		},
 		"browser": {
 			"name": "Microsoft Outlook",
@@ -1078,7 +1068,7 @@
 		"reported_platform": "Windows",
 		"engine": {
 			"name": "blink",
-			"major": 157
+			"version": [157, 0, 0]
 		},
 		"browser": {
 			"name": "OneOutlook",
@@ -1089,9 +1079,7 @@
 		"user_agent": "Mozilla/4.0 (compatible; MSIE 5.01; Windows NT 5.0)",
 		"reported_platform": "Windows",
 		"reported_platform_version": [5, 0, 0],
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "MSIE",
 			"version": [5, 1, 0]
@@ -1102,7 +1090,7 @@
 		"reported_platform": "Windows",
 		"engine": {
 			"name": "blink",
-			"major": 158
+			"version": [158, 0, 0]
 		},
 		"browser": {
 			"name": "OneOutlook",
@@ -1114,7 +1102,7 @@
 		"reported_platform": "Windows",
 		"engine": {
 			"name": "trident",
-			"major": 7
+			"version": [7, 0, 0]
 		},
 		"browser": {
 			"name": "Microsoft Outlook",
@@ -1126,7 +1114,7 @@
 		"reported_platform": "Windows",
 		"engine": {
 			"name": "trident",
-			"major": 7
+			"version": [7, 0, 0]
 		},
 		"browser": {
 			"name": "Microsoft Outlook",
@@ -1136,9 +1124,7 @@
 	{
 		"user_agent": "Outlook-Android/2.0",
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "Outlook-Android",
 			"version": [2, 0, 0]
@@ -1147,9 +1133,7 @@
 	{
 		"user_agent": "Outlook-iOS/723.4424384.prod.iphone (4.34.1)",
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "Outlook-iOS",
 			"version": [723, 0, 0]
@@ -1158,9 +1142,7 @@
 	{
 		"user_agent": "MRMail/60192 CFNetwork/3896.200.61 Darwin/27.2.0",
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "MRMail",
 			"version": [60192, 0, 0]
@@ -1171,7 +1153,7 @@
 		"reported_platform": "Windows",
 		"engine": {
 			"name": "gecko",
-			"major": 161
+			"version": [161, 0, 0]
 		},
 		"browser": {
 			"name": "Thunderbird",
@@ -1182,9 +1164,7 @@
 		"user_agent": "YahooMailProxy; https://help.yahoo.com/kb/yahoo-mail-proxy-SLN28749.html",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "YahooMailProxy",
 			"version": null
@@ -1210,7 +1190,7 @@
 		"reported_platform": "Macintosh",
 		"engine": {
 			"name": "blink",
-			"major": 148
+			"version": [148, 0, 0]
 		},
 		"browser": {
 			"name": "SparkDesktop",
@@ -1222,7 +1202,7 @@
 		"reported_platform": "Windows",
 		"engine": {
 			"name": "blink",
-			"major": 146
+			"version": [146, 0, 0]
 		},
 		"browser": {
 			"name": "Mailbird",
@@ -1234,7 +1214,7 @@
 		"reported_platform": "Windows",
 		"engine": {
 			"name": "gecko",
-			"major": 52
+			"version": [52, 0, 0]
 		},
 		"browser": {
 			"name": "PostboxApp",
@@ -1244,9 +1224,7 @@
 	{
 		"user_agent": "Mozilla/5.0 FastmailUA/1.0",
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "FastmailUA",
 			"version": [1, 0, 0]
@@ -1257,7 +1235,7 @@
 		"reported_platform": "Windows",
 		"engine": {
 			"name": "blink",
-			"major": 150
+			"version": [150, 0, 0]
 		},
 		"browser": {
 			"name": "BlueMail",
@@ -1267,9 +1245,7 @@
 	{
 		"user_agent": "Mozilla/4.0 (compatible; ms-office; MSOffice 16)",
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "MSOffice",
 			"version": [16, 0, 0]
@@ -1279,9 +1255,7 @@
 		"user_agent": "AdsBot-Google (+http://www.google.com/adsbot.html)",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "AdsBot-Google",
 			"version": null
@@ -1293,7 +1267,7 @@
 		"reported_platform": "Windows",
 		"engine": {
 			"name": "blink",
-			"major": 145
+			"version": [145, 0, 0]
 		},
 		"browser": {
 			"name": "meta-webindexer",
@@ -1306,7 +1280,7 @@
 		"reported_platform": "Linux",
 		"engine": {
 			"name": "blink",
-			"major": 134
+			"version": [134, 0, 0]
 		},
 		"browser": {
 			"name": "OAI-AdsBot",
@@ -1317,9 +1291,7 @@
 		"user_agent": "Mozilla/5.0 (compatible; adidxbot/2.0; +http://www.bing.com/bingbot.htm)",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "adidxbot",
 			"version": [2, 0, 0]
@@ -1342,9 +1314,7 @@
 		"user_agent": "WhatsApp/2.23.20.0",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "WhatsApp",
 			"version": [2, 23, 20]
@@ -1354,9 +1324,7 @@
 		"user_agent": "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "facebookexternalhit",
 			"version": [1, 1, 0]
@@ -1369,7 +1337,7 @@
 		"reported_platform": "Android",
 		"engine": {
 			"name": "blink",
-			"major": 138
+			"version": [138, 0, 0]
 		},
 		"browser": {
 			"name": "Google-Read-Aloud",
@@ -1395,9 +1363,7 @@
 		"user_agent": "meta-externalads/1.1",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "meta-externalads",
 			"version": [1, 1, 0]
@@ -1407,9 +1373,7 @@
 		"user_agent": "DuckDuckBot/1.1; (+http://duckduckgo.com/duckduckbot.html)",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "DuckDuckBot",
 			"version": [1, 1, 0]
@@ -1419,9 +1383,7 @@
 		"user_agent": "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "PerplexityBot",
 			"version": [1, 0, 0]
@@ -1434,7 +1396,7 @@
 		"reported_platform": "Android",
 		"engine": {
 			"name": "blink",
-			"major": 120
+			"version": [120, 0, 0]
 		},
 		"browser": {
 			"name": "Google-InspectionTool",
@@ -1446,9 +1408,7 @@
 		"user_agent": "TelegramBot (like TwitterBot)",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "TelegramBot",
 			"version": null
@@ -1460,7 +1420,7 @@
 		"reported_platform": "Macintosh",
 		"engine": {
 			"name": "blink",
-			"major": 131
+			"version": [131, 0, 0]
 		},
 		"browser": {
 			"name": "OAI-SearchBot",
@@ -1471,9 +1431,7 @@
 		"user_agent": "Mozilla/5.0 (compatible; Pinterestbot/1.0; +http://www.pinterest.com/bot.html)",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "Pinterestbot",
 			"version": [1, 0, 0]
@@ -1496,9 +1454,7 @@
 		"user_agent": "Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "Slackbot-LinkExpanding",
 			"version": [1, 0, 0]
@@ -1508,9 +1464,7 @@
 		"user_agent": "GoogleMessages/20.2 facebookexternalhit/1.1 Facebot Twitterbot/1.0",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "GoogleMessages",
 			"version": [20, 2, 0]
@@ -1520,9 +1474,7 @@
 		"user_agent": "Googlebot-News",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "Googlebot-News",
 			"version": null
@@ -1551,7 +1503,7 @@
 		"reported_platform_version": [10, 0, 0],
 		"engine": {
 			"name": "blink",
-			"major": 75
+			"version": [75, 0, 0]
 		},
 		"browser": {
 			"name": "BytedanceWebview",
@@ -1566,7 +1518,7 @@
 		"reported_platform_version": [16, 0, 0],
 		"engine": {
 			"name": "blink",
-			"major": 157
+			"version": [157, 0, 0]
 		},
 		"browser": {
 			"name": "musical_ly_2024800040",
@@ -1596,7 +1548,7 @@
 		"reported_platform_version": [16, 0, 0],
 		"engine": {
 			"name": "blink",
-			"major": 157
+			"version": [157, 0, 0]
 		},
 		"browser": {
 			"name": "Barcelona",
@@ -1611,7 +1563,7 @@
 		"reported_platform_version": [15, 0, 0],
 		"engine": {
 			"name": "blink",
-			"major": 157
+			"version": [157, 0, 0]
 		},
 		"browser": {
 			"name": "Pinterest",
@@ -1654,7 +1606,7 @@
 		"reported_platform": "Other",
 		"engine": {
 			"name": "blink",
-			"major": 119
+			"version": [119, 0, 0]
 		},
 		"browser": {
 			"name": "Amazonbot",
@@ -1669,7 +1621,7 @@
 		"reported_platform_version": [6, 0, 1],
 		"engine": {
 			"name": "blink",
-			"major": 157
+			"version": [157, 0, 0]
 		},
 		"browser": {
 			"name": "GoogleOther",
@@ -1680,9 +1632,7 @@
 		"user_agent": "GoogleOther",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "GoogleOther",
 			"version": null
@@ -1692,9 +1642,7 @@
 		"user_agent": "Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "Discordbot",
 			"version": [2, 0, 0]
@@ -1704,9 +1652,7 @@
 		"user_agent": "LinkedInBot/1.0 (compatible; Mozilla/5.0; Apache-HttpClient +http://www.linkedin.com)",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "LinkedInBot",
 			"version": [1, 0, 0]
@@ -1716,9 +1662,7 @@
 		"user_agent": "Twitterbot/1.0",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "Twitterbot",
 			"version": [1, 0, 0]
@@ -1728,9 +1672,7 @@
 		"user_agent": "python-requests/2.32.3",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "python-requests",
 			"version": [2, 32, 3]
@@ -1740,9 +1682,7 @@
 		"user_agent": "Go-http-client/2.0",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "Go-http-client",
 			"version": [2, 0, 0]
@@ -1752,9 +1692,7 @@
 		"user_agent": "node-fetch",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "node-fetch",
 			"version": null
@@ -1767,7 +1705,7 @@
 		"reported_platform_version": [16, 0, 0],
 		"engine": {
 			"name": "blink",
-			"major": 154
+			"version": [154, 0, 0]
 		},
 		"browser": {
 			"name": "YaBrowser",
@@ -1781,7 +1719,7 @@
 		"reported_platform_version": [10, 0, 0],
 		"engine": {
 			"name": "blink",
-			"major": 132
+			"version": [132, 0, 0]
 		},
 		"browser": {
 			"name": "HuaweiBrowser",
@@ -1794,7 +1732,7 @@
 		"reported_platform_version": [12, 0, 0],
 		"engine": {
 			"name": "blink",
-			"major": 132
+			"version": [132, 0, 0]
 		},
 		"browser": {
 			"name": "HuaweiBrowser",
@@ -1805,9 +1743,7 @@
 		"user_agent": "python-urllib3/2.8.0",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "python-urllib3",
 			"version": [2, 8, 0]
@@ -1831,7 +1767,7 @@
 		"reported_platform": "WebOS",
 		"engine": {
 			"name": "blink",
-			"major": 79
+			"version": [79, 0, 0]
 		},
 		"browser": {
 			"name": "WebAppManager",
@@ -1843,7 +1779,7 @@
 		"reported_platform": "PlayStation5",
 		"engine": {
 			"name": "webkit",
-			"version": [17, 0]
+			"version": [17, 0, 0]
 		},
 		"browser": null,
 		"reported_platform_version": [14, 23, 0]
@@ -1853,7 +1789,7 @@
 		"reported_platform": "XboxOne",
 		"engine": {
 			"name": "blink",
-			"major": 114
+			"version": [114, 0, 0]
 		},
 		"browser": {
 			"name": "Edge",
@@ -1866,7 +1802,7 @@
 		"reported_platform_version": [14, 2, 0],
 		"engine": {
 			"name": "webkit",
-			"version": [17, 0]
+			"version": [17, 0, 0]
 		},
 		"browser": null
 	},
@@ -1875,7 +1811,7 @@
 		"reported_platform": "Linux",
 		"engine": {
 			"name": "blink",
-			"major": 157
+			"version": [157, 0, 0]
 		},
 		"browser": {
 			"name": "OculusBrowser",
@@ -1887,7 +1823,7 @@
 		"reported_platform": "Linux",
 		"engine": {
 			"name": "blink",
-			"major": 157
+			"version": [157, 0, 0]
 		},
 		"browser": {
 			"name": "OculusBrowser",
@@ -1899,7 +1835,7 @@
 		"reported_platform": "Linux",
 		"engine": {
 			"name": "blink",
-			"major": 125
+			"version": [125, 0, 0]
 		},
 		"browser": {
 			"name": "PicoBrowser",
@@ -1911,7 +1847,7 @@
 		"reported_platform": "Windows",
 		"engine": {
 			"name": "edgehtml",
-			"major": 18
+			"version": [18, 0, 0]
 		},
 		"browser": {
 			"name": "Edge",
@@ -1924,7 +1860,7 @@
 		"reported_platform": "Windows",
 		"engine": {
 			"name": "edgehtml",
-			"major": 15
+			"version": [15, 0, 0]
 		},
 		"browser": {
 			"name": "Edge",
@@ -1937,7 +1873,7 @@
 		"reported_platform_version": [6, 2, 0],
 		"engine": {
 			"name": "trident",
-			"major": 6
+			"version": [6, 0, 0]
 		},
 		"browser": {
 			"name": "MSIE",
@@ -1950,7 +1886,7 @@
 		"reported_platform_version": [5, 2, 0],
 		"engine": {
 			"name": "trident",
-			"major": 4
+			"version": [4, 0, 0]
 		},
 		"browser": {
 			"name": "MSIE",
@@ -1961,9 +1897,7 @@
 		"user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 5.2; Win64; x64; .NET4.0C; .NET4.0E)",
 		"reported_platform": "Windows",
 		"reported_platform_version": [5, 2, 0],
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "MSIE",
 			"version": [7, 0, 0]
@@ -1974,7 +1908,7 @@
 		"reported_platform": "Windows",
 		"engine": {
 			"name": "blink",
-			"major": 126
+			"version": [126, 0, 0]
 		},
 		"browser": {
 			"name": "Valve Steam GameOverlay",
@@ -1986,7 +1920,7 @@
 		"reported_platform": "Windows",
 		"engine": {
 			"name": "blink",
-			"major": 126
+			"version": [126, 0, 0]
 		},
 		"browser": {
 			"name": "Valve Steam Client",
@@ -1998,7 +1932,7 @@
 		"reported_platform": "Windows",
 		"engine": {
 			"name": "blink",
-			"major": 126
+			"version": [126, 0, 0]
 		},
 		"browser": {
 			"name": "Valve Steam GameOverlay",
@@ -2010,7 +1944,7 @@
 		"reported_platform": "Linux",
 		"engine": {
 			"name": "blink",
-			"major": 126
+			"version": [126, 0, 0]
 		},
 		"browser": {
 			"name": "Valve Steam Gamepad",
@@ -2033,9 +1967,7 @@
 		"user_agent": "Valve/Steam HTTP Client 1.0 (SteamChatURLLookup)",
 		"is_bot": true,
 		"reported_platform": "Other",
-		"engine": {
-			"name": "other"
-		},
+		"engine": null,
 		"browser": {
 			"name": "SteamChatURLLookup",
 			"version": null

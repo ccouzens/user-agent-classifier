@@ -34,7 +34,7 @@ pub struct Classification<S> {
     */
     pub is_bot: bool,
     pub reported_platform: ReportedPlatform,
-    pub engine: Engine,
+    pub engine: Option<Engine>,
     pub browser: Option<Browser<S>>,
 }
 

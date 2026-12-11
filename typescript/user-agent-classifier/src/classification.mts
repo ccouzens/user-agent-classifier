@@ -25,6 +25,6 @@ export interface Classification {
 	 */
 	readonly is_bot: boolean;
 	readonly reported_platform: ReportedPlatform;
-	readonly engine: Engine;
+	readonly engine: Engine | null;
 	readonly browser: Browser | null;
 }
