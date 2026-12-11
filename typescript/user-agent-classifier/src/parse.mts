@@ -35,7 +35,7 @@ export function parse(ua: string): Classification {
 	let sawFacebot = false;
 	let sawTwitterbot = false;
 
-	const tokens = new Tokenizer(ua);
+	let tokens = new Tokenizer(ua);
 	for (let token = tokens.next(); token !== undefined; token = tokens.next()) {
 		switch (token.kind) {
 			case "round_brackets": {
@@ -191,9 +191,41 @@ export function parse(ua: string): Classification {
 					case "Mobile":
 						isMobile = true;
 						break;
-					case "Valve Steam Client":
-						specificBrowser = { name: word, version: null };
+					case "Valve/Steam": {
+						const lookahead = tokens.clone();
+						const t1 = lookahead.next();
+						const t2 = lookahead.next();
+						if (
+							t1?.kind === "other" &&
+							t1.value === "HTTP" &&
+							t2?.kind === "name_sep_number" &&
+							t2.name === "Client"
+						) {
+							tokens = lookahead;
+							specificBrowser = {
+								name: "Valve/Steam HTTP Client",
+								version: parseVersion(t2.number) ?? null,
+							};
+						}
 						break;
+					}
+					case "Valve": {
+						const lookahead = tokens.clone();
+						const t1 = lookahead.next();
+						const t2 = lookahead.next();
+						if (
+							t1?.kind === "other" &&
+							t1.value === "Steam" &&
+							t2?.kind === "other" &&
+							t2.value === "Client"
+						) {
+							tokens = lookahead;
+							specificBrowser = { name: "Valve Steam Client", version: null };
+						} else if (specificBrowser === undefined) {
+							specificBrowser = { name: word, version: null };
+						}
+						break;
+					}
 					case "Mozilla":
 					case "Gecko":
 					case "AppleWebKit":

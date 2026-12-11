@@ -177,11 +177,35 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
             }
             UaToken::Other(word) => match word.as_bytes() {
                 b"Mobile" => is_mobile = true,
-                b"Valve Steam Client" => {
-                    specific_browser = Some(Browser {
-                        name: BrowserName::Sliced(word),
-                        version: None,
-                    });
+                b"Valve/Steam" => {
+                    let mut lookahead = tokens.clone();
+                    if matches!(lookahead.next(), Some(UaToken::Other(w)) if w.as_bytes() == b"HTTP")
+                        && let Some(UaToken::NameSepNumber { name, number }) = lookahead.next()
+                        && name.as_bytes() == b"Client"
+                    {
+                        tokens = lookahead;
+                        specific_browser = Some(Browser {
+                            name: BrowserName::ValveSteamHttpClient,
+                            version: parse_version(number.as_bytes()),
+                        });
+                    }
+                }
+                b"Valve" => {
+                    let mut lookahead = tokens.clone();
+                    if matches!(lookahead.next(), Some(UaToken::Other(w)) if w.as_bytes() == b"Steam")
+                        && matches!(lookahead.next(), Some(UaToken::Other(w)) if w.as_bytes() == b"Client")
+                    {
+                        tokens = lookahead;
+                        specific_browser = Some(Browser {
+                            name: BrowserName::ValveSteamClient,
+                            version: None,
+                        });
+                    } else if specific_browser.is_none() {
+                        specific_browser = Some(Browser {
+                            name: BrowserName::Sliced(word),
+                            version: None,
+                        });
+                    }
                 }
                 b"Mozilla" | b"Gecko" | b"AppleWebKit" | b"Version" | b"Safari" | b"Chrome"
                 | b"Firefox" | b"like" => {}

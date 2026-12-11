@@ -18,6 +18,10 @@ export class Tokenizer {
 		this.#rest = input;
 	}
 
+	clone(): Tokenizer {
+		return new Tokenizer(this.#rest);
+	}
+
 	next(): UaToken | undefined {
 		this.#rest = trimStartWhitespaceOrSemicolon(this.#rest);
 		if (this.#rest.length === 0) {
@@ -48,24 +52,6 @@ export class Tokenizer {
 			}
 			this.#rest = remaining;
 			return { kind: "square_brackets", content };
-		}
-
-		if (this.#rest.startsWith("Valve/Steam HTTP Client ")) {
-			const name = this.#rest.slice(0, 23);
-			const afterWs = this.#rest.slice(24);
-			const [number, nextRest] = splitWord(afterWs);
-			if (startsWithAsciiDigit(number) && !number.includes("/")) {
-				this.#rest = nextRest;
-				return { kind: "name_sep_number", name, number };
-			}
-		}
-		if (this.#rest.startsWith("Valve Steam Client")) {
-			const afterName = this.#rest.slice(18);
-			if (afterName.length === 0 || splitWord(afterName)[0].length === 0) {
-				const name = this.#rest.slice(0, 18);
-				this.#rest = afterName;
-				return { kind: "other", value: name };
-			}
 		}
 
 		const [word, rest] = splitWord(this.#rest);
