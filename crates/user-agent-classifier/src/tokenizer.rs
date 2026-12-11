@@ -62,6 +62,30 @@ impl<S: UaSlice> Iterator for Tokenizer<S> {
             return Some(UaToken::SquareBrackets(content));
         }
 
+        if let Some((name, after_name)) =
+            self.rest.split_at_checked("Valve/Steam HTTP Client".len())
+            && name.as_bytes() == b"Valve/Steam HTTP Client"
+            && let Some(after_ws) = after_name.strip_ascii_prefix(" ")
+        {
+            let (number, next_rest) = split_word(after_ws);
+            if number.as_bytes().first().is_some_and(u8::is_ascii_digit)
+                && !number.as_bytes().contains(&b'/')
+            {
+                self.rest = next_rest;
+                return Some(UaToken::NameSepNumber { name, number });
+            }
+        }
+        if let Some((name, after_name)) = self.rest.split_at_checked("Valve Steam Client".len())
+            && name.as_bytes() == b"Valve Steam Client"
+            && after_name
+                .as_bytes()
+                .first()
+                .is_none_or(|&b| matches!(b, b' ' | b'\t' | b';' | b'(' | b'['))
+        {
+            self.rest = after_name;
+            return Some(UaToken::Other(name));
+        }
+
         let (word, rest) = split_word(self.rest);
 
         if let Some((name, number)) = word.rsplit_once_ascii(b'/') {
