@@ -106,7 +106,7 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
                 info.is_bot = true;
                 if let Some(name) = SplitWhitespace::new(via).last() {
                     info.bot_browser = Some(Browser {
-                        name: BrowserName::Other(name),
+                        name: BrowserName::Sliced(name),
                         version: None,
                     });
                 }
@@ -133,7 +133,7 @@ fn parse_comment_browser<S: UaSlice>(segment: S) -> Option<Browser<S>> {
         .split_once_ascii(b'/')
         .map_or((token, None), |(n, v)| (n, parse_version_3(v.as_bytes())));
     Some(Browser {
-        name: BrowserName::Other(name),
+        name: BrowserName::Sliced(name),
         version,
     })
 }
@@ -149,7 +149,7 @@ fn parse_comment_at_browser<S: UaSlice>(segment: S) -> Option<Browser<S>> {
     }
     let version = parse_version_3(version_str.as_bytes())?;
     Some(Browser {
-        name: BrowserName::Other(name),
+        name: BrowserName::Sliced(name),
         version: Some(version),
     })
 }
@@ -179,7 +179,7 @@ mod tests {
             CommentInfo {
                 is_bot: true,
                 bot_browser: Some(Browser {
-                    name: BrowserName::Other("Googlebot"),
+                    name: BrowserName::Sliced("Googlebot"),
                     version: Some((2, 1, 0)),
                 }),
                 ..Default::default()
@@ -213,7 +213,7 @@ mod tests {
                 is_bot: true,
                 reported_platform: Some(ReportedPlatform::Macintosh { version: None }),
                 bot_browser: Some(Browser {
-                    name: BrowserName::Other("ExampleProxy"),
+                    name: BrowserName::Sliced("ExampleProxy"),
                     version: None,
                 }),
                 ..Default::default()
@@ -231,7 +231,7 @@ mod tests {
                     version: Some((18, 0, 0)),
                 }),
                 specific_browser: Some(Browser {
-                    name: BrowserName::Other("MyApp"),
+                    name: BrowserName::Sliced("MyApp"),
                     version: Some((1, 2, 3)),
                 }),
                 ..Default::default()
@@ -248,7 +248,7 @@ mod tests {
                 trident: Some(7),
                 reported_platform: Some(ReportedPlatform::Windows { version: None }),
                 bot_browser: Some(Browser {
-                    name: BrowserName::Other("Windows"),
+                    name: BrowserName::Sliced("Windows"),
                     version: None,
                 }),
                 ..Default::default()

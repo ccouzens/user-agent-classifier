@@ -97,7 +97,7 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                     is_bot = true;
                     chrome = parsed;
                     specific_browser = Some(Browser {
-                        name: BrowserName::Other(name),
+                        name: BrowserName::Sliced(name),
                         version: parsed,
                     });
                 }
@@ -106,7 +106,7 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                     let parsed = parse_version_3(number.as_bytes());
                     ladybird = Some(parsed);
                     specific_browser = Some(Browser {
-                        name: BrowserName::Other(name),
+                        name: BrowserName::Sliced(name),
                         version: parsed,
                     });
                 }
@@ -114,7 +114,7 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                     let parsed = parse_version_3(number.as_bytes());
                     servo = Some(parsed);
                     specific_browser = Some(Browser {
-                        name: BrowserName::Other(name),
+                        name: BrowserName::Sliced(name),
                         version: parsed,
                     });
                 }
@@ -122,7 +122,7 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                     let parsed = parse_version_3(number.as_bytes());
                     edge_html = parsed.map(|(major, _, _)| major).filter(|&m| m <= 18);
                     specific_browser = Some(Browser {
-                        name: BrowserName::Other(name),
+                        name: BrowserName::Sliced(name),
                         version: parsed,
                     });
                 }
@@ -130,7 +130,7 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                     let parsed = parse_version_3(number.as_bytes());
                     if name.as_bytes() == b"GoogleMessages" {
                         bot_browser = Some(Browser {
-                            name: BrowserName::Other(name),
+                            name: BrowserName::Sliced(name),
                             version: parsed,
                         });
                     } else if name.as_bytes() == b"facebookexternalhit" {
@@ -147,7 +147,7 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                             .is_some_and(|b| b.name.as_bytes() == b"PicoBrowser"))
                     {
                         specific_browser = Some(Browser {
-                            name: BrowserName::Other(name),
+                            name: BrowserName::Sliced(name),
                             version: parsed,
                         });
                     }
@@ -183,12 +183,12 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                             is_bot = true;
                         }
                         specific_browser = Some(Browser {
-                            name: BrowserName::Other(name),
+                            name: BrowserName::Sliced(name),
                             version: Some(ver),
                         });
                     } else if matches!(val.as_bytes(), b"Android" | b"iOS") {
                         specific_browser = Some(Browser {
-                            name: BrowserName::Other(name),
+                            name: BrowserName::Sliced(name),
                             version: None,
                         });
                     }
@@ -203,13 +203,13 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                     match tokens.next() {
                         Some(UaToken::NameSepNumber { name, number }) => {
                             bot_browser = Some(Browser {
-                                name: BrowserName::Other(name),
+                                name: BrowserName::Sliced(name),
                                 version: parse_version_3(number.as_bytes()),
                             });
                         }
                         Some(UaToken::Other(name)) => {
                             bot_browser = Some(Browser {
-                                name: BrowserName::Other(name),
+                                name: BrowserName::Sliced(name),
                                 version: None,
                             });
                         }
@@ -235,7 +235,7 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                             is_bot = true;
                         }
                         specific_browser = Some(Browser {
-                            name: BrowserName::Other(word),
+                            name: BrowserName::Sliced(word),
                             version: None,
                         });
                     }
