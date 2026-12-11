@@ -21,9 +21,6 @@ pub enum BrowserName<S> {
     Facebook,
     BytedanceWebview,
     LinkPresentation,
-    Firefox,
-    Chrome,
-    Safari,
     WKWebView,
     Sliced(S),
 }
@@ -37,9 +34,6 @@ impl<S> BrowserName<S> {
             Self::Facebook => Some("Facebook"),
             Self::BytedanceWebview => Some("BytedanceWebview"),
             Self::LinkPresentation => Some("LinkPresentation"),
-            Self::Firefox => Some("Firefox"),
-            Self::Chrome => Some("Chrome"),
-            Self::Safari => Some("Safari"),
             Self::WKWebView => Some("WKWebView"),
             Self::Sliced(_) => None,
         }

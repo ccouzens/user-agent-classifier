@@ -28,7 +28,7 @@ assert!(!parsed.is_webview);
 assert!(!parsed.is_bot);
 assert_eq!(parsed.reported_platform, ReportedPlatform::IPhone { version: Some((27, 2, 0)) });
 assert_eq!(parsed.engine, Engine::WebKit { version: Some((27, 2)) });
-assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some((BrowserName::Safari, Some((27, 2, 0)))));
+assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some((BrowserName::Sliced("Safari"), Some((27, 2, 0)))));
 ```
 */
 pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
@@ -37,8 +37,8 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
     let mut is_bot = false;
     let mut saw_wv = false;
 
-    let mut firefox = None;
-    let mut chrome = None;
+    let mut firefox: Option<Browser<S>> = None;
+    let mut chrome: Option<Browser<S>> = None;
     let mut ladybird = None;
     let mut servo = None;
     let mut edge_html = None;
@@ -46,7 +46,7 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
     let mut rv = None;
     let mut has_gecko = false;
     let mut version = None;
-    let mut has_safari = false;
+    let mut safari_name = None;
     let mut has_apple_webkit = false;
     let mut specific_browser: Option<Browser<S>> = None;
     let mut bot_browser: Option<Browser<S>> = None;
@@ -90,18 +90,29 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                 b"AppleWebKit" => has_apple_webkit = true,
                 b"Mobile" => is_mobile = true,
                 b"Version" => version = parse_version(number.as_bytes()),
-                b"Safari" => has_safari = true,
-                b"Chrome" => chrome = parse_version_3(number.as_bytes()),
+                b"Safari" => safari_name = Some(name),
+                b"Chrome" => {
+                    chrome = parse_version_3(number.as_bytes()).map(|v| Browser {
+                        name: BrowserName::Sliced(name),
+                        version: Some(v),
+                    });
+                }
                 b"HeadlessChrome" => {
                     let parsed = parse_version_3(number.as_bytes());
                     is_bot = true;
-                    chrome = parsed;
-                    specific_browser = Some(Browser {
+                    let browser = Browser {
                         name: BrowserName::Sliced(name),
                         version: parsed,
+                    };
+                    chrome = parsed.map(|_| browser);
+                    specific_browser = Some(browser);
+                }
+                b"Firefox" => {
+                    firefox = parse_version_3(number.as_bytes()).map(|v| Browser {
+                        name: BrowserName::Sliced(name),
+                        version: Some(v),
                     });
                 }
-                b"Firefox" => firefox = parse_version_3(number.as_bytes()),
                 b"Ladybird" => {
                     let parsed = parse_version_3(number.as_bytes());
                     ladybird = Some(parsed);
@@ -263,23 +274,14 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
             bot_browser
         }
         .or(specific_browser)
+        .or(firefox)
+        .or(chrome)
         .or_else(|| {
-            firefox.map(|v| Browser {
-                name: BrowserName::Firefox,
-                version: Some(v),
-            })
-        })
-        .or_else(|| {
-            chrome.map(|v| Browser {
-                name: BrowserName::Chrome,
-                version: Some(v),
-            })
-        })
-        .or_else(|| {
-            version
-                .filter(|_| has_safari && is_apple_platform)
-                .map(|(major, minor)| Browser {
-                    name: BrowserName::Safari,
+            safari_name
+                .zip(version)
+                .filter(|_| is_apple_platform)
+                .map(|(name, (major, minor))| Browser {
+                    name: BrowserName::Sliced(name),
                     version: Some((major, minor, 0)),
                 })
         })
@@ -302,9 +304,17 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
         Engine::Servo { version }
     } else if let Some(major) = edge_html {
         Engine::EdgeHTML { major }
-    } else if let Some((major, _, _)) = chrome {
+    } else if let Some(Browser {
+        version: Some((major, _, _)),
+        ..
+    }) = chrome
+    {
         Engine::Blink { major }
-    } else if let Some((major, _, _)) = firefox {
+    } else if let Some(Browser {
+        version: Some((major, _, _)),
+        ..
+    }) = firefox
+    {
         Engine::Gecko { major }
     } else if has_gecko && let Some(major) = rv {
         Engine::Gecko { major }
@@ -327,7 +337,9 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
             && (saw_wv || (matches!(engine, Engine::Blink { .. }) && version == Some((4, 0)))))
             || (matches!(engine, Engine::WebKit { .. })
                 && is_apple_platform
-                && browser.is_none_or(|b| !matches!(b.name, BrowserName::Safari))));
+                && browser
+                    .as_ref()
+                    .is_none_or(|b| b.name.as_bytes() != b"Safari")));
 
     Classification {
         is_mobile,
@@ -464,7 +476,7 @@ mod tests {
 
         assert_eq!(
             from_slice.browser.map(|b| b.name),
-            Some(BrowserName::Safari)
+            Some(BrowserName::Sliced(b"Safari".as_slice()))
         );
         assert!(from_slice.is_mobile);
         assert_eq!(
