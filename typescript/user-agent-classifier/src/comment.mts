@@ -51,6 +51,16 @@ export function parseComment(
 			isMobile = true;
 		} else if (segment === "wv") {
 			isWebview = true;
+		} else if (segment === "SteamChatURLLookup") {
+			isBot = true;
+		} else if (segment.startsWith("Valve Steam ")) {
+			const slashIdx = segment.indexOf("/");
+			let name = slashIdx === -1 ? segment : segment.slice(0, slashIdx);
+			const bracketIdx = name.indexOf("[");
+			if (bracketIdx !== -1) {
+				name = name.slice(0, bracketIdx).trim();
+			}
+			specificBrowser = { name, version: null };
 		} else if (
 			segment === "K" &&
 			reportedPlatform?.name === "Android" &&

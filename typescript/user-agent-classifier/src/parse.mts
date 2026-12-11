@@ -193,6 +193,9 @@ export function parse(ua: string): Classification {
 					case "Mobile":
 						isMobile = true;
 						break;
+					case "Valve Steam Client":
+						specificBrowser = { name: word, version: null };
+						break;
 					case "Mozilla":
 					case "Gecko":
 					case "AppleWebKit":
