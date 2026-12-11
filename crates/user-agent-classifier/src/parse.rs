@@ -43,7 +43,7 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
     let mut servo = None;
     let mut edge_html = None;
     let mut trident = None;
-    let mut gecko_rv = None;
+    let mut rv = None;
     let mut has_gecko = false;
     let mut version = None;
     let mut has_safari = false;
@@ -65,8 +65,8 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                 if let Some(major) = info.trident {
                     trident = Some(major);
                 }
-                if let Some(major) = info.gecko_rv {
-                    gecko_rv = Some(major);
+                if let Some(major) = info.rv {
+                    rv = Some(major);
                 }
                 if let Some(platform) = info.reported_platform
                     && matches!(
@@ -292,7 +292,7 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
         .or_else(|| {
             trident.filter(|&major| major >= 7).map(|_| Browser {
                 name: BrowserName::MSIE,
-                version: gecko_rv.map(|major| (major, 0, 0)),
+                version: rv.map(|major| (major, 0, 0)),
             })
         });
 
@@ -306,7 +306,7 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
         Engine::Blink { major }
     } else if let Some((major, _, _)) = firefox {
         Engine::Gecko { major }
-    } else if has_gecko && let Some(major) = gecko_rv {
+    } else if has_gecko && let Some(major) = rv {
         Engine::Gecko { major }
     } else if has_apple_webkit {
         Engine::WebKit {

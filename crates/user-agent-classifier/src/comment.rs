@@ -12,7 +12,7 @@ pub(super) struct CommentInfo<S> {
     pub is_webview: bool,
     pub is_bot: bool,
     pub trident: Option<u16>,
-    pub gecko_rv: Option<u16>,
+    pub rv: Option<u16>,
     pub reported_platform: Option<ReportedPlatform>,
     pub specific_browser: Option<Browser<S>>,
     pub bot_browser: Option<Browser<S>>,
@@ -85,7 +85,7 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
             }
             _ if let Some(ver) = segment.strip_ascii_prefix("rv:") => {
                 if let Some((major, _)) = parse_version(ver.as_bytes()) {
-                    info.gecko_rv = Some(major);
+                    info.rv = Some(major);
                 }
             }
             _ if segment.as_bytes().starts_with(b"+http://")

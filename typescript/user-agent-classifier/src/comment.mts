@@ -10,7 +10,7 @@ export interface CommentInfo {
 	readonly is_webview: boolean;
 	readonly is_bot: boolean;
 	readonly trident: number | undefined;
-	readonly gecko_rv: number | undefined;
+	readonly rv: number | undefined;
 	readonly reported_platform: ReportedPlatform | undefined;
 	readonly specific_browser: Browser | undefined;
 	readonly bot_browser: Browser | undefined;
@@ -30,7 +30,7 @@ export function parseComment(
 	let isWebview = false;
 	let isBot = false;
 	let trident: number | undefined;
-	let geckoRv: number | undefined;
+	let rv: number | undefined;
 	let reportedPlatform: ReportedPlatform | undefined;
 	let specificBrowser: Browser | undefined;
 	let botBrowser: Browser | undefined;
@@ -102,7 +102,7 @@ export function parseComment(
 		} else if (segment.startsWith("rv:")) {
 			const parsed = parseVersion(segment.slice(3));
 			if (parsed !== undefined) {
-				geckoRv = parsed[0];
+				rv = parsed[0];
 			}
 		} else if (
 			segment.startsWith("+http://") ||
@@ -147,7 +147,7 @@ export function parseComment(
 		is_webview: isWebview,
 		is_bot: isBot,
 		trident,
-		gecko_rv: geckoRv,
+		rv: rv,
 		reported_platform: reportedPlatform,
 		specific_browser: specificBrowser,
 		bot_browser: botBrowser,
