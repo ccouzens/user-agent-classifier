@@ -8,21 +8,21 @@ export type PatchVersion = readonly [
 ];
 
 /**
- * Rendering engine and engine version parsed from a `User-Agent` string.
+ * Rendering engine name parsed from a `User-Agent` string.
  */
-export type Engine =
-	| { readonly name: "blink"; readonly version: PatchVersion | null }
-	| { readonly name: "gecko"; readonly version: PatchVersion | null }
-	| { readonly name: "webkit"; readonly version: PatchVersion | null }
-	| { readonly name: "ladybird"; readonly version: PatchVersion | null }
-	| { readonly name: "servo"; readonly version: PatchVersion | null }
-	| { readonly name: "trident"; readonly version: PatchVersion | null }
-	| { readonly name: "edgehtml"; readonly version: PatchVersion | null }
-	| { readonly name: "other" };
+export type EngineName =
+	| "blink"
+	| "gecko"
+	| "webkit"
+	| "ladybird"
+	| "servo"
+	| "trident"
+	| "edgehtml";
 
 /**
- * Returns the `[major, minor, patch]` version for an {@link Engine}, or `null` when unavailable.
+ * Rendering engine and engine version parsed from a `User-Agent` string.
  */
-export function engineVersion(engine: Engine): PatchVersion | null {
-	return engine.name === "other" ? null : engine.version;
+export interface Engine {
+	readonly name: EngineName;
+	readonly version: PatchVersion | null;
 }

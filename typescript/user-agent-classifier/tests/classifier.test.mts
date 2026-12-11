@@ -15,7 +15,7 @@ interface TestCase {
 	is_bot?: boolean;
 	reported_platform: string;
 	reported_platform_version?: number[];
-	engine: { name: string; major?: number; version?: number[] | null };
+	engine: { name: string; version: number[] | null } | null;
 	browser: { name: string; version: number[] | null } | null;
 }
 

@@ -1,5 +1,5 @@
 use super::{
-    Browser, BrowserName, Classification, Engine, ReportedPlatform,
+    Browser, BrowserName, Classification, Engine, EngineName, ReportedPlatform,
     comment::parse_comment,
     tokenizer::{Tokenizer, UaToken},
     ua_slice::{SplitAscii, UaSlice},
@@ -18,7 +18,7 @@ high-cardinality metric label without an allowlist or cap.
 # Examples
 
 ```
-use user_agent_classifier::{BrowserName, Engine, ReportedPlatform, parse};
+use user_agent_classifier::{BrowserName, Engine, EngineName, ReportedPlatform, parse};
 
 let ua = "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1";
 let parsed = parse(ua);
@@ -27,7 +27,7 @@ assert!(parsed.is_mobile);
 assert!(!parsed.is_webview);
 assert!(!parsed.is_bot);
 assert_eq!(parsed.reported_platform, ReportedPlatform::IPhone { version: Some((27, 2, 0)) });
-assert_eq!(parsed.engine, Engine::WebKit { version: Some((27, 2, 0)) });
+assert_eq!(parsed.engine, Some(Engine { name: EngineName::WebKit, version: Some((27, 2, 0)) }));
 assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some((BrowserName::Sliced("Safari"), Some((27, 2, 0)))));
 ```
 */
@@ -272,54 +272,76 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
         });
 
     let engine = if let Some(version) = ladybird {
-        Engine::Ladybird { version }
+        Some(Engine {
+            name: EngineName::Ladybird,
+            version,
+        })
     } else if let Some(version) = servo {
-        Engine::Servo { version }
+        Some(Engine {
+            name: EngineName::Servo,
+            version,
+        })
     } else if let Some(major) = edge_html {
-        Engine::EdgeHTML {
+        Some(Engine {
+            name: EngineName::EdgeHTML,
             version: Some((major, 0, 0)),
-        }
+        })
     } else if let Some(Browser {
         version: Some((major, _, _)),
         ..
     }) = chrome
     {
-        Engine::Blink {
+        Some(Engine {
+            name: EngineName::Blink,
             version: Some((major, 0, 0)),
-        }
+        })
     } else if let Some(Browser {
         version: Some((major, _, _)),
         ..
     }) = firefox
     {
-        Engine::Gecko {
+        Some(Engine {
+            name: EngineName::Gecko,
             version: Some((major, 0, 0)),
-        }
+        })
     } else if has_gecko && let Some(major) = rv {
-        Engine::Gecko {
+        Some(Engine {
+            name: EngineName::Gecko,
             version: Some((major, 0, 0)),
-        }
+        })
     } else if has_apple_webkit {
-        Engine::WebKit {
+        Some(Engine {
+            name: EngineName::WebKit,
             version: if !is_apple_platform && version == Some((4, 0, 0)) {
                 None
             } else {
                 version
             },
-        }
-    } else if let Some(major) = trident {
-        Engine::Trident {
-            version: Some((major, 0, 0)),
-        }
+        })
     } else {
-        Engine::Other
+        trident.map(|major| Engine {
+            name: EngineName::Trident,
+            version: Some((major, 0, 0)),
+        })
     };
 
     let is_webview = !is_bot
         && ((matches!(reported_platform, ReportedPlatform::Android { .. })
-            && (saw_wv || (matches!(engine, Engine::Blink { .. }) && version == Some((4, 0, 0)))))
-            || (matches!(engine, Engine::WebKit { .. })
-                && is_apple_platform
+            && (saw_wv
+                || (matches!(
+                    engine,
+                    Some(Engine {
+                        name: EngineName::Blink,
+                        ..
+                    })
+                ) && version == Some((4, 0, 0)))))
+            || (matches!(
+                engine,
+                Some(Engine {
+                    name: EngineName::WebKit,
+                    ..
+                })
+            ) && is_apple_platform
                 && browser
                     .as_ref()
                     .is_none_or(|b| b.name.as_bytes() != b"Safari")));

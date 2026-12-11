@@ -280,7 +280,7 @@ export function parse(ua: string): Classification {
 		};
 	}
 
-	let engine: Engine;
+	let engine: Engine | null;
 	if (ladybird !== undefined) {
 		engine = { name: "ladybird", version: ladybird };
 	} else if (servo !== undefined) {
@@ -308,19 +308,19 @@ export function parse(ua: string): Classification {
 	} else if (trident !== undefined) {
 		engine = { name: "trident", version: [trident, 0, 0] };
 	} else {
-		engine = { name: "other" };
+		engine = null;
 	}
 
 	const isWebview =
 		!isBot &&
 		((reportedPlatform.name === "Android" &&
 			(sawWv ||
-				(engine.name === "blink" &&
+				(engine?.name === "blink" &&
 					version !== undefined &&
 					version[0] === 4 &&
 					version[1] === 0 &&
 					version[2] === 0))) ||
-			(engine.name === "webkit" &&
+			(engine?.name === "webkit" &&
 				isApplePlatform &&
 				browser?.name !== "Safari"));
 

@@ -1,9 +1,9 @@
 export type { Browser } from "./browser.mts";
 export type { Classification } from "./classification.mts";
-export {
-	type Engine,
-	engineVersion,
-	type PatchVersion,
+export type {
+	Engine,
+	EngineName,
+	PatchVersion,
 } from "./engine.mts";
 export { parse } from "./parse.mts";
 export {
