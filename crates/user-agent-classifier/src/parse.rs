@@ -1,5 +1,6 @@
 use super::{
     Browser, BrowserName, Classification, Engine, EngineName, ReportedPlatform,
+    ReportedPlatformName,
     comment::parse_comment,
     tokenizer::{Tokenizer, UaToken},
     ua_slice::{SplitAscii, UaSlice},
@@ -18,7 +19,7 @@ high-cardinality metric label without an allowlist or cap.
 # Examples
 
 ```
-use user_agent_classifier::{BrowserName, Engine, EngineName, ReportedPlatform, parse};
+use user_agent_classifier::{BrowserName, Engine, EngineName, ReportedPlatform, ReportedPlatformName, parse};
 
 let ua = "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1";
 let parsed = parse(ua);
@@ -26,13 +27,13 @@ let parsed = parse(ua);
 assert!(parsed.is_mobile);
 assert!(!parsed.is_webview);
 assert!(!parsed.is_bot);
-assert_eq!(parsed.reported_platform, ReportedPlatform::IPhone { version: Some((27, 2, 0)) });
+assert_eq!(parsed.reported_platform, Some(ReportedPlatform { name: ReportedPlatformName::IPhone, version: Some((27, 2, 0)) }));
 assert_eq!(parsed.engine, Some(Engine { name: EngineName::WebKit, version: Some((27, 2, 0)) }));
 assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some((BrowserName::Sliced("Safari"), Some((27, 2, 0)))));
 ```
 */
 pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
-    let mut reported_platform = ReportedPlatform::Other;
+    let mut reported_platform: Option<ReportedPlatform> = None;
     let mut is_mobile = false;
     let mut is_bot = false;
     let mut saw_wv = false;
@@ -71,10 +72,13 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                 if let Some(platform) = info.reported_platform
                     && matches!(
                         reported_platform,
-                        ReportedPlatform::Other | ReportedPlatform::Linux
+                        None | Some(ReportedPlatform {
+                            name: ReportedPlatformName::Linux,
+                            ..
+                        })
                     )
                 {
-                    reported_platform = platform;
+                    reported_platform = Some(platform);
                 }
                 if let Some(browser) = info.specific_browser {
                     specific_browser = Some(browser);
@@ -230,9 +234,12 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
 
     let is_apple_platform = matches!(
         reported_platform,
-        ReportedPlatform::IPhone { .. }
-            | ReportedPlatform::IPad { .. }
-            | ReportedPlatform::Macintosh { .. }
+        Some(ReportedPlatform {
+            name: ReportedPlatformName::IPhone
+                | ReportedPlatformName::IPad
+                | ReportedPlatformName::Macintosh,
+            ..
+        })
     );
 
     // Apple's iMessage / LinkPresentation sends a composite UA masquerading as
@@ -326,15 +333,20 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
     };
 
     let is_webview = !is_bot
-        && ((matches!(reported_platform, ReportedPlatform::Android { .. })
-            && (saw_wv
-                || (matches!(
-                    engine,
-                    Some(Engine {
-                        name: EngineName::Blink,
-                        ..
-                    })
-                ) && version == Some((4, 0, 0)))))
+        && ((matches!(
+            reported_platform,
+            Some(ReportedPlatform {
+                name: ReportedPlatformName::Android,
+                ..
+            })
+        ) && (saw_wv
+            || (matches!(
+                engine,
+                Some(Engine {
+                    name: EngineName::Blink,
+                    ..
+                })
+            ) && version == Some((4, 0, 0)))))
             || (matches!(
                 engine,
                 Some(Engine {
@@ -475,9 +487,10 @@ mod tests {
         assert!(from_slice.is_mobile);
         assert_eq!(
             from_slice.reported_platform,
-            ReportedPlatform::IPhone {
-                version: Some((27, 2, 0))
-            }
+            Some(ReportedPlatform {
+                name: ReportedPlatformName::IPhone,
+                version: Some((27, 2, 0)),
+            })
         );
     }
 }
