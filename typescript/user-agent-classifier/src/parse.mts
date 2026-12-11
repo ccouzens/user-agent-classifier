@@ -98,55 +98,36 @@ export function parse(ua: string): Classification {
 					case "Chrome":
 						chrome = parseVersion3(number);
 						break;
-					case "HeadlessChrome": {
-						const parsed = parseVersion3(number);
-						isBot = true;
-						chrome = parsed;
-						specificBrowser = { name, version: parsed ?? null };
-						break;
-					}
 					case "Firefox":
 						firefox = parseVersion3(number);
 						break;
-					case "Ladybird": {
-						const parsed = parseVersion3(number) ?? null;
-						ladybird = parsed;
-						specificBrowser = {
-							name,
-							version: parsed,
-						};
-						break;
-					}
-					case "Servo": {
-						const parsed = parseVersion3(number) ?? null;
-						servo = parsed;
-						specificBrowser = {
-							name,
-							version: parsed,
-						};
-						break;
-					}
-					case "Edge": {
-						const parsed = parseVersion3(number) ?? null;
-						edgeHtml =
-							parsed !== null && parsed[0] <= 18 ? parsed[0] : undefined;
-						specificBrowser = {
-							name,
-							version: parsed,
-						};
-						break;
-					}
 					default: {
 						const parsed = parseVersion3(number) ?? null;
-						if (name === "GoogleMessages") {
-							botBrowser = {
-								name,
-								version: parsed,
-							};
-						} else if (name === "facebookexternalhit") {
-							sawFacebookexternalhit = true;
-						} else if (name === "Twitterbot") {
-							sawTwitterbot = true;
+						const browser: Browser = { name, version: parsed };
+						switch (name) {
+							case "HeadlessChrome":
+								isBot = true;
+								chrome = parsed ?? undefined;
+								break;
+							case "Ladybird":
+								ladybird = parsed;
+								break;
+							case "Servo":
+								servo = parsed;
+								break;
+							case "Edge":
+								edgeHtml =
+									parsed !== null && parsed[0] <= 18 ? parsed[0] : undefined;
+								break;
+							case "GoogleMessages":
+								botBrowser = browser;
+								break;
+							case "facebookexternalhit":
+								sawFacebookexternalhit = true;
+								break;
+							case "Twitterbot":
+								sawTwitterbot = true;
+								break;
 						}
 						if (isBotName(name)) {
 							isBot = true;
@@ -157,10 +138,7 @@ export function parse(ua: string): Classification {
 								specificBrowser?.name === "PicoBrowser"
 							)
 						) {
-							specificBrowser = {
-								name,
-								version: parsed,
-							};
+							specificBrowser = browser;
 						}
 						break;
 					}
