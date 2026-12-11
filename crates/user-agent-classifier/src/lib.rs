@@ -10,7 +10,7 @@ allocations or regular expressions and returns a [`Classification`] with
 # Usage
 
 ```
-use user_agent_classifier::{Engine, ReportedPlatform, parse};
+use user_agent_classifier::{BrowserName, Engine, ReportedPlatform, parse};
 
 let ua = "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1";
 let parsed = parse(ua);
@@ -20,14 +20,15 @@ assert!(!parsed.is_webview);
 assert!(!parsed.is_bot);
 assert_eq!(parsed.reported_platform, ReportedPlatform::IPhone { version: Some((27, 2, 0)) });
 assert_eq!(parsed.engine, Engine::WebKit { version: Some((27, 2)) });
-assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some(("Safari", Some((27, 2, 0)))));
+assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some((BrowserName::Safari, Some((27, 2, 0)))));
 ```
 
 # Cargo features
 
 - `serde` (enabled by default): Implements `serde::Serialize` for
-  [`Classification`], [`ReportedPlatform`], [`Engine`], and [`Browser`]. Disable
-  with `default-features = false` for zero runtime dependencies.
+  [`Classification`], [`ReportedPlatform`], [`Engine`], [`Browser`], and
+  [`BrowserName`]. Disable with `default-features = false` for zero runtime
+  dependencies.
 */
 
 #![no_std]
@@ -61,7 +62,7 @@ mod reported_platform;
 mod tokenizer;
 mod ua_slice;
 
-pub use browser::Browser;
+pub use browser::{Browser, BrowserName};
 pub use classification::Classification;
 pub use engine::Engine;
 pub use parse::parse;
