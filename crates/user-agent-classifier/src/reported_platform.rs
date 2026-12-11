@@ -23,6 +23,7 @@ Browser Implementations & Documentation:
 #[cfg_attr(feature = "serde", derive(Serialize))]
 pub struct ReportedPlatform {
     pub name: ReportedPlatformName,
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub version: Option<(u16, u16, u16)>,
 }
 

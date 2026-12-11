@@ -2,8 +2,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
 		"reported_platform": {
-			"name": "Linux",
-			"version": null
+			"name": "Linux"
 		},
 		"engine": {
 			"name": "blink",
@@ -18,8 +17,7 @@
 		"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
 		"is_bot": true,
 		"reported_platform": {
-			"name": "Linux",
-			"version": null
+			"name": "Linux"
 		},
 		"engine": {
 			"name": "blink",
@@ -34,8 +32,7 @@
 		"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/136.0.0.0 Safari/537.36 Edg/136.0.0.0",
 		"is_bot": true,
 		"reported_platform": {
-			"name": "Linux",
-			"version": null
+			"name": "Linux"
 		},
 		"engine": {
 			"name": "blink",
@@ -50,8 +47,7 @@
 		"user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36",
 		"is_mobile": true,
 		"reported_platform": {
-			"name": "Android",
-			"version": null
+			"name": "Android"
 		},
 		"engine": {
 			"name": "blink",
@@ -65,8 +61,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
 		"reported_platform": {
-			"name": "Android",
-			"version": null
+			"name": "Android"
 		},
 		"engine": {
 			"name": "blink",
@@ -82,8 +77,7 @@
 		"is_mobile": true,
 		"is_webview": true,
 		"reported_platform": {
-			"name": "Android",
-			"version": null
+			"name": "Android"
 		},
 		"engine": {
 			"name": "blink",
@@ -135,8 +129,7 @@
 			"version": [18, 0, 0]
 		},
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
 			"name": "CriOS",
@@ -146,8 +139,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/160.0",
 		"reported_platform": {
-			"name": "Linux",
-			"version": null
+			"name": "Linux"
 		},
 		"engine": {
 			"name": "gecko",
@@ -167,8 +159,7 @@
 			"version": [18, 0, 0]
 		},
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
 			"name": "FxiOS",
@@ -178,8 +169,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
 		"reported_platform": {
-			"name": "Macintosh",
-			"version": null
+			"name": "Macintosh"
 		},
 		"engine": {
 			"name": "webkit",
@@ -209,8 +199,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0",
 		"reported_platform": {
-			"name": "Windows",
-			"version": null
+			"name": "Windows"
 		},
 		"engine": {
 			"name": "blink",
@@ -241,8 +230,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 OPR/142.0.0.0",
 		"reported_platform": {
-			"name": "CrOS",
-			"version": null
+			"name": "CrOS"
 		},
 		"engine": {
 			"name": "blink",
@@ -257,8 +245,7 @@
 		"user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36 SamsungBrowser/29.1",
 		"is_mobile": true,
 		"reported_platform": {
-			"name": "Android",
-			"version": null
+			"name": "Android"
 		},
 		"engine": {
 			"name": "blink",
@@ -272,8 +259,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Silk/130.2.0 like Chrome/130.0.0.0 Safari/537.36",
 		"reported_platform": {
-			"name": "Android",
-			"version": null
+			"name": "Android"
 		},
 		"engine": {
 			"name": "blink",
@@ -288,8 +274,7 @@
 		"user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36 DuckDuckGo/5",
 		"is_mobile": true,
 		"reported_platform": {
-			"name": "Android",
-			"version": null
+			"name": "Android"
 		},
 		"engine": {
 			"name": "blink",
@@ -305,8 +290,7 @@
 		"is_mobile": true,
 		"is_webview": true,
 		"reported_platform": {
-			"name": "Android",
-			"version": null
+			"name": "Android"
 		},
 		"engine": {
 			"name": "blink",
@@ -326,8 +310,7 @@
 			"version": [18, 0, 0]
 		},
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
 			"name": "Facebook",
@@ -339,8 +322,7 @@
 		"is_mobile": true,
 		"is_webview": true,
 		"reported_platform": {
-			"name": "Android",
-			"version": null
+			"name": "Android"
 		},
 		"engine": {
 			"name": "blink",
@@ -360,8 +342,7 @@
 			"version": [18, 0, 0]
 		},
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
 			"name": "Instagram",
@@ -377,8 +358,7 @@
 			"version": [18, 0, 0]
 		},
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
 			"name": "GSA",
@@ -394,12 +374,10 @@
 			"version": [18, 0, 0]
 		},
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
-			"name": "WKWebView",
-			"version": null
+			"name": "WKWebView"
 		}
 	},
 	{
@@ -416,8 +394,7 @@
 		"user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
 		"is_bot": true,
 		"reported_platform": {
-			"name": "Macintosh",
-			"version": null
+			"name": "Macintosh"
 		},
 		"engine": {
 			"name": "blink",
@@ -432,8 +409,7 @@
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
 		"is_bot": true,
 		"reported_platform": {
-			"name": "Windows",
-			"version": null
+			"name": "Windows"
 		},
 		"engine": {
 			"name": "blink",
@@ -448,8 +424,7 @@
 		"user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:147.0) Gecko/20100101 Firefox/147.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
 		"is_bot": true,
 		"reported_platform": {
-			"name": "Macintosh",
-			"version": null
+			"name": "Macintosh"
 		},
 		"engine": {
 			"name": "gecko",
@@ -490,8 +465,7 @@
 			"version": [157, 0, 0]
 		},
 		"browser": {
-			"name": "AdsBot-Google-Mobile",
-			"version": null
+			"name": "AdsBot-Google-Mobile"
 		}
 	},
 	{
@@ -575,16 +549,14 @@
 		"reported_platform": null,
 		"engine": null,
 		"browser": {
-			"name": "AI2Bot",
-			"version": null
+			"name": "AI2Bot"
 		}
 	},
 	{
 		"user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot",
 		"is_bot": true,
 		"reported_platform": {
-			"name": "Macintosh",
-			"version": null
+			"name": "Macintosh"
 		},
 		"engine": {
 			"name": "blink",
@@ -600,8 +572,7 @@
 		"is_bot": true,
 		"reported_platform": null,
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
 			"name": "ChatGPT-User",
@@ -613,8 +584,7 @@
 		"is_bot": true,
 		"reported_platform": null,
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
 			"name": "ShapBot",
@@ -625,8 +595,7 @@
 		"user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)",
 		"is_bot": true,
 		"reported_platform": {
-			"name": "Macintosh",
-			"version": null
+			"name": "Macintosh"
 		},
 		"engine": {
 			"name": "webkit",
@@ -650,8 +619,7 @@
 			"version": [136, 0, 0]
 		},
 		"browser": {
-			"name": "Chrome-Lighthouse",
-			"version": null
+			"name": "Chrome-Lighthouse"
 		}
 	},
 	{
@@ -666,8 +634,7 @@
 			"version": [9, 0, 1]
 		},
 		"browser": {
-			"name": "LinkPresentation",
-			"version": null
+			"name": "LinkPresentation"
 		}
 	},
 	{
@@ -682,8 +649,7 @@
 			"version": [11, 0, 0]
 		},
 		"browser": {
-			"name": "GoogleImageProxy",
-			"version": null
+			"name": "GoogleImageProxy"
 		}
 	},
 	{
@@ -691,8 +657,7 @@
 		"is_mobile": true,
 		"is_webview": true,
 		"reported_platform": {
-			"name": "Android",
-			"version": null
+			"name": "Android"
 		},
 		"engine": {
 			"name": "blink",
@@ -712,8 +677,7 @@
 			"version": [26, 6, 2]
 		},
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
 			"name": "Instagram",
@@ -724,8 +688,7 @@
 		"user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/31.0 Chrome/148.0.0.0 Mobile Safari/537.36",
 		"is_mobile": true,
 		"reported_platform": {
-			"name": "Android",
-			"version": null
+			"name": "Android"
 		},
 		"engine": {
 			"name": "blink",
@@ -739,8 +702,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/31.0 Chrome/148.0.0.0 Safari/537.36",
 		"reported_platform": {
-			"name": "Linux",
-			"version": null
+			"name": "Linux"
 		},
 		"engine": {
 			"name": "blink",
@@ -755,16 +717,13 @@
 		"user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)",
 		"is_webview": true,
 		"reported_platform": {
-			"name": "Macintosh",
-			"version": null
+			"name": "Macintosh"
 		},
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
-			"name": "WKWebView",
-			"version": null
+			"name": "WKWebView"
 		}
 	},
 	{
@@ -775,12 +734,10 @@
 			"version": [18, 7, 0]
 		},
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
-			"name": "WKWebView",
-			"version": null
+			"name": "WKWebView"
 		}
 	},
 	{
@@ -842,8 +799,7 @@
 			"version": [18, 7, 0]
 		},
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
 			"name": "Klarna",
@@ -853,8 +809,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0 OneOutlook/1.2026.1103.200",
 		"reported_platform": {
-			"name": "Windows",
-			"version": null
+			"name": "Windows"
 		},
 		"engine": {
 			"name": "blink",
@@ -868,8 +823,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Claude/6.28899.6 Chrome/156.0.8078.100 Safari/537.36 MSIX",
 		"reported_platform": {
-			"name": "Windows",
-			"version": null
+			"name": "Windows"
 		},
 		"engine": {
 			"name": "blink",
@@ -917,8 +871,7 @@
 		"user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36 (Ecosia android@154.0.0.0)",
 		"is_mobile": true,
 		"reported_platform": {
-			"name": "Android",
-			"version": null
+			"name": "Android"
 		},
 		"engine": {
 			"name": "blink",
@@ -942,8 +895,7 @@
 			"version": [27, 2, 1]
 		},
 		"browser": {
-			"name": "Brave",
-			"version": null
+			"name": "Brave"
 		}
 	},
 	{
@@ -959,8 +911,7 @@
 			"version": [26, 5, 0]
 		},
 		"browser": {
-			"name": "Startpage",
-			"version": null
+			"name": "Startpage"
 		}
 	},
 	{
@@ -976,8 +927,7 @@
 			"version": [27, 2, 0]
 		},
 		"browser": {
-			"name": "PayPalMobile",
-			"version": null
+			"name": "PayPalMobile"
 		}
 	},
 	{
@@ -993,8 +943,7 @@
 			"version": [157, 0, 0]
 		},
 		"browser": {
-			"name": "PayPalMobile",
-			"version": null
+			"name": "PayPalMobile"
 		}
 	},
 	{
@@ -1010,8 +959,7 @@
 			"version": [16, 5, 0]
 		},
 		"browser": {
-			"name": "NAVER",
-			"version": null
+			"name": "NAVER"
 		}
 	},
 	{
@@ -1025,8 +973,7 @@
 			"version": [136, 0, 0]
 		},
 		"browser": {
-			"name": "Facebook",
-			"version": null
+			"name": "Facebook"
 		}
 	},
 	{
@@ -1055,8 +1002,7 @@
 			"version": [18, 6, 2]
 		},
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
 			"name": "LinkedInApp",
@@ -1067,8 +1013,7 @@
 		"user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 [SuperhumanProxy]/1.0 (email hello AT superhuman.com)",
 		"is_bot": true,
 		"reported_platform": {
-			"name": "Macintosh",
-			"version": null
+			"name": "Macintosh"
 		},
 		"engine": {
 			"name": "blink",
@@ -1088,8 +1033,7 @@
 			"version": [27, 2, 1]
 		},
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
 			"name": "Facebook",
@@ -1122,8 +1066,7 @@
 			"version": [27, 2, 1]
 		},
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
 			"name": "meta-externalads",
@@ -1150,8 +1093,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Ladybird/2026.47.7 AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36",
 		"reported_platform": {
-			"name": "Macintosh",
-			"version": null
+			"name": "Macintosh"
 		},
 		"engine": {
 			"name": "ladybird",
@@ -1165,8 +1107,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:153.0) Servo/0.8.0 Firefox/153.0",
 		"reported_platform": {
-			"name": "Macintosh",
-			"version": null
+			"name": "Macintosh"
 		},
 		"engine": {
 			"name": "servo",
@@ -1180,8 +1121,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Trident/7.0; rv:11.0) like Gecko",
 		"reported_platform": {
-			"name": "Windows",
-			"version": null
+			"name": "Windows"
 		},
 		"engine": {
 			"name": "trident",
@@ -1225,8 +1165,7 @@
 	{
 		"user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 10.0; WOW64; Trident/7.0; .NET4.0C; .NET4.0E; Microsoft Outlook 16.0.4266; ms-office; MSOffice 16)",
 		"reported_platform": {
-			"name": "Windows",
-			"version": null
+			"name": "Windows"
 		},
 		"engine": {
 			"name": "trident",
@@ -1240,8 +1179,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0 OneOutlook/1.2025.516.400",
 		"reported_platform": {
-			"name": "Windows",
-			"version": null
+			"name": "Windows"
 		},
 		"engine": {
 			"name": "blink",
@@ -1267,8 +1205,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0 OneOutlook/1.2026.1103.200",
 		"reported_platform": {
-			"name": "Windows",
-			"version": null
+			"name": "Windows"
 		},
 		"engine": {
 			"name": "blink",
@@ -1282,8 +1219,7 @@
 	{
 		"user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 10.0; Win64; x64; Trident/7.0; .NET4.0C; .NET4.0E; .NET CLR 2.0.50727; .NET CLR 3.0.30729; .NET CLR 3.5.30729; InfoPath.3; Microsoft Outlook 15.0.5603; ms-office; MSOffice 15)",
 		"reported_platform": {
-			"name": "Windows",
-			"version": null
+			"name": "Windows"
 		},
 		"engine": {
 			"name": "trident",
@@ -1297,8 +1233,7 @@
 	{
 		"user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 10.0; WOW64; Trident/7.0; .NET4.0C; .NET4.0E; Tablet PC 2.0; Microsoft Outlook 16.0.4266; ms-office; MSOffice 16)",
 		"reported_platform": {
-			"name": "Windows",
-			"version": null
+			"name": "Windows"
 		},
 		"engine": {
 			"name": "trident",
@@ -1339,8 +1274,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Thunderbird/161.0",
 		"reported_platform": {
-			"name": "Windows",
-			"version": null
+			"name": "Windows"
 		},
 		"engine": {
 			"name": "gecko",
@@ -1357,8 +1291,7 @@
 		"reported_platform": null,
 		"engine": null,
 		"browser": {
-			"name": "YahooMailProxy",
-			"version": null
+			"name": "YahooMailProxy"
 		}
 	},
 	{
@@ -1370,8 +1303,7 @@
 			"version": [18, 7, 0]
 		},
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
 			"name": "SuperhumanProxy",
@@ -1381,8 +1313,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) SparkDesktop/3.32.5 Chrome/148.0.7778.280 Electron/42.11.18 Safari/537.36",
 		"reported_platform": {
-			"name": "Macintosh",
-			"version": null
+			"name": "Macintosh"
 		},
 		"engine": {
 			"name": "blink",
@@ -1396,8 +1327,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Mailbird/3.0.63.0",
 		"reported_platform": {
-			"name": "Windows",
-			"version": null
+			"name": "Windows"
 		},
 		"engine": {
 			"name": "blink",
@@ -1411,8 +1341,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; WOW64; rv:52.0) Gecko/20100101 PostboxApp/7.0.65",
 		"reported_platform": {
-			"name": "Windows",
-			"version": null
+			"name": "Windows"
 		},
 		"engine": {
 			"name": "gecko",
@@ -1435,8 +1364,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) BlueMail/1.143.69 Chrome/150.0.7871.212 Electron/43.3.0 Safari/537.36",
 		"reported_platform": {
-			"name": "Windows",
-			"version": null
+			"name": "Windows"
 		},
 		"engine": {
 			"name": "blink",
@@ -1462,16 +1390,14 @@
 		"reported_platform": null,
 		"engine": null,
 		"browser": {
-			"name": "AdsBot-Google",
-			"version": null
+			"name": "AdsBot-Google"
 		}
 	},
 	{
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
 		"is_bot": true,
 		"reported_platform": {
-			"name": "Windows",
-			"version": null
+			"name": "Windows"
 		},
 		"engine": {
 			"name": "blink",
@@ -1486,8 +1412,7 @@
 		"user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 (compatible; OAI-AdsBot/1.0; +https://openai.com/adsbot)",
 		"is_bot": true,
 		"reported_platform": {
-			"name": "Linux",
-			"version": null
+			"name": "Linux"
 		},
 		"engine": {
 			"name": "blink",
@@ -1513,8 +1438,7 @@
 		"is_bot": true,
 		"reported_platform": null,
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
 			"name": "GPTBot",
@@ -1546,16 +1470,14 @@
 		"is_mobile": true,
 		"is_bot": true,
 		"reported_platform": {
-			"name": "Android",
-			"version": null
+			"name": "Android"
 		},
 		"engine": {
 			"name": "blink",
 			"version": [138, 0, 0]
 		},
 		"browser": {
-			"name": "Google-Read-Aloud",
-			"version": null
+			"name": "Google-Read-Aloud"
 		}
 	},
 	{
@@ -1567,8 +1489,7 @@
 			"version": [27, 2, 1]
 		},
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
 			"name": "MicroMessenger",
@@ -1628,16 +1549,14 @@
 		"reported_platform": null,
 		"engine": null,
 		"browser": {
-			"name": "TelegramBot",
-			"version": null
+			"name": "TelegramBot"
 		}
 	},
 	{
 		"user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot",
 		"is_bot": true,
 		"reported_platform": {
-			"name": "Macintosh",
-			"version": null
+			"name": "Macintosh"
 		},
 		"engine": {
 			"name": "blink",
@@ -1663,8 +1582,7 @@
 		"is_bot": true,
 		"reported_platform": null,
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
 			"name": "ClaudeBot",
@@ -1697,8 +1615,7 @@
 		"reported_platform": null,
 		"engine": null,
 		"browser": {
-			"name": "Googlebot-News",
-			"version": null
+			"name": "Googlebot-News"
 		}
 	},
 	{
@@ -1710,12 +1627,10 @@
 			"version": [27, 2, 1]
 		},
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
-			"name": "BytedanceWebview",
-			"version": null
+			"name": "BytedanceWebview"
 		}
 	},
 	{
@@ -1731,8 +1646,7 @@
 			"version": [75, 0, 0]
 		},
 		"browser": {
-			"name": "BytedanceWebview",
-			"version": null
+			"name": "BytedanceWebview"
 		}
 	},
 	{
@@ -1748,8 +1662,7 @@
 			"version": [157, 0, 0]
 		},
 		"browser": {
-			"name": "musical_ly_2024800040",
-			"version": null
+			"name": "musical_ly_2024800040"
 		}
 	},
 	{
@@ -1761,8 +1674,7 @@
 			"version": [26, 5, 2]
 		},
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
 			"name": "Barcelona",
@@ -1799,8 +1711,7 @@
 			"version": [157, 0, 0]
 		},
 		"browser": {
-			"name": "Pinterest",
-			"version": null
+			"name": "Pinterest"
 		}
 	},
 	{
@@ -1812,8 +1723,7 @@
 			"version": [15, 8, 8]
 		},
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
 			"name": "Line",
@@ -1829,12 +1739,10 @@
 			"version": [5, 0, 0]
 		},
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
-			"name": "Bytespider",
-			"version": null
+			"name": "Bytespider"
 		}
 	},
 	{
@@ -1863,8 +1771,7 @@
 			"version": [157, 0, 0]
 		},
 		"browser": {
-			"name": "GoogleOther",
-			"version": null
+			"name": "GoogleOther"
 		}
 	},
 	{
@@ -1873,8 +1780,7 @@
 		"reported_platform": null,
 		"engine": null,
 		"browser": {
-			"name": "GoogleOther",
-			"version": null
+			"name": "GoogleOther"
 		}
 	},
 	{
@@ -1933,8 +1839,7 @@
 		"reported_platform": null,
 		"engine": null,
 		"browser": {
-			"name": "node-fetch",
-			"version": null
+			"name": "node-fetch"
 		}
 	},
 	{
@@ -2001,27 +1906,23 @@
 			"version": [4, 0, 0]
 		},
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
-			"name": "TV",
-			"version": null
+			"name": "TV"
 		}
 	},
 	{
 		"user_agent": "Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/79.0.3945.79 Safari/537.36 WebAppManager",
 		"reported_platform": {
-			"name": "WebOS",
-			"version": null
+			"name": "WebOS"
 		},
 		"engine": {
 			"name": "blink",
 			"version": [79, 0, 0]
 		},
 		"browser": {
-			"name": "WebAppManager",
-			"version": null
+			"name": "WebAppManager"
 		}
 	},
 	{
@@ -2039,8 +1940,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; Xbox; Xbox One) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36 Edge/44.18363.8131",
 		"reported_platform": {
-			"name": "XboxOne",
-			"version": null
+			"name": "XboxOne"
 		},
 		"engine": {
 			"name": "blink",
@@ -2066,8 +1966,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (X11; Linux x86_64; Quest 3) AppleWebKit/537.36 (KHTML, like Gecko) OculusBrowser/157.0.0.22.15.1116689667 Chrome/157.0.8103.38 VR Safari/537.36",
 		"reported_platform": {
-			"name": "Linux",
-			"version": null
+			"name": "Linux"
 		},
 		"engine": {
 			"name": "blink",
@@ -2081,8 +1980,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (X11; Linux x86_64; Quest 2) AppleWebKit/537.36 (KHTML, like Gecko) OculusBrowser/157.0.0.22.15.1116689667 Chrome/157.0.8103.38 VR Safari/537.36",
 		"reported_platform": {
-			"name": "Linux",
-			"version": null
+			"name": "Linux"
 		},
 		"engine": {
 			"name": "blink",
@@ -2096,8 +1994,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (X11; Linux x86_64; PICO 4 Ultra OS5.15.7 like Quest) AppleWebKit/537.36 (KHTML, like Gecko) PicoBrowser/4.0.38 Chrome/125.0.6422.53 VR Safari/537.36 OculusBrowser/7.0",
 		"reported_platform": {
-			"name": "Linux",
-			"version": null
+			"name": "Linux"
 		},
 		"engine": {
 			"name": "blink",
@@ -2111,8 +2008,7 @@
 	{
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.102 Safari/537.36 Edge/18.18362",
 		"reported_platform": {
-			"name": "Windows",
-			"version": null
+			"name": "Windows"
 		},
 		"engine": {
 			"name": "edgehtml",
@@ -2127,8 +2023,7 @@
 		"user_agent": "Mozilla/5.0 (Windows Phone 10.0; Android 6.0.1; Microsoft; Lumia 950 XL) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.116 Mobile Safari/537.36 Edge/15.15254",
 		"is_mobile": true,
 		"reported_platform": {
-			"name": "Windows",
-			"version": null
+			"name": "Windows"
 		},
 		"engine": {
 			"name": "edgehtml",
@@ -2184,76 +2079,65 @@
 	{
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; Valve Steam GameOverlay/default/1794536281) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6478.183 Safari/537.36",
 		"reported_platform": {
-			"name": "Windows",
-			"version": null
+			"name": "Windows"
 		},
 		"engine": {
 			"name": "blink",
 			"version": [126, 0, 0]
 		},
 		"browser": {
-			"name": "Valve Steam GameOverlay",
-			"version": null
+			"name": "Valve Steam GameOverlay"
 		}
 	},
 	{
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; Valve Steam Client/default/1794536281) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6478.183 Safari/537.36",
 		"reported_platform": {
-			"name": "Windows",
-			"version": null
+			"name": "Windows"
 		},
 		"engine": {
 			"name": "blink",
 			"version": [126, 0, 0]
 		},
 		"browser": {
-			"name": "Valve Steam Client",
-			"version": null
+			"name": "Valve Steam Client"
 		}
 	},
 	{
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; Valve Steam GameOverlay [Steam Beta Update]/default/1795567705) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6478.183 Safari/537.36",
 		"reported_platform": {
-			"name": "Windows",
-			"version": null
+			"name": "Windows"
 		},
 		"engine": {
 			"name": "blink",
 			"version": [126, 0, 0]
 		},
 		"browser": {
-			"name": "Valve Steam GameOverlay",
-			"version": null
+			"name": "Valve Steam GameOverlay"
 		}
 	},
 	{
 		"user_agent": "Mozilla/5.0 (X11; Linux x86_64; Valve Steam Gamepad [Steam Deck Stable]/default/1788652215) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6478.183 Safari/537.36",
 		"reported_platform": {
-			"name": "Linux",
-			"version": null
+			"name": "Linux"
 		},
 		"engine": {
 			"name": "blink",
 			"version": [126, 0, 0]
 		},
 		"browser": {
-			"name": "Valve Steam Gamepad",
-			"version": null
+			"name": "Valve Steam Gamepad"
 		}
 	},
 	{
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Valve Steam Client Safari/537.36",
 		"reported_platform": {
-			"name": "Windows",
-			"version": null
+			"name": "Windows"
 		},
 		"engine": {
-			"name": "webkit",
-			"version": null
+			"name": "webkit"
 		},
 		"browser": {
-			"name": "Valve Steam Client",
-			"version": null
+			"name": "Valve Steam Client"
 		}
 	},
 	{
@@ -2262,8 +2146,7 @@
 		"reported_platform": null,
 		"engine": null,
 		"browser": {
-			"name": "SteamChatURLLookup",
-			"version": null
+			"name": "SteamChatURLLookup"
 		}
 	}
 ]
