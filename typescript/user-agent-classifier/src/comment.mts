@@ -1,9 +1,6 @@
 import type { Browser } from "./browser.mts";
 import type { PatchVersion } from "./engine.mts";
-import {
-	parsePlatformSegment,
-	type ReportedPlatform,
-} from "./reported_platform.mts";
+import { type Platform, parsePlatformSegment } from "./platform.mts";
 
 export interface CommentInfo {
 	readonly is_mobile: boolean;
@@ -11,7 +8,7 @@ export interface CommentInfo {
 	readonly is_bot: boolean;
 	readonly trident: number | undefined;
 	readonly rv: number | undefined;
-	readonly reported_platform: ReportedPlatform | undefined;
+	readonly platform: Platform | undefined;
 	readonly specific_browser: Browser | undefined;
 	readonly bot_browser: Browser | undefined;
 }
@@ -30,7 +27,7 @@ export function parseComment(
 	let isBot = false;
 	let trident: number | undefined;
 	let rv: number | undefined;
-	let reportedPlatform: ReportedPlatform | undefined;
+	let platform: Platform | undefined;
 	let specificBrowser: Browser | undefined;
 	let botBrowser: Browser | undefined;
 
@@ -63,13 +60,13 @@ export function parseComment(
 			specificBrowser = { name, version: null };
 		} else if (
 			segment === "K" &&
-			reportedPlatform?.name === "Android" &&
-			reportedPlatform.version !== null &&
-			reportedPlatform.version[0] === 10 &&
-			reportedPlatform.version[1] === 0 &&
-			reportedPlatform.version[2] === 0
+			platform?.name === "Android" &&
+			platform.version !== null &&
+			platform.version[0] === 10 &&
+			platform.version[1] === 0 &&
+			platform.version[2] === 0
 		) {
-			reportedPlatform = { name: "Android", version: null };
+			platform = { name: "Android", version: null };
 		} else if (segment === "compatible") {
 			const next = segments[i + 1];
 			if (next !== undefined) {
@@ -140,13 +137,13 @@ export function parseComment(
 			if (atBrowser !== undefined) {
 				specificBrowser = atBrowser;
 			} else {
-				const platform = parsePlatformSegment(
+				const parsedPlatform = parsePlatformSegment(
 					segment,
-					reportedPlatform,
+					platform,
 					parseLeadingU16,
 				);
-				if (platform !== undefined) {
-					reportedPlatform = platform;
+				if (parsedPlatform !== undefined) {
+					platform = parsedPlatform;
 				}
 			}
 		}
@@ -158,7 +155,7 @@ export function parseComment(
 		is_bot: isBot,
 		trident,
 		rv: rv,
-		reported_platform: reportedPlatform,
+		platform: platform,
 		specific_browser: specificBrowser,
 		bot_browser: botBrowser,
 	};

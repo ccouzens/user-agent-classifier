@@ -8,28 +8,24 @@ import cases from "../../../parsed_user_agent_test_cases.json" with {
 };
 import { type Classification, parse } from "../src/index.mts";
 
-interface TestCaseEntry {
-	name: string;
-	version?: number[] | null;
-}
-
 interface TestCase {
 	user_agent: string;
 	is_mobile?: boolean;
 	is_webview?: boolean;
 	is_bot?: boolean;
-	reported_platform: string | null;
-	reported_platform_version?: number[];
-	engine: TestCaseEntry | null;
-	browser: TestCaseEntry | null;
+	platform: string | null;
+	platform_version?: number[];
+	engine: string | null;
+	engine_version?: number[];
+	browser: string | null;
+	browser_version?: number[];
 }
 
-function normalizeEntry(
-	entry: TestCaseEntry | null,
+function toNamedVersion(
+	name: string | null,
+	version?: number[],
 ): { name: string; version: number[] | null } | null {
-	return entry === null
-		? null
-		: { name: entry.name, version: entry.version ?? null };
+	return name === null ? null : { name, version: version ?? null };
 }
 
 test("parsed_user_agent_test_cases.json", () => {
@@ -41,15 +37,9 @@ test("parsed_user_agent_test_cases.json", () => {
 			is_mobile: c.is_mobile ?? false,
 			is_webview: c.is_webview ?? false,
 			is_bot: c.is_bot ?? false,
-			reported_platform:
-				c.reported_platform === null
-					? null
-					: {
-							name: c.reported_platform,
-							version: c.reported_platform_version ?? null,
-						},
-			engine: normalizeEntry(c.engine),
-			browser: normalizeEntry(c.browser),
+			platform: toNamedVersion(c.platform, c.platform_version),
+			engine: toNamedVersion(c.engine, c.engine_version),
+			browser: toNamedVersion(c.browser, c.browser_version),
 		} as Classification;
 		assert.deepEqual(actual, expected, `Failed for UA: ${c.user_agent}`);
 	}

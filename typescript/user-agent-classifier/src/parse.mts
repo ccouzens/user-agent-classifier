@@ -2,7 +2,7 @@ import type { Browser } from "./browser.mts";
 import type { Classification } from "./classification.mts";
 import { parseComment } from "./comment.mts";
 import type { Engine, PatchVersion } from "./engine.mts";
-import type { ReportedPlatform } from "./reported_platform.mts";
+import type { Platform } from "./platform.mts";
 import { Tokenizer } from "./tokenizer.mts";
 
 /**
@@ -13,7 +13,7 @@ import { Tokenizer } from "./tokenizer.mts";
  * high-cardinality metric label without an allowlist or cap.
  */
 export function parse(ua: string): Classification {
-	let reportedPlatform: ReportedPlatform | null = null;
+	let platform: Platform | null = null;
 	let isMobile = false;
 	let isBot = false;
 	let sawWv = false;
@@ -53,10 +53,10 @@ export function parse(ua: string): Classification {
 					rv = info.rv;
 				}
 				if (
-					info.reported_platform !== undefined &&
-					(reportedPlatform === null || reportedPlatform.name === "Linux")
+					info.platform !== undefined &&
+					(platform === null || platform.name === "Linux")
 				) {
-					reportedPlatform = info.reported_platform;
+					platform = info.platform;
 				}
 				if (info.specific_browser !== undefined) {
 					specificBrowser = info.specific_browser;
@@ -250,9 +250,9 @@ export function parse(ua: string): Classification {
 			: (botBrowser ?? null);
 
 	const isApplePlatform =
-		reportedPlatform?.name === "iPhone" ||
-		reportedPlatform?.name === "iPad" ||
-		reportedPlatform?.name === "Macintosh";
+		platform?.name === "iPhone" ||
+		platform?.name === "iPad" ||
+		platform?.name === "Macintosh";
 
 	browser ??= specificBrowser ?? null;
 	if (browser === null && firefox !== undefined) {
@@ -312,7 +312,7 @@ export function parse(ua: string): Classification {
 
 	const isWebview =
 		!isBot &&
-		((reportedPlatform?.name === "Android" &&
+		((platform?.name === "Android" &&
 			(sawWv ||
 				(engine?.name === "blink" &&
 					version !== undefined &&
@@ -327,7 +327,7 @@ export function parse(ua: string): Classification {
 		is_mobile: isMobile,
 		is_webview: isWebview,
 		is_bot: isBot,
-		reported_platform: reportedPlatform,
+		platform: platform,
 		engine,
 		browser,
 	};

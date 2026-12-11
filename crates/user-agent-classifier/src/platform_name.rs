@@ -6,7 +6,7 @@ Bounded platform name as reported in the `User-Agent` string.
 */
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(Serialize))]
-pub enum ReportedPlatformName {
+pub enum PlatformName {
     /**
     Android (`Android`).
 
@@ -136,7 +136,7 @@ pub enum ReportedPlatformName {
     WebOS,
 }
 
-impl ReportedPlatformName {
+impl PlatformName {
     #[must_use]
     pub const fn as_str(self) -> &'static str {
         match self {
@@ -161,18 +161,18 @@ mod tests {
     use super::*;
 
     #[test]
-    fn reported_platform_name_as_str() {
-        assert_eq!(ReportedPlatformName::Android.as_str(), "Android");
-        assert_eq!(ReportedPlatformName::CrOS.as_str(), "CrOS");
-        assert_eq!(ReportedPlatformName::IPad.as_str(), "iPad");
-        assert_eq!(ReportedPlatformName::IPhone.as_str(), "iPhone");
-        assert_eq!(ReportedPlatformName::Linux.as_str(), "Linux");
-        assert_eq!(ReportedPlatformName::Macintosh.as_str(), "Macintosh");
-        assert_eq!(ReportedPlatformName::Windows.as_str(), "Windows");
-        assert_eq!(ReportedPlatformName::PlayStation4.as_str(), "PlayStation4");
-        assert_eq!(ReportedPlatformName::PlayStation5.as_str(), "PlayStation5");
-        assert_eq!(ReportedPlatformName::XboxOne.as_str(), "XboxOne");
-        assert_eq!(ReportedPlatformName::Tizen.as_str(), "Tizen");
-        assert_eq!(ReportedPlatformName::WebOS.as_str(), "WebOS");
+    fn platform_name_as_str() {
+        assert_eq!(PlatformName::Android.as_str(), "Android");
+        assert_eq!(PlatformName::CrOS.as_str(), "CrOS");
+        assert_eq!(PlatformName::IPad.as_str(), "iPad");
+        assert_eq!(PlatformName::IPhone.as_str(), "iPhone");
+        assert_eq!(PlatformName::Linux.as_str(), "Linux");
+        assert_eq!(PlatformName::Macintosh.as_str(), "Macintosh");
+        assert_eq!(PlatformName::Windows.as_str(), "Windows");
+        assert_eq!(PlatformName::PlayStation4.as_str(), "PlayStation4");
+        assert_eq!(PlatformName::PlayStation5.as_str(), "PlayStation5");
+        assert_eq!(PlatformName::XboxOne.as_str(), "XboxOne");
+        assert_eq!(PlatformName::Tizen.as_str(), "Tizen");
+        assert_eq!(PlatformName::WebOS.as_str(), "WebOS");
     }
 }
