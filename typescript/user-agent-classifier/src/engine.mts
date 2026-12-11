@@ -8,21 +8,16 @@ export type PatchVersion = readonly [
 ];
 
 /**
- * Rendering engine name parsed from a `User-Agent` string.
- */
-export type EngineName =
-	| "blink"
-	| "gecko"
-	| "webkit"
-	| "ladybird"
-	| "servo"
-	| "trident"
-	| "edgehtml";
-
-/**
  * Rendering engine and engine version parsed from a `User-Agent` string.
  */
 export interface Engine {
-	readonly name: EngineName;
+	readonly name:
+		| "blink"
+		| "gecko"
+		| "webkit"
+		| "ladybird"
+		| "servo"
+		| "trident"
+		| "edgehtml";
 	readonly version: PatchVersion | null;
 }
