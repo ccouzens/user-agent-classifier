@@ -54,6 +54,7 @@ assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some((BrowserName::Safar
 extern crate std;
 
 mod browser;
+mod browser_name;
 mod classification;
 mod comment;
 mod engine;
@@ -62,7 +63,8 @@ mod reported_platform;
 mod tokenizer;
 mod ua_slice;
 
-pub use browser::{Browser, BrowserName};
+pub use browser::Browser;
+pub use browser_name::BrowserName;
 pub use classification::Classification;
 pub use engine::Engine;
 pub use parse::parse;
