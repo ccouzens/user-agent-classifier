@@ -5,7 +5,4 @@ export type {
 	PatchVersion,
 } from "./engine.mts";
 export { parse } from "./parse.mts";
-export {
-	type ReportedPlatform,
-	reportedPlatformVersion,
-} from "./reported_platform.mts";
+export type { ReportedPlatform } from "./reported_platform.mts";

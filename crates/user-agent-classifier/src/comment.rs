@@ -1,5 +1,5 @@
 use super::{
-    Browser, BrowserName, ReportedPlatform,
+    Browser, BrowserName, ReportedPlatform, ReportedPlatformName,
     parse::parse_version,
     ua_slice::{
         SplitAscii, SplitWhitespace, UaSlice, contains_ascii_whitespace, trim_ascii_whitespace,
@@ -55,12 +55,16 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
             }
             b"K" if matches!(
                 info.reported_platform,
-                Some(ReportedPlatform::Android {
+                Some(ReportedPlatform {
+                    name: ReportedPlatformName::Android,
                     version: Some((10, 0, 0))
                 })
             ) =>
             {
-                info.reported_platform = Some(ReportedPlatform::Android { version: None });
+                info.reported_platform = Some(ReportedPlatform {
+                    name: ReportedPlatformName::Android,
+                    version: None,
+                });
             }
             b"compatible" => {
                 if let Some(&next) = segments.peek() {
@@ -185,7 +189,8 @@ mod tests {
             parse_comment("Linux; Android 11; moto g(7) power Build/QPO30.52-29; wv"),
             CommentInfo {
                 is_webview: true,
-                reported_platform: Some(ReportedPlatform::Android {
+                reported_platform: Some(ReportedPlatform {
+                    name: ReportedPlatformName::Android,
                     version: Some((11, 0, 0)),
                 }),
                 ..Default::default()
@@ -216,7 +221,10 @@ mod tests {
             ),
             CommentInfo {
                 trident: Some(7),
-                reported_platform: Some(ReportedPlatform::Windows { version: None }),
+                reported_platform: Some(ReportedPlatform {
+                    name: ReportedPlatformName::Windows,
+                    version: None,
+                }),
                 specific_browser: Some(Browser {
                     name: BrowserName::MicrosoftOutlook,
                     version: Some((16, 0, 4266)),
@@ -232,7 +240,10 @@ mod tests {
             parse_comment("Macintosh; Intel Mac OS X 10_15_7; via ExampleProxy"),
             CommentInfo {
                 is_bot: true,
-                reported_platform: Some(ReportedPlatform::Macintosh { version: None }),
+                reported_platform: Some(ReportedPlatform {
+                    name: ReportedPlatformName::Macintosh,
+                    version: None,
+                }),
                 bot_browser: Some(Browser {
                     name: BrowserName::Sliced("ExampleProxy"),
                     version: None,
@@ -248,7 +259,8 @@ mod tests {
             parse_comment("iPhone; CPU iPhone OS 18_0 like Mac OS X; Mobile; MyApp build@1.2.3"),
             CommentInfo {
                 is_mobile: true,
-                reported_platform: Some(ReportedPlatform::IPhone {
+                reported_platform: Some(ReportedPlatform {
+                    name: ReportedPlatformName::IPhone,
                     version: Some((18, 0, 0)),
                 }),
                 specific_browser: Some(Browser {
@@ -267,7 +279,10 @@ mod tests {
             CommentInfo {
                 is_bot: true,
                 trident: Some(7),
-                reported_platform: Some(ReportedPlatform::Windows { version: None }),
+                reported_platform: Some(ReportedPlatform {
+                    name: ReportedPlatformName::Windows,
+                    version: None,
+                }),
                 bot_browser: Some(Browser {
                     name: BrowserName::Sliced("Windows"),
                     version: None,

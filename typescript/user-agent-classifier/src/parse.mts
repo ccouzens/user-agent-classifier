@@ -13,7 +13,7 @@ import { Tokenizer } from "./tokenizer.mts";
  * high-cardinality metric label without an allowlist or cap.
  */
 export function parse(ua: string): Classification {
-	let reportedPlatform: ReportedPlatform = { name: "Other" };
+	let reportedPlatform: ReportedPlatform | null = null;
 	let isMobile = false;
 	let isBot = false;
 	let sawWv = false;
@@ -54,8 +54,7 @@ export function parse(ua: string): Classification {
 				}
 				if (
 					info.reported_platform !== undefined &&
-					(reportedPlatform.name === "Other" ||
-						reportedPlatform.name === "Linux")
+					(reportedPlatform === null || reportedPlatform.name === "Linux")
 				) {
 					reportedPlatform = info.reported_platform;
 				}
@@ -251,9 +250,9 @@ export function parse(ua: string): Classification {
 			: (botBrowser ?? null);
 
 	const isApplePlatform =
-		reportedPlatform.name === "iPhone" ||
-		reportedPlatform.name === "iPad" ||
-		reportedPlatform.name === "Macintosh";
+		reportedPlatform?.name === "iPhone" ||
+		reportedPlatform?.name === "iPad" ||
+		reportedPlatform?.name === "Macintosh";
 
 	browser ??= specificBrowser ?? null;
 	if (browser === null && firefox !== undefined) {
@@ -313,7 +312,7 @@ export function parse(ua: string): Classification {
 
 	const isWebview =
 		!isBot &&
-		((reportedPlatform.name === "Android" &&
+		((reportedPlatform?.name === "Android" &&
 			(sawWv ||
 				(engine?.name === "blink" &&
 					version !== undefined &&

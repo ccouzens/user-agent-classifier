@@ -24,7 +24,7 @@ export interface Classification {
 	 * headless browser, or proxy indicators.
 	 */
 	readonly is_bot: boolean;
-	readonly reported_platform: ReportedPlatform;
+	readonly reported_platform: ReportedPlatform | null;
 	readonly engine: Engine | null;
 	readonly browser: Browser | null;
 }

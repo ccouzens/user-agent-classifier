@@ -39,7 +39,7 @@ cargo add user-agent-classifier
 ```
 
 ```rust
-use user_agent_classifier::{Engine, EngineName, ReportedPlatform, parse};
+use user_agent_classifier::{Engine, EngineName, ReportedPlatform, ReportedPlatformName, parse};
 
 let ua = "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1";
 let parsed = parse(ua);
@@ -47,7 +47,7 @@ let parsed = parse(ua);
 assert!(parsed.is_mobile);
 assert!(!parsed.is_webview);
 assert!(!parsed.is_bot);
-assert_eq!(parsed.reported_platform, ReportedPlatform::IPhone { version: Some((27, 2, 0)) });
+assert_eq!(parsed.reported_platform, Some(ReportedPlatform { name: ReportedPlatformName::IPhone, version: Some((27, 2, 0)) }));
 assert_eq!(parsed.engine, Some(Engine { name: EngineName::WebKit, version: Some((27, 2, 0)) }));
 assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some(("Safari", Some((27, 2, 0)))));
 ```

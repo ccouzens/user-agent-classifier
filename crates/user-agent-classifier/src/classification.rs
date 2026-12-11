@@ -33,7 +33,7 @@ pub struct Classification<S> {
       `crawler`/`Crawler`, or `proxy`/`Proxy`
     */
     pub is_bot: bool,
-    pub reported_platform: ReportedPlatform,
+    pub reported_platform: Option<ReportedPlatform>,
     pub engine: Option<Engine>,
     pub browser: Option<Browser<S>>,
 }
@@ -44,8 +44,7 @@ impl<S: Serialize> Serialize for Classification<S> {
         let len = 3usize
             .saturating_add(usize::from(self.is_mobile))
             .saturating_add(usize::from(self.is_webview))
-            .saturating_add(usize::from(self.is_bot))
-            .saturating_add(usize::from(self.reported_platform.version().is_some()));
+            .saturating_add(usize::from(self.is_bot));
         let mut state = serializer.serialize_struct("Classification", len)?;
         if self.is_mobile {
             state.serialize_field("is_mobile", &true)?;
@@ -57,9 +56,6 @@ impl<S: Serialize> Serialize for Classification<S> {
             state.serialize_field("is_bot", &true)?;
         }
         state.serialize_field("reported_platform", &self.reported_platform)?;
-        if let Some(version) = self.reported_platform.version() {
-            state.serialize_field("reported_platform_version", &version)?;
-        }
         state.serialize_field("engine", &self.engine)?;
         state.serialize_field("browser", &self.browser)?;
         state.end()
