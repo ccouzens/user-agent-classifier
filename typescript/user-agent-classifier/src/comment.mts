@@ -53,6 +53,7 @@ export function parseComment(
 			isWebview = true;
 		} else if (segment === "SteamChatURLLookup") {
 			isBot = true;
+			botBrowser = { name: segment, version: null };
 		} else if (segment.startsWith("Valve Steam ")) {
 			const slashIdx = segment.indexOf("/");
 			let name = slashIdx === -1 ? segment : segment.slice(0, slashIdx);

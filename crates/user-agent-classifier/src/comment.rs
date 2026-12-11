@@ -32,7 +32,13 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
         match segment.as_bytes() {
             b"Mobile" => info.is_mobile = true,
             b"wv" => info.is_webview = true,
-            b"SteamChatURLLookup" => info.is_bot = true,
+            b"SteamChatURLLookup" => {
+                info.is_bot = true;
+                info.bot_browser = Some(Browser {
+                    name: BrowserName::Sliced(segment),
+                    version: None,
+                });
+            }
             _ if segment.as_bytes().starts_with(b"Valve Steam ") => {
                 let name = segment
                     .split_once_ascii(b'/')

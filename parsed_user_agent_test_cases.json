@@ -2037,8 +2037,8 @@
 			"name": "other"
 		},
 		"browser": {
-			"name": "Valve/Steam HTTP Client",
-			"version": [1, 0, 0]
+			"name": "SteamChatURLLookup",
+			"version": null
 		}
 	}
 ]
