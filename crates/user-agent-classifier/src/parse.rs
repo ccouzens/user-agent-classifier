@@ -37,10 +37,8 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
     let mut is_bot = false;
     let mut saw_wv = false;
 
-    let mut firefox = None;
-    let mut firefox_name = None;
-    let mut chrome = None;
-    let mut chrome_name = None;
+    let mut firefox: Option<Browser<S>> = None;
+    let mut chrome: Option<Browser<S>> = None;
     let mut ladybird = None;
     let mut servo = None;
     let mut edge_html = None;
@@ -94,21 +92,26 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                 b"Version" => version = parse_version(number.as_bytes()),
                 b"Safari" => safari_name = Some(name),
                 b"Chrome" => {
-                    chrome = parse_version_3(number.as_bytes());
-                    chrome_name = Some(name);
+                    chrome = parse_version_3(number.as_bytes()).map(|v| Browser {
+                        name: BrowserName::Sliced(name),
+                        version: Some(v),
+                    });
                 }
                 b"HeadlessChrome" => {
                     let parsed = parse_version_3(number.as_bytes());
                     is_bot = true;
-                    chrome = parsed;
-                    specific_browser = Some(Browser {
+                    let browser = Browser {
                         name: BrowserName::Sliced(name),
                         version: parsed,
-                    });
+                    };
+                    chrome = parsed.map(|_| browser);
+                    specific_browser = Some(browser);
                 }
                 b"Firefox" => {
-                    firefox = parse_version_3(number.as_bytes());
-                    firefox_name = Some(name);
+                    firefox = parse_version_3(number.as_bytes()).map(|v| Browser {
+                        name: BrowserName::Sliced(name),
+                        version: Some(v),
+                    });
                 }
                 b"Ladybird" => {
                     let parsed = parse_version_3(number.as_bytes());
@@ -271,18 +274,8 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
             bot_browser
         }
         .or(specific_browser)
-        .or_else(|| {
-            firefox_name.zip(firefox).map(|(name, v)| Browser {
-                name: BrowserName::Sliced(name),
-                version: Some(v),
-            })
-        })
-        .or_else(|| {
-            chrome_name.zip(chrome).map(|(name, v)| Browser {
-                name: BrowserName::Sliced(name),
-                version: Some(v),
-            })
-        })
+        .or(firefox)
+        .or(chrome)
         .or_else(|| {
             safari_name
                 .zip(version)
@@ -311,9 +304,17 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
         Engine::Servo { version }
     } else if let Some(major) = edge_html {
         Engine::EdgeHTML { major }
-    } else if let Some((major, _, _)) = chrome {
+    } else if let Some(Browser {
+        version: Some((major, _, _)),
+        ..
+    }) = chrome
+    {
         Engine::Blink { major }
-    } else if let Some((major, _, _)) = firefox {
+    } else if let Some(Browser {
+        version: Some((major, _, _)),
+        ..
+    }) = firefox
+    {
         Engine::Gecko { major }
     } else if has_gecko && let Some(major) = rv {
         Engine::Gecko { major }
