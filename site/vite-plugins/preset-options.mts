@@ -90,6 +90,10 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 			"Mozilla/5.0 (Linux; Android 15; 23124RA7EO Build/AQ3A.240829.003; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.8103.50 Mobile Safari/537.36 [Pinterest/Android]",
 		"Snapchat In-App (iPhone)":
 			"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.1 Mobile/15E148 Snapchat/14.32.0.53 (like Safari/8624.5.1.10.3, panda)",
+		"Steam Client":
+			"Mozilla/5.0 (Windows NT 10.0; Win64; x64; Valve Steam Client/default/1794536281) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6478.183 Safari/537.36",
+		"Steam GameOverlay":
+			"Mozilla/5.0 (Windows NT 10.0; Win64; x64; Valve Steam GameOverlay/default/1794536281) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6478.183 Safari/537.36",
 		"Threads / Barcelona In-App (Android)":
 			"Mozilla/5.0 (Linux; Android 16; SM-S938B Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.8103.50 Mobile Safari/537.36 Barcelona 457.0.0.57.74 Android (36/16; 450dpi; 1080x2340; samsung; SM-S938B; pa3q; qcom; en_US; 1122312669)",
 		"Threads / Barcelona In-App (iPhone)":
@@ -139,6 +143,8 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 			"Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15",
 		"Samsung Smart TV (Tizen)":
 			"Mozilla/5.0 (SMART-TV; LINUX; Tizen 4.0) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 TV Safari/537.36, _TV_KantM/T-KTM2DEUC-0000.0 (Samsung, UE49NU7100, Wireless)",
+		"Steam Deck (Gamepad)":
+			"Mozilla/5.0 (X11; Linux x86_64; Valve Steam Gamepad [Steam Deck Stable]/default/1788652215) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6478.183 Safari/537.36",
 		"Xbox One":
 			"Mozilla/5.0 (Windows NT 10.0; Win64; x64; Xbox; Xbox One) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36 Edge/44.18363.8131",
 	},
@@ -226,6 +232,7 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 			"Mozilla/5.0 (compatible; SemrushBot/7~bl; +http://www.semrush.com/bot.html)",
 		"Slackbot-LinkExpanding":
 			"Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)",
+		SteamChatURLLookup: "Valve/Steam HTTP Client 1.0 (SteamChatURLLookup)",
 		TelegramBot: "TelegramBot (like TwitterBot)",
 		Twitterbot: "Twitterbot/1.0",
 		WhatsApp: "WhatsApp/2.23.20.0",
