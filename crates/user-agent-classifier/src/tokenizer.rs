@@ -16,11 +16,19 @@ pub(super) enum UaToken<S> {
 #[derive(Clone)]
 pub(super) struct Tokenizer<S> {
     rest: S,
+    current_rest: S,
 }
 
-impl<S> Tokenizer<S> {
+impl<S: Copy> Tokenizer<S> {
     pub(super) const fn new(input: S) -> Self {
-        Self { rest: input }
+        Self {
+            rest: input,
+            current_rest: input,
+        }
+    }
+
+    pub(super) const fn rest_from_current(&self) -> S {
+        self.current_rest
     }
 }
 
@@ -29,6 +37,7 @@ impl<S: UaSlice> Iterator for Tokenizer<S> {
 
     fn next(&mut self) -> Option<Self::Item> {
         self.rest = trim_start_ascii_whitespace_or_semicolon(self.rest);
+        self.current_rest = self.rest;
         if self.rest.as_bytes().is_empty() {
             return None;
         }

@@ -22,8 +22,6 @@ pub enum BrowserName<S> {
     BytedanceWebview,
     LinkPresentation,
     WKWebView,
-    ValveSteamClient,
-    ValveSteamHttpClient,
     Sliced(S),
 }
 
@@ -37,8 +35,6 @@ impl<S> BrowserName<S> {
             Self::BytedanceWebview => Some("BytedanceWebview"),
             Self::LinkPresentation => Some("LinkPresentation"),
             Self::WKWebView => Some("WKWebView"),
-            Self::ValveSteamClient => Some("Valve Steam Client"),
-            Self::ValveSteamHttpClient => Some("Valve/Steam HTTP Client"),
             Self::Sliced(_) => None,
         }
     }
