@@ -1,7 +1,7 @@
 #[cfg(feature = "serde")]
 use serde::Serialize;
 
-use super::ReportedPlatformName;
+use super::PlatformName;
 
 /**
 Bounded platform classification as reported in the `User-Agent` string.
@@ -21,13 +21,13 @@ Browser Implementations & Documentation:
 */
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(Serialize))]
-pub struct ReportedPlatform {
-    pub name: ReportedPlatformName,
+pub struct Platform {
+    pub name: PlatformName,
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub version: Option<(u16, u16, u16)>,
 }
 
-impl ReportedPlatform {
+impl Platform {
     pub(super) fn parse_segment<S: super::ua_slice::UaSlice>(
         segment: S,
         current: Option<Self>,
@@ -39,7 +39,7 @@ impl ReportedPlatform {
                     if matches!(
                         current,
                         None | Some(Self {
-                            name: ReportedPlatformName::Linux,
+                            name: PlatformName::Linux,
                             ..
                         })
                     ) =>
@@ -48,7 +48,7 @@ impl ReportedPlatform {
                         .peek()
                         .and_then(|w| parse_platform_version(w.as_bytes()));
                     return Some(Self {
-                        name: ReportedPlatformName::Android,
+                        name: PlatformName::Android,
                         version,
                     });
                 }
@@ -56,7 +56,7 @@ impl ReportedPlatform {
                     if matches!(
                         current,
                         None | Some(Self {
-                            name: ReportedPlatformName::Linux,
+                            name: PlatformName::Linux,
                             ..
                         })
                     ) =>
@@ -67,7 +67,7 @@ impl ReportedPlatform {
                         .and_then(|w| parse_platform_version(w.as_bytes()))
                         .filter(|&v| v != (14541, 0, 0));
                     return Some(Self {
-                        name: ReportedPlatformName::CrOS,
+                        name: PlatformName::CrOS,
                         version,
                     });
                 }
@@ -76,10 +76,10 @@ impl ReportedPlatform {
                         current,
                         None | Some(
                             Self {
-                                name: ReportedPlatformName::Linux,
+                                name: PlatformName::Linux,
                                 ..
                             } | Self {
-                                name: ReportedPlatformName::IPhone,
+                                name: PlatformName::IPhone,
                                 version: None,
                             }
                         )
@@ -94,7 +94,7 @@ impl ReportedPlatform {
                         None
                     };
                     return Some(Self {
-                        name: ReportedPlatformName::IPhone,
+                        name: PlatformName::IPhone,
                         version,
                     });
                 }
@@ -103,10 +103,10 @@ impl ReportedPlatform {
                         current,
                         None | Some(
                             Self {
-                                name: ReportedPlatformName::Linux,
+                                name: PlatformName::Linux,
                                 ..
                             } | Self {
-                                name: ReportedPlatformName::IPad,
+                                name: PlatformName::IPad,
                                 version: None,
                             }
                         )
@@ -121,7 +121,7 @@ impl ReportedPlatform {
                         None
                     };
                     return Some(Self {
-                        name: ReportedPlatformName::IPad,
+                        name: PlatformName::IPad,
                         version,
                     });
                 }
@@ -129,7 +129,7 @@ impl ReportedPlatform {
                     if matches!(
                         current,
                         Some(Self {
-                            name: ReportedPlatformName::IPad,
+                            name: PlatformName::IPad,
                             version: None,
                         })
                     ) =>
@@ -140,7 +140,7 @@ impl ReportedPlatform {
                             .and_then(|w| parse_platform_version(w.as_bytes()))
                     {
                         return Some(Self {
-                            name: ReportedPlatformName::IPad,
+                            name: PlatformName::IPad,
                             version: Some(version),
                         });
                     }
@@ -149,7 +149,7 @@ impl ReportedPlatform {
                     if matches!(
                         current,
                         Some(Self {
-                            name: ReportedPlatformName::Macintosh,
+                            name: PlatformName::Macintosh,
                             version: None,
                         })
                     ) =>
@@ -162,7 +162,7 @@ impl ReportedPlatform {
                             .filter(|&v| v != (10, 15, 7) && v != (10, 15, 0))
                     {
                         return Some(Self {
-                            name: ReportedPlatformName::Macintosh,
+                            name: PlatformName::Macintosh,
                             version: Some(version),
                         });
                     }
@@ -171,7 +171,7 @@ impl ReportedPlatform {
                     if matches!(
                         current,
                         None | Some(Self {
-                            name: ReportedPlatformName::Linux,
+                            name: PlatformName::Linux,
                             ..
                         })
                     ) =>
@@ -186,7 +186,7 @@ impl ReportedPlatform {
                         None
                     };
                     return Some(Self {
-                        name: ReportedPlatformName::Windows,
+                        name: PlatformName::Windows,
                         version,
                     });
                 }
@@ -194,19 +194,19 @@ impl ReportedPlatform {
                     if matches!(
                         current,
                         None | Some(Self {
-                            name: ReportedPlatformName::Linux,
+                            name: PlatformName::Linux,
                             ..
                         })
                     ) =>
                 {
                     return Some(Self {
-                        name: ReportedPlatformName::Macintosh,
+                        name: PlatformName::Macintosh,
                         version: None,
                     });
                 }
                 b"Linux" if current.is_none() => {
                     return Some(Self {
-                        name: ReportedPlatformName::Linux,
+                        name: PlatformName::Linux,
                         version: None,
                     });
                 }
@@ -214,13 +214,13 @@ impl ReportedPlatform {
                     if let Some(next) = words.next() {
                         if let Some(ver) = next.strip_ascii_prefix("4/") {
                             return Some(Self {
-                                name: ReportedPlatformName::PlayStation4,
+                                name: PlatformName::PlayStation4,
                                 version: parse_platform_version(ver.as_bytes()),
                             });
                         }
                         if let Some(ver) = next.strip_ascii_prefix("5/") {
                             return Some(Self {
-                                name: ReportedPlatformName::PlayStation5,
+                                name: PlatformName::PlayStation5,
                                 version: parse_platform_version(ver.as_bytes()),
                             });
                         }
@@ -230,14 +230,14 @@ impl ReportedPlatform {
                     if matches!(
                         current,
                         None | Some(Self {
-                            name: ReportedPlatformName::Windows,
+                            name: PlatformName::Windows,
                             ..
                         })
                     ) =>
                 {
                     if words.peek().is_some_and(|w| w.as_bytes() == b"One") {
                         return Some(Self {
-                            name: ReportedPlatformName::XboxOne,
+                            name: PlatformName::XboxOne,
                             version: None,
                         });
                     }
@@ -246,7 +246,7 @@ impl ReportedPlatform {
                     if matches!(
                         current,
                         None | Some(Self {
-                            name: ReportedPlatformName::Linux,
+                            name: PlatformName::Linux,
                             ..
                         })
                     ) =>
@@ -255,7 +255,7 @@ impl ReportedPlatform {
                         .peek()
                         .and_then(|w| parse_platform_version(w.as_bytes()));
                     return Some(Self {
-                        name: ReportedPlatformName::Tizen,
+                        name: PlatformName::Tizen,
                         version,
                     });
                 }
@@ -263,13 +263,13 @@ impl ReportedPlatform {
                     if matches!(
                         current,
                         None | Some(Self {
-                            name: ReportedPlatformName::Linux,
+                            name: PlatformName::Linux,
                             ..
                         })
                     ) =>
                 {
                     return Some(Self {
-                        name: ReportedPlatformName::WebOS,
+                        name: PlatformName::WebOS,
                         version: None,
                     });
                 }

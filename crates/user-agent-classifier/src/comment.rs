@@ -1,5 +1,5 @@
 use super::{
-    Browser, BrowserName, ReportedPlatform, ReportedPlatformName,
+    Browser, BrowserName, Platform, PlatformName,
     parse::parse_version,
     ua_slice::{
         SplitAscii, SplitWhitespace, UaSlice, contains_ascii_whitespace, trim_ascii_whitespace,
@@ -13,7 +13,7 @@ pub(super) struct CommentInfo<S> {
     pub is_bot: bool,
     pub trident: Option<u16>,
     pub rv: Option<u16>,
-    pub reported_platform: Option<ReportedPlatform>,
+    pub platform: Option<Platform>,
     pub specific_browser: Option<Browser<S>>,
     pub bot_browser: Option<Browser<S>>,
 }
@@ -54,15 +54,15 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
                 });
             }
             b"K" if matches!(
-                info.reported_platform,
-                Some(ReportedPlatform {
-                    name: ReportedPlatformName::Android,
+                info.platform,
+                Some(Platform {
+                    name: PlatformName::Android,
                     version: Some((10, 0, 0))
                 })
             ) =>
             {
-                info.reported_platform = Some(ReportedPlatform {
-                    name: ReportedPlatformName::Android,
+                info.platform = Some(Platform {
+                    name: PlatformName::Android,
                     version: None,
                 });
             }
@@ -140,10 +140,8 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
                 info.specific_browser = Some(browser);
             }
             _ => {
-                if let Some(platform) =
-                    ReportedPlatform::parse_segment(segment, info.reported_platform)
-                {
-                    info.reported_platform = Some(platform);
+                if let Some(platform) = Platform::parse_segment(segment, info.platform) {
+                    info.platform = Some(platform);
                 }
             }
         }
@@ -189,8 +187,8 @@ mod tests {
             parse_comment("Linux; Android 11; moto g(7) power Build/QPO30.52-29; wv"),
             CommentInfo {
                 is_webview: true,
-                reported_platform: Some(ReportedPlatform {
-                    name: ReportedPlatformName::Android,
+                platform: Some(Platform {
+                    name: PlatformName::Android,
                     version: Some((11, 0, 0)),
                 }),
                 ..Default::default()
@@ -221,8 +219,8 @@ mod tests {
             ),
             CommentInfo {
                 trident: Some(7),
-                reported_platform: Some(ReportedPlatform {
-                    name: ReportedPlatformName::Windows,
+                platform: Some(Platform {
+                    name: PlatformName::Windows,
                     version: None,
                 }),
                 specific_browser: Some(Browser {
@@ -240,8 +238,8 @@ mod tests {
             parse_comment("Macintosh; Intel Mac OS X 10_15_7; via ExampleProxy"),
             CommentInfo {
                 is_bot: true,
-                reported_platform: Some(ReportedPlatform {
-                    name: ReportedPlatformName::Macintosh,
+                platform: Some(Platform {
+                    name: PlatformName::Macintosh,
                     version: None,
                 }),
                 bot_browser: Some(Browser {
@@ -259,8 +257,8 @@ mod tests {
             parse_comment("iPhone; CPU iPhone OS 18_0 like Mac OS X; Mobile; MyApp build@1.2.3"),
             CommentInfo {
                 is_mobile: true,
-                reported_platform: Some(ReportedPlatform {
-                    name: ReportedPlatformName::IPhone,
+                platform: Some(Platform {
+                    name: PlatformName::IPhone,
                     version: Some((18, 0, 0)),
                 }),
                 specific_browser: Some(Browser {
@@ -279,8 +277,8 @@ mod tests {
             CommentInfo {
                 is_bot: true,
                 trident: Some(7),
-                reported_platform: Some(ReportedPlatform {
-                    name: ReportedPlatformName::Windows,
+                platform: Some(Platform {
+                    name: PlatformName::Windows,
                     version: None,
                 }),
                 bot_browser: Some(Browser {

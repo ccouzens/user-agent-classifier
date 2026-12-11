@@ -1,6 +1,6 @@
 import type { Browser } from "./browser.mts";
 import type { Engine } from "./engine.mts";
-import type { ReportedPlatform } from "./reported_platform.mts";
+import type { Platform } from "./platform.mts";
 
 /**
  * Structured classification parsed from a `User-Agent` string.
@@ -24,7 +24,11 @@ export interface Classification {
 	 * headless browser, or proxy indicators.
 	 */
 	readonly is_bot: boolean;
-	readonly reported_platform: ReportedPlatform | null;
+	/**
+	 * Platform reported by the `User-Agent` string (note that browsers may spoof
+	 * or freeze this value, e.g., iPadOS desktop mode reports `Macintosh`).
+	 */
+	readonly platform: Platform | null;
 	readonly engine: Engine | null;
 	readonly browser: Browser | null;
 }

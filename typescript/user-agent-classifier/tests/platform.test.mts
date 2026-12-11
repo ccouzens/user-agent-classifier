@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { parseLeadingU16 } from "../src/parse.mts";
-import { parsePlatformSegment } from "../src/reported_platform.mts";
+import { parsePlatformSegment } from "../src/platform.mts";
 
 test("parsePlatformSegment", () => {
 	assert.deepEqual(

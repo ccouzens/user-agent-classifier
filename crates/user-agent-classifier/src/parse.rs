@@ -1,6 +1,5 @@
 use super::{
-    Browser, BrowserName, Classification, Engine, EngineName, ReportedPlatform,
-    ReportedPlatformName,
+    Browser, BrowserName, Classification, Engine, EngineName, Platform, PlatformName,
     comment::parse_comment,
     tokenizer::{Tokenizer, UaToken},
     ua_slice::{SplitAscii, UaSlice},
@@ -19,7 +18,7 @@ high-cardinality metric label without an allowlist or cap.
 # Examples
 
 ```
-use user_agent_classifier::{BrowserName, Engine, EngineName, ReportedPlatform, ReportedPlatformName, parse};
+use user_agent_classifier::{BrowserName, Engine, EngineName, Platform, PlatformName, parse};
 
 let ua = "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1";
 let parsed = parse(ua);
@@ -27,13 +26,13 @@ let parsed = parse(ua);
 assert!(parsed.is_mobile);
 assert!(!parsed.is_webview);
 assert!(!parsed.is_bot);
-assert_eq!(parsed.reported_platform, Some(ReportedPlatform { name: ReportedPlatformName::IPhone, version: Some((27, 2, 0)) }));
+assert_eq!(parsed.platform, Some(Platform { name: PlatformName::IPhone, version: Some((27, 2, 0)) }));
 assert_eq!(parsed.engine, Some(Engine { name: EngineName::WebKit, version: Some((27, 2, 0)) }));
 assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some((BrowserName::Sliced("Safari"), Some((27, 2, 0)))));
 ```
 */
 pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
-    let mut reported_platform: Option<ReportedPlatform> = None;
+    let mut platform: Option<Platform> = None;
     let mut is_mobile = false;
     let mut is_bot = false;
     let mut saw_wv = false;
@@ -69,16 +68,16 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                 if let Some(major) = info.rv {
                     rv = Some(major);
                 }
-                if let Some(platform) = info.reported_platform
+                if let Some(parsed_platform) = info.platform
                     && matches!(
-                        reported_platform,
-                        None | Some(ReportedPlatform {
-                            name: ReportedPlatformName::Linux,
+                        platform,
+                        None | Some(Platform {
+                            name: PlatformName::Linux,
                             ..
                         })
                     )
                 {
-                    reported_platform = Some(platform);
+                    platform = Some(parsed_platform);
                 }
                 if let Some(browser) = info.specific_browser {
                     specific_browser = Some(browser);
@@ -233,11 +232,9 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
     }
 
     let is_apple_platform = matches!(
-        reported_platform,
-        Some(ReportedPlatform {
-            name: ReportedPlatformName::IPhone
-                | ReportedPlatformName::IPad
-                | ReportedPlatformName::Macintosh,
+        platform,
+        Some(Platform {
+            name: PlatformName::IPhone | PlatformName::IPad | PlatformName::Macintosh,
             ..
         })
     );
@@ -334,9 +331,9 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
 
     let is_webview = !is_bot
         && ((matches!(
-            reported_platform,
-            Some(ReportedPlatform {
-                name: ReportedPlatformName::Android,
+            platform,
+            Some(Platform {
+                name: PlatformName::Android,
                 ..
             })
         ) && (saw_wv
@@ -362,7 +359,7 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
         is_mobile,
         is_webview,
         is_bot,
-        reported_platform,
+        platform,
         engine,
         browser,
     }
@@ -458,8 +455,8 @@ mod tests {
             );
             assert_eq!(bytes_parsed.is_bot, parse(case.user_agent.as_str()).is_bot);
             assert_eq!(
-                bytes_parsed.reported_platform,
-                parse(case.user_agent.as_str()).reported_platform
+                bytes_parsed.platform,
+                parse(case.user_agent.as_str()).platform
             );
             assert_eq!(bytes_parsed.engine, parse(case.user_agent.as_str()).engine);
             assert_eq!(
@@ -486,9 +483,9 @@ mod tests {
         );
         assert!(from_slice.is_mobile);
         assert_eq!(
-            from_slice.reported_platform,
-            Some(ReportedPlatform {
-                name: ReportedPlatformName::IPhone,
+            from_slice.platform,
+            Some(Platform {
+                name: PlatformName::IPhone,
                 version: Some((27, 2, 0)),
             })
         );

@@ -31,8 +31,7 @@ strings considered out of scope (such as legacy devices left behind by the HTTPS
 requirements of the modern web).
 
 See [user-agent-accuracy.md](user-agent-accuracy.md) for why `User-Agent`
-strings are often frozen or spoofed (and why the platform field is named
-`reported_platform`).
+strings are often frozen or spoofed (and what `platform` actually represents).
 
 ## Workspace layout
 

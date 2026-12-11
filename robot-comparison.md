@@ -32,15 +32,15 @@ and
 
 ### Overview & Output Fields
 
-| Library                                                                      | Language         | License                      | Fields Returned                                                               |
-| ---------------------------------------------------------------------------- | ---------------- | ---------------------------- | ----------------------------------------------------------------------------- |
-| [`user-agent-classifier`](https://github.com/ccouzens/user-agent-classifier) | Rust, TypeScript | MIT                          | `reported_platform`, `engine`, `browser`, `is_mobile`, `is_webview`, `is_bot` |
-| [`user-agent-parser`](https://github.com/magiclen/user-agent-parser)         | Rust             | MIT (`uap-core`: Apache-2.0) | `product`, `os`, `device` (requires `regexes.yaml` at runtime)                |
-| [`woothee`](https://github.com/woothee/woothee-rust)                         | Rust             | Apache-2.0                   | `name`, `category`, `os`, `os_version`, `browser_type`, `version`, `vendor`   |
-| [`ua-parser-js`](https://github.com/faisalman/ua-parser-js) (v1)             | TypeScript / JS  | MIT                          | `browser`, `engine`, `os`, `device`, `cpu`                                    |
-| [`ua-parser-js`](https://github.com/faisalman/ua-parser-js) (v2)             | TypeScript / JS  | AGPL-3.0                     | `browser` (`+type`), `engine`, `os`, `device`, `cpu`                          |
-| [`bowser`](https://github.com/bowser-js/bowser)                              | TypeScript / JS  | MIT                          | `browser`, `os`, `platform`, `engine`                                         |
-| [`device-detector-js`](https://github.com/etienne-martin/device-detector-js) | TypeScript / JS  | LGPL-3.0                     | `client`, `os`, `device`, `bot`                                               |
+| Library                                                                      | Language         | License                      | Fields Returned                                                             |
+| ---------------------------------------------------------------------------- | ---------------- | ---------------------------- | --------------------------------------------------------------------------- |
+| [`user-agent-classifier`](https://github.com/ccouzens/user-agent-classifier) | Rust, TypeScript | MIT                          | `platform`, `engine`, `browser`, `is_mobile`, `is_webview`, `is_bot`        |
+| [`user-agent-parser`](https://github.com/magiclen/user-agent-parser)         | Rust             | MIT (`uap-core`: Apache-2.0) | `product`, `os`, `device` (requires `regexes.yaml` at runtime)              |
+| [`woothee`](https://github.com/woothee/woothee-rust)                         | Rust             | Apache-2.0                   | `name`, `category`, `os`, `os_version`, `browser_type`, `version`, `vendor` |
+| [`ua-parser-js`](https://github.com/faisalman/ua-parser-js) (v1)             | TypeScript / JS  | MIT                          | `browser`, `engine`, `os`, `device`, `cpu`                                  |
+| [`ua-parser-js`](https://github.com/faisalman/ua-parser-js) (v2)             | TypeScript / JS  | AGPL-3.0                     | `browser` (`+type`), `engine`, `os`, `device`, `cpu`                        |
+| [`bowser`](https://github.com/bowser-js/bowser)                              | TypeScript / JS  | MIT                          | `browser`, `os`, `platform`, `engine`                                       |
+| [`device-detector-js`](https://github.com/etienne-martin/device-detector-js) | TypeScript / JS  | LGPL-3.0                     | `client`, `os`, `device`, `bot`                                             |
 
 ### Browsers & WebViews
 

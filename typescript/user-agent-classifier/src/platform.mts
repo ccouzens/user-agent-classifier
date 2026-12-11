@@ -3,7 +3,7 @@ import type { PatchVersion } from "./engine.mts";
 /**
  * Bounded platform classification as reported in the `User-Agent` string.
  */
-export interface ReportedPlatform {
+export interface Platform {
 	readonly name:
 		| "Android"
 		| "CrOS"
@@ -22,9 +22,9 @@ export interface ReportedPlatform {
 
 export function parsePlatformSegment(
 	segment: string,
-	current: ReportedPlatform | undefined,
+	current: Platform | undefined,
 	parseLeadingU16: (s: string) => number | undefined,
-): ReportedPlatform | undefined {
+): Platform | undefined {
 	const words = splitWhitespace(segment);
 	for (let i = 0; i < words.length; i++) {
 		const word = words[i];
