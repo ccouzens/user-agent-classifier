@@ -91,76 +91,43 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                 b"Mobile" => is_mobile = true,
                 b"Version" => version = parse_version(number.as_bytes()),
                 b"Safari" => safari_name = Some(name),
-                b"Chrome" => {
-                    chrome = parse_version_3(number.as_bytes()).map(|v| Browser {
-                        name: BrowserName::Sliced(name),
-                        version: Some(v),
-                    });
-                }
-                b"HeadlessChrome" => {
+                _ => {
                     let parsed = parse_version_3(number.as_bytes());
-                    is_bot = true;
                     let browser = Browser {
                         name: BrowserName::Sliced(name),
                         version: parsed,
                     };
-                    chrome = parsed.map(|_| browser);
-                    specific_browser = Some(browser);
-                }
-                b"Firefox" => {
-                    firefox = parse_version_3(number.as_bytes()).map(|v| Browser {
-                        name: BrowserName::Sliced(name),
-                        version: Some(v),
-                    });
-                }
-                b"Ladybird" => {
-                    let parsed = parse_version_3(number.as_bytes());
-                    ladybird = Some(parsed);
-                    specific_browser = Some(Browser {
-                        name: BrowserName::Sliced(name),
-                        version: parsed,
-                    });
-                }
-                b"Servo" => {
-                    let parsed = parse_version_3(number.as_bytes());
-                    servo = Some(parsed);
-                    specific_browser = Some(Browser {
-                        name: BrowserName::Sliced(name),
-                        version: parsed,
-                    });
-                }
-                b"Edge" => {
-                    let parsed = parse_version_3(number.as_bytes());
-                    edge_html = parsed.map(|(major, _, _)| major).filter(|&m| m <= 18);
-                    specific_browser = Some(Browser {
-                        name: BrowserName::Sliced(name),
-                        version: parsed,
-                    });
-                }
-                _ => {
-                    let parsed = parse_version_3(number.as_bytes());
-                    if name.as_bytes() == b"GoogleMessages" {
-                        bot_browser = Some(Browser {
-                            name: BrowserName::Sliced(name),
-                            version: parsed,
-                        });
-                    } else if name.as_bytes() == b"facebookexternalhit" {
-                        saw_facebookexternalhit = true;
-                    } else if name.as_bytes() == b"Twitterbot" {
-                        saw_twitterbot = true;
-                    }
-                    if is_bot_name(name.as_bytes()) {
-                        is_bot = true;
-                    }
-                    if !(name.as_bytes() == b"OculusBrowser"
-                        && specific_browser
-                            .as_ref()
-                            .is_some_and(|b| b.name.as_bytes() == b"PicoBrowser"))
-                    {
-                        specific_browser = Some(Browser {
-                            name: BrowserName::Sliced(name),
-                            version: parsed,
-                        });
+                    match name.as_bytes() {
+                        b"Chrome" => chrome = parsed.map(|_| browser),
+                        b"Firefox" => firefox = parsed.map(|_| browser),
+                        _ => {
+                            match name.as_bytes() {
+                                b"HeadlessChrome" => {
+                                    is_bot = true;
+                                    chrome = parsed.map(|_| browser);
+                                }
+                                b"Ladybird" => ladybird = Some(parsed),
+                                b"Servo" => servo = Some(parsed),
+                                b"Edge" => {
+                                    edge_html =
+                                        parsed.map(|(major, _, _)| major).filter(|&m| m <= 18);
+                                }
+                                b"GoogleMessages" => bot_browser = Some(browser),
+                                b"facebookexternalhit" => saw_facebookexternalhit = true,
+                                b"Twitterbot" => saw_twitterbot = true,
+                                _ => {}
+                            }
+                            if is_bot_name(name.as_bytes()) {
+                                is_bot = true;
+                            }
+                            if !(name.as_bytes() == b"OculusBrowser"
+                                && specific_browser
+                                    .as_ref()
+                                    .is_some_and(|b| b.name.as_bytes() == b"PicoBrowser"))
+                            {
+                                specific_browser = Some(browser);
+                            }
+                        }
                     }
                 }
             },
