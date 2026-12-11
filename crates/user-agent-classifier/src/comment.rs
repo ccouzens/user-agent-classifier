@@ -1,5 +1,5 @@
 use super::{
-    Browser, ReportedPlatform,
+    Browser, BrowserName, ReportedPlatform,
     parse::{parse_version, parse_version_3},
     ua_slice::{
         SplitAscii, SplitWhitespace, UaSlice, contains_ascii_whitespace, trim_ascii_whitespace,
@@ -45,12 +45,12 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
                 if let Some(&next) = segments.peek() {
                     if let Some(ver) = next.strip_ascii_prefix("MSIE ") {
                         info.specific_browser = Some(Browser {
-                            name: S::from_ascii_literal("MSIE"),
+                            name: BrowserName::MSIE,
                             version: parse_version_3(ver.as_bytes()),
                         });
                     } else if next.as_bytes() == b"MSIE" {
                         info.specific_browser = Some(Browser {
-                            name: S::from_ascii_literal("MSIE"),
+                            name: BrowserName::MSIE,
                             version: None,
                         });
                     } else if next.as_bytes() == b"ms-office" {
@@ -66,14 +66,14 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
             }
             _ if let Some(ver) = segment.strip_ascii_prefix("Microsoft Outlook ") => {
                 info.specific_browser = Some(Browser {
-                    name: S::from_ascii_literal("Microsoft Outlook"),
+                    name: BrowserName::MicrosoftOutlook,
                     version: parse_version_3(ver.as_bytes()),
                 });
             }
             _ if let Some(ver) = segment.strip_ascii_prefix("MSOffice ") => {
                 if info.specific_browser.is_none() {
                     info.specific_browser = Some(Browser {
-                        name: S::from_ascii_literal("MSOffice"),
+                        name: BrowserName::MSOffice,
                         version: parse_version_3(ver.as_bytes()),
                     });
                 }
@@ -106,7 +106,7 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
                 info.is_bot = true;
                 if let Some(name) = SplitWhitespace::new(via).last() {
                     info.bot_browser = Some(Browser {
-                        name,
+                        name: BrowserName::Sliced(name),
                         version: None,
                     });
                 }
@@ -132,7 +132,10 @@ fn parse_comment_browser<S: UaSlice>(segment: S) -> Option<Browser<S>> {
     let (name, version) = token
         .split_once_ascii(b'/')
         .map_or((token, None), |(n, v)| (n, parse_version_3(v.as_bytes())));
-    Some(Browser { name, version })
+    Some(Browser {
+        name: BrowserName::Sliced(name),
+        version,
+    })
 }
 
 fn parse_comment_at_browser<S: UaSlice>(segment: S) -> Option<Browser<S>> {
@@ -146,7 +149,7 @@ fn parse_comment_at_browser<S: UaSlice>(segment: S) -> Option<Browser<S>> {
     }
     let version = parse_version_3(version_str.as_bytes())?;
     Some(Browser {
-        name,
+        name: BrowserName::Sliced(name),
         version: Some(version),
     })
 }
@@ -176,7 +179,7 @@ mod tests {
             CommentInfo {
                 is_bot: true,
                 bot_browser: Some(Browser {
-                    name: "Googlebot",
+                    name: BrowserName::Sliced("Googlebot"),
                     version: Some((2, 1, 0)),
                 }),
                 ..Default::default()
@@ -194,7 +197,7 @@ mod tests {
                 trident: Some(7),
                 reported_platform: Some(ReportedPlatform::Windows { version: None }),
                 specific_browser: Some(Browser {
-                    name: "Microsoft Outlook",
+                    name: BrowserName::MicrosoftOutlook,
                     version: Some((16, 0, 4266)),
                 }),
                 ..Default::default()
@@ -210,7 +213,7 @@ mod tests {
                 is_bot: true,
                 reported_platform: Some(ReportedPlatform::Macintosh { version: None }),
                 bot_browser: Some(Browser {
-                    name: "ExampleProxy",
+                    name: BrowserName::Sliced("ExampleProxy"),
                     version: None,
                 }),
                 ..Default::default()
@@ -228,7 +231,7 @@ mod tests {
                     version: Some((18, 0, 0)),
                 }),
                 specific_browser: Some(Browser {
-                    name: "MyApp",
+                    name: BrowserName::Sliced("MyApp"),
                     version: Some((1, 2, 3)),
                 }),
                 ..Default::default()
@@ -245,7 +248,7 @@ mod tests {
                 trident: Some(7),
                 reported_platform: Some(ReportedPlatform::Windows { version: None }),
                 bot_browser: Some(Browser {
-                    name: "Windows",
+                    name: BrowserName::Sliced("Windows"),
                     version: None,
                 }),
                 ..Default::default()

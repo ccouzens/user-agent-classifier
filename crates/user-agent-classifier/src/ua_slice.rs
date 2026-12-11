@@ -5,7 +5,6 @@ Slice types accepted by [`parse`](crate::parse) and stored in
 Implemented for `&str` and `&[u8]`.
 */
 pub trait UaSlice: Copy + Default {
-    fn from_ascii_literal(s: &'static str) -> Self;
     fn as_bytes(&self) -> &[u8];
     fn split_at_checked(self, mid: usize) -> Option<(Self, Self)>;
     fn strip_ascii_prefix(self, prefix: &str) -> Option<Self>;
@@ -14,10 +13,6 @@ pub trait UaSlice: Copy + Default {
 }
 
 impl UaSlice for &str {
-    fn from_ascii_literal(s: &'static str) -> Self {
-        s
-    }
-
     fn as_bytes(&self) -> &[u8] {
         str::as_bytes(self)
     }
@@ -48,10 +43,6 @@ impl UaSlice for &str {
 }
 
 impl UaSlice for &[u8] {
-    fn from_ascii_literal(s: &'static str) -> Self {
-        s.as_bytes()
-    }
-
     fn as_bytes(&self) -> &[u8] {
         self
     }
