@@ -4,8 +4,13 @@ use serde::Serialize;
 use super::UaSlice;
 
 /**
-Known browser names or an unbounded fallback slice parsed from a `User-Agent`
-string.
+Browser name parsed from a `User-Agent` string.
+
+Dedicated variants represent browser names that do not always appear
+straightforwardly in the `User-Agent` string — either not appearing verbatim at
+all, or requiring additional custom rules rather than being sliced directly from
+a `Name/Version` token. Other browsers are returned as [`Other`](Self::Other)
+borrowing from the input slice.
 */
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[allow(clippy::upper_case_acronyms)]
