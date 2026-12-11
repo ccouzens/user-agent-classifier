@@ -288,6 +288,12 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                 name: BrowserName::WKWebView,
                 version: None,
             })
+        })
+        .or_else(|| {
+            trident.filter(|&major| major >= 7).map(|_| Browser {
+                name: BrowserName::MSIE,
+                version: gecko_rv.map(|major| (major, 0, 0)),
+            })
         });
 
     let engine = if let Some(version) = ladybird {

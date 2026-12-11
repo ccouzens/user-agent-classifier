@@ -293,6 +293,12 @@ export function parse(ua: string): Classification {
 	if (browser === null && hasAppleWebKit && isApplePlatform) {
 		browser = { name: "WKWebView", version: null };
 	}
+	if (browser === null && trident !== undefined && trident >= 7) {
+		browser = {
+			name: "MSIE",
+			version: geckoRv !== undefined ? [geckoRv, 0, 0] : null,
+		};
+	}
 
 	let engine: Engine;
 	if (ladybird !== undefined) {
