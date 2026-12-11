@@ -18,7 +18,8 @@ interface TestCase {
 	is_mobile?: boolean;
 	is_webview?: boolean;
 	is_bot?: boolean;
-	reported_platform: TestCaseEntry | null;
+	reported_platform: string | null;
+	reported_platform_version?: number[];
 	engine: TestCaseEntry | null;
 	browser: TestCaseEntry | null;
 }
@@ -40,7 +41,13 @@ test("parsed_user_agent_test_cases.json", () => {
 			is_mobile: c.is_mobile ?? false,
 			is_webview: c.is_webview ?? false,
 			is_bot: c.is_bot ?? false,
-			reported_platform: normalizeEntry(c.reported_platform),
+			reported_platform:
+				c.reported_platform === null
+					? null
+					: {
+							name: c.reported_platform,
+							version: c.reported_platform_version ?? null,
+						},
 			engine: normalizeEntry(c.engine),
 			browser: normalizeEntry(c.browser),
 		} as Classification;
