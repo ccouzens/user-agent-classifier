@@ -177,12 +177,6 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
             }
             UaToken::Other(word) => match word.as_bytes() {
                 b"Mobile" => is_mobile = true,
-                b"Valve Steam Client" => {
-                    specific_browser = Some(Browser {
-                        name: BrowserName::Sliced(word),
-                        version: None,
-                    });
-                }
                 b"Mozilla" | b"Gecko" | b"AppleWebKit" | b"Version" | b"Safari" | b"Chrome"
                 | b"Firefox" | b"like" => {}
                 b"compatible" => {
