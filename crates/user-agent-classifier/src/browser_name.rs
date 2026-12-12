@@ -16,8 +16,6 @@ borrowing from the input slice.
 #[allow(clippy::upper_case_acronyms)]
 pub enum BrowserName<S> {
     MSIE,
-    MicrosoftOutlook,
-    MSOffice,
     Facebook,
     BytedanceWebview,
     LinkPresentation,
@@ -29,8 +27,6 @@ impl<S> BrowserName<S> {
     const fn as_known_str(&self) -> Option<&'static str> {
         match self {
             Self::MSIE => Some("MSIE"),
-            Self::MicrosoftOutlook => Some("Microsoft Outlook"),
-            Self::MSOffice => Some("MSOffice"),
             Self::Facebook => Some("Facebook"),
             Self::BytedanceWebview => Some("BytedanceWebview"),
             Self::LinkPresentation => Some("LinkPresentation"),

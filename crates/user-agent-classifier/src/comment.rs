@@ -111,21 +111,27 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
                     }
                 }
             }
-            _ if let Some(ver) = segment.strip_ascii_prefix("Microsoft Outlook ") => {
+            _ if let Some((name, after)) = segment.split_at_checked("Microsoft Outlook".len())
+                && name.as_bytes() == b"Microsoft Outlook"
+                && let Some(ver) = after.strip_ascii_prefix(" ") =>
+            {
                 set_browser_candidate(
                     &mut info.browser,
                     Browser {
-                        name: BrowserName::MicrosoftOutlook,
+                        name: BrowserName::Sliced(name),
                         version: parse_version(ver.as_bytes()),
                     },
                     BrowserPrecedence::Specific,
                 );
             }
-            _ if let Some(ver) = segment.strip_ascii_prefix("MSOffice ") => {
+            _ if let Some((name, after)) = segment.split_at_checked("MSOffice".len())
+                && name.as_bytes() == b"MSOffice"
+                && let Some(ver) = after.strip_ascii_prefix(" ") =>
+            {
                 set_browser_candidate_if_higher(
                     &mut info.browser,
                     Browser {
-                        name: BrowserName::MSOffice,
+                        name: BrowserName::Sliced(name),
                         version: parse_version(ver.as_bytes()),
                     },
                     BrowserPrecedence::Specific,
@@ -264,7 +270,7 @@ mod tests {
                 }),
                 browser: Some(BrowserCandidate::new(
                     Browser {
-                        name: BrowserName::MicrosoftOutlook,
+                        name: BrowserName::Sliced("Microsoft Outlook"),
                         version: Some((16, 0, 4266)),
                     },
                     BrowserPrecedence::Specific,
