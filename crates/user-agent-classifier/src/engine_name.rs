@@ -9,12 +9,12 @@ Rendering engine parsed from a `User-Agent` string.
 #[cfg_attr(feature = "serde", derive(Serialize), serde(rename_all = "lowercase"))]
 pub enum EngineName {
     Blink = 1,
-    Gecko = 2,
-    WebKit = 3,
+    EdgeHTML = 2,
+    Gecko = 3,
     Ladybird = 4,
     Servo = 5,
     Trident = 6,
-    EdgeHTML = 7,
+    WebKit = 7,
 }
 
 impl EngineName {

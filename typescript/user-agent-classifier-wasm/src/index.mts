@@ -60,22 +60,22 @@ const PLATFORM_NAMES: readonly PlatformName[] = [
 	"iPhone",
 	"Linux",
 	"Macintosh",
-	"Windows",
 	"PlayStation4",
 	"PlayStation5",
-	"XboxOne",
 	"Tizen",
 	"WebOS",
+	"Windows",
+	"XboxOne",
 ];
 
 const ENGINE_NAMES: readonly EngineName[] = [
 	"blink",
+	"edgehtml",
 	"gecko",
-	"webkit",
 	"ladybird",
 	"servo",
 	"trident",
-	"edgehtml",
+	"webkit",
 ];
 
 const STATIC_BROWSERS = [

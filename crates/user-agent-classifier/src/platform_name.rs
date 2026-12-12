@@ -103,6 +103,22 @@ pub enum PlatformName {
     */
     Macintosh = 6,
     /**
+    PlayStation 4 (`PlayStation4`).
+    */
+    PlayStation4 = 7,
+    /**
+    PlayStation 5 (`PlayStation5`).
+    */
+    PlayStation5 = 8,
+    /**
+    Tizen (`Tizen`).
+    */
+    Tizen = 9,
+    /**
+    LG webOS (`WebOS`).
+    */
+    WebOS = 10,
+    /**
     Windows, including Windows tablets and 2-in-1s (`Windows`).
 
     - Chromium (`GetUnifiedPlatform()`): returns
@@ -114,27 +130,11 @@ pub enum PlatformName {
     - <https://chromium.googlesource.com/chromium/src/+/989bfb21678bad41c86612a54df922726246ecd7/components/embedder_support/user_agent_utils.cc>
     - <https://github.com/mozilla-firefox/firefox/blob/5866b3015de8fc803012d8ab800d8c38df1ea5e8/netwerk/protocol/http/nsHttpHandler.cpp>
     */
-    Windows = 7,
-    /**
-    PlayStation 4 (`PlayStation4`).
-    */
-    PlayStation4 = 8,
-    /**
-    PlayStation 5 (`PlayStation5`).
-    */
-    PlayStation5 = 9,
+    Windows = 11,
     /**
     Xbox One (`XboxOne`).
     */
-    XboxOne = 10,
-    /**
-    Tizen (`Tizen`).
-    */
-    Tizen = 11,
-    /**
-    LG webOS (`WebOS`).
-    */
-    WebOS = 12,
+    XboxOne = 12,
 }
 
 impl PlatformName {
