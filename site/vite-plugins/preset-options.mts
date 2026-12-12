@@ -192,11 +192,21 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 		DuckDuckBot: "DuckDuckBot/1.1; (+http://duckduckgo.com/duckduckbot.html)",
 		facebookexternalhit:
 			"facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+		"Google-Apps-Script":
+			"Mozilla/5.0 (compatible; Google-Apps-Script; beanserver; +https://script.google.com; id: UAEmdD9k7xP2mQ8wR5tN1vB4cX9zL3jH6gF0)",
 		Googlebot:
 			"Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
 		"Googlebot (Mobile, Chrome 157)":
 			"Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.8103.78 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
 		"Googlebot-News": "Googlebot-News",
+		"GoogleDocs (documents)":
+			"Mozilla/5.0 (compatible; GoogleDocs; documents; +http://docs.google.com)",
+		"GoogleDocs (apps-spreadsheets)":
+			"Mozilla/5.0 (compatible; GoogleDocs; apps-spreadsheets; +http://docs.google.com)",
+		"GoogleDocs (apps-presentations)":
+			"Mozilla/5.0 (compatible; GoogleDocs; apps-presentations; +http://docs.google.com)",
+		"GoogleDocs (conversion)":
+			"Mozilla/5.0 (compatible; GoogleDocs; +http://docs.google.com; +Google-Document-Conversion)",
 		"Google-HotelAdsVerifier":
 			"Mozilla/5.0 (iPad; CPU OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/605.1.15 (compatible; Google-HotelAdsVerifier/2.0)",
 		"Google-InspectionTool":
