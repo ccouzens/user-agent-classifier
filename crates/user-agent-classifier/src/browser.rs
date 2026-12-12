@@ -28,6 +28,7 @@ pub(super) struct BrowserCandidate<S> {
 }
 
 impl<S> BrowserCandidate<S> {
+    #[cfg(test)]
     pub(super) const fn new(browser: Browser<S>, precedence: BrowserPrecedence) -> Self {
         Self {
             browser,
@@ -38,24 +39,32 @@ impl<S> BrowserCandidate<S> {
 
 pub(super) fn set_browser_candidate<S>(
     slot: &mut Option<BrowserCandidate<S>>,
-    candidate: BrowserCandidate<S>,
+    browser: Browser<S>,
+    precedence: BrowserPrecedence,
 ) {
     if slot
         .as_ref()
-        .is_none_or(|existing| candidate.precedence >= existing.precedence)
+        .is_none_or(|existing| precedence >= existing.precedence)
     {
-        *slot = Some(candidate);
+        *slot = Some(BrowserCandidate {
+            browser,
+            precedence,
+        });
     }
 }
 
 pub(super) fn set_browser_candidate_if_higher<S>(
     slot: &mut Option<BrowserCandidate<S>>,
-    candidate: BrowserCandidate<S>,
+    browser: Browser<S>,
+    precedence: BrowserPrecedence,
 ) {
     if slot
         .as_ref()
-        .is_none_or(|existing| candidate.precedence > existing.precedence)
+        .is_none_or(|existing| precedence > existing.precedence)
     {
-        *slot = Some(candidate);
+        *slot = Some(BrowserCandidate {
+            browser,
+            precedence,
+        });
     }
 }

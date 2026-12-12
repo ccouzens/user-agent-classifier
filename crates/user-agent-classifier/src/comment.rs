@@ -38,13 +38,11 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
                 info.is_bot = true;
                 set_browser_candidate(
                     &mut info.browser,
-                    BrowserCandidate::new(
-                        Browser {
-                            name: BrowserName::Sliced(segment),
-                            version: None,
-                        },
-                        BrowserPrecedence::Bot,
-                    ),
+                    Browser {
+                        name: BrowserName::Sliced(segment),
+                        version: None,
+                    },
+                    BrowserPrecedence::Bot,
                 );
             }
             _ if segment.as_bytes().starts_with(b"Valve Steam ") => {
@@ -58,13 +56,11 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
                     });
                 set_browser_candidate(
                     &mut info.browser,
-                    BrowserCandidate::new(
-                        Browser {
-                            name: BrowserName::Sliced(name),
-                            version: None,
-                        },
-                        BrowserPrecedence::Specific,
-                    ),
+                    Browser {
+                        name: BrowserName::Sliced(name),
+                        version: None,
+                    },
+                    BrowserPrecedence::Specific,
                 );
             }
             b"K" if matches!(
@@ -85,24 +81,20 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
                     if let Some(ver) = next.strip_ascii_prefix("MSIE ") {
                         set_browser_candidate(
                             &mut info.browser,
-                            BrowserCandidate::new(
-                                Browser {
-                                    name: BrowserName::MSIE,
-                                    version: parse_version(ver.as_bytes()),
-                                },
-                                BrowserPrecedence::Specific,
-                            ),
+                            Browser {
+                                name: BrowserName::MSIE,
+                                version: parse_version(ver.as_bytes()),
+                            },
+                            BrowserPrecedence::Specific,
                         );
                     } else if next.as_bytes() == b"MSIE" {
                         set_browser_candidate(
                             &mut info.browser,
-                            BrowserCandidate::new(
-                                Browser {
-                                    name: BrowserName::MSIE,
-                                    version: None,
-                                },
-                                BrowserPrecedence::Specific,
-                            ),
+                            Browser {
+                                name: BrowserName::MSIE,
+                                version: None,
+                            },
+                            BrowserPrecedence::Specific,
                         );
                     } else if next.as_bytes() == b"ms-office" {
                     } else {
@@ -112,7 +104,8 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
                         {
                             set_browser_candidate(
                                 &mut info.browser,
-                                BrowserCandidate::new(browser, BrowserPrecedence::Bot),
+                                browser,
+                                BrowserPrecedence::Bot,
                             );
                         }
                     }
@@ -121,25 +114,21 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
             _ if let Some(ver) = segment.strip_ascii_prefix("Microsoft Outlook ") => {
                 set_browser_candidate(
                     &mut info.browser,
-                    BrowserCandidate::new(
-                        Browser {
-                            name: BrowserName::MicrosoftOutlook,
-                            version: parse_version(ver.as_bytes()),
-                        },
-                        BrowserPrecedence::Specific,
-                    ),
+                    Browser {
+                        name: BrowserName::MicrosoftOutlook,
+                        version: parse_version(ver.as_bytes()),
+                    },
+                    BrowserPrecedence::Specific,
                 );
             }
             _ if let Some(ver) = segment.strip_ascii_prefix("MSOffice ") => {
                 set_browser_candidate_if_higher(
                     &mut info.browser,
-                    BrowserCandidate::new(
-                        Browser {
-                            name: BrowserName::MSOffice,
-                            version: parse_version(ver.as_bytes()),
-                        },
-                        BrowserPrecedence::Specific,
-                    ),
+                    Browser {
+                        name: BrowserName::MSOffice,
+                        version: parse_version(ver.as_bytes()),
+                    },
+                    BrowserPrecedence::Specific,
                 );
             }
             _ if let Some(ver) = segment.strip_ascii_prefix("Trident/") => {
@@ -165,7 +154,8 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
                 {
                     set_browser_candidate_if_higher(
                         &mut info.browser,
-                        BrowserCandidate::new(browser, BrowserPrecedence::Bot),
+                        browser,
+                        BrowserPrecedence::Bot,
                     );
                 }
             }
@@ -174,21 +164,16 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
                 if let Some(name) = SplitWhitespace::new(via).last() {
                     set_browser_candidate(
                         &mut info.browser,
-                        BrowserCandidate::new(
-                            Browser {
-                                name: BrowserName::Sliced(name),
-                                version: None,
-                            },
-                            BrowserPrecedence::Bot,
-                        ),
+                        Browser {
+                            name: BrowserName::Sliced(name),
+                            version: None,
+                        },
+                        BrowserPrecedence::Bot,
                     );
                 }
             }
             _ if let Some(browser) = parse_comment_at_browser(segment) => {
-                set_browser_candidate(
-                    &mut info.browser,
-                    BrowserCandidate::new(browser, BrowserPrecedence::Specific),
-                );
+                set_browser_candidate(&mut info.browser, browser, BrowserPrecedence::Specific);
             }
             _ => {
                 if let Some(platform) = Platform::parse_segment(segment, info.platform) {

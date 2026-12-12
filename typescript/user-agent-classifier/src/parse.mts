@@ -66,7 +66,8 @@ export function parse(ua: string): Classification {
 				if (info.browser !== undefined) {
 					browserCandidate = setBrowserCandidate(
 						browserCandidate,
-						info.browser,
+						info.browser.browser,
+						info.browser.precedence,
 					);
 				}
 				break;
@@ -123,10 +124,11 @@ export function parse(ua: string): Classification {
 									parsed !== null && parsed[0] <= 18 ? parsed[0] : undefined;
 								break;
 							case "GoogleMessages":
-								browserCandidate = setBrowserCandidate(browserCandidate, {
+								browserCandidate = setBrowserCandidate(
+									browserCandidate,
 									browser,
-									precedence: BrowserPrecedence.Bot,
-								});
+									BrowserPrecedence.Bot,
+								);
 								break;
 							case "facebookexternalhit":
 								sawFacebookexternalhit = true;
@@ -144,10 +146,11 @@ export function parse(ua: string): Classification {
 								browserCandidate?.browser.name === "PicoBrowser"
 							)
 						) {
-							browserCandidate = setBrowserCandidate(browserCandidate, {
+							browserCandidate = setBrowserCandidate(
+								browserCandidate,
 								browser,
-								precedence: BrowserPrecedence.Specific,
-							});
+								BrowserPrecedence.Specific,
+							);
 						}
 						break;
 					}
@@ -172,13 +175,14 @@ export function parse(ua: string): Classification {
 				}
 				if (isFacebook) {
 					sawWv = true;
-					browserCandidate = setBrowserCandidate(browserCandidate, {
-						browser: {
+					browserCandidate = setBrowserCandidate(
+						browserCandidate,
+						{
 							name: "Facebook",
 							version: fbVersion ?? null,
 						},
-						precedence: BrowserPrecedence.Specific,
-					});
+						BrowserPrecedence.Specific,
+					);
 				} else if (!content.includes(";")) {
 					const pair = splitOnce(content, "/");
 					if (pair !== undefined) {
@@ -188,18 +192,20 @@ export function parse(ua: string): Classification {
 							if (isBotName(name)) {
 								isBot = true;
 							}
-							browserCandidate = setBrowserCandidate(browserCandidate, {
-								browser: { name, version: ver },
-								precedence: BrowserPrecedence.Specific,
-							});
+							browserCandidate = setBrowserCandidate(
+								browserCandidate,
+								{ name, version: ver },
+								BrowserPrecedence.Specific,
+							);
 						} else if (
 							name.length > 0 &&
 							(val === "Android" || val === "iOS")
 						) {
-							browserCandidate = setBrowserCandidate(browserCandidate, {
-								browser: { name, version: null },
-								precedence: BrowserPrecedence.Specific,
-							});
+							browserCandidate = setBrowserCandidate(
+								browserCandidate,
+								{ name, version: null },
+								BrowserPrecedence.Specific,
+							);
 						}
 					}
 				}
@@ -224,18 +230,20 @@ export function parse(ua: string): Classification {
 						isBot = true;
 						const next = tokens.next();
 						if (next?.kind === "name_sep_number") {
-							browserCandidate = setBrowserCandidate(browserCandidate, {
-								browser: {
+							browserCandidate = setBrowserCandidate(
+								browserCandidate,
+								{
 									name: next.name,
 									version: parseVersion(next.number) ?? null,
 								},
-								precedence: BrowserPrecedence.Bot,
-							});
+								BrowserPrecedence.Bot,
+							);
 						} else if (next?.kind === "other") {
-							browserCandidate = setBrowserCandidate(browserCandidate, {
-								browser: { name: next.value, version: null },
-								precedence: BrowserPrecedence.Bot,
-							});
+							browserCandidate = setBrowserCandidate(
+								browserCandidate,
+								{ name: next.value, version: null },
+								BrowserPrecedence.Bot,
+							);
 						}
 						break;
 					}
@@ -243,19 +251,21 @@ export function parse(ua: string): Classification {
 						if (word === "Facebot") {
 							sawFacebot = true;
 						} else if (word.startsWith("BytedanceWebview/")) {
-							browserCandidate = setBrowserCandidate(browserCandidate, {
-								browser: { name: "BytedanceWebview", version: null },
-								precedence: BrowserPrecedence.Specific,
-							});
+							browserCandidate = setBrowserCandidate(
+								browserCandidate,
+								{ name: "BytedanceWebview", version: null },
+								BrowserPrecedence.Specific,
+							);
 						}
 						if (isAsciiAlnumDashUnderscore(word)) {
 							if (isBotName(word)) {
 								isBot = true;
 							}
-							browserCandidate = setBrowserCandidateIfHigher(browserCandidate, {
-								browser: { name: word, version: null },
-								precedence: BrowserPrecedence.Fallback,
-							});
+							browserCandidate = setBrowserCandidateIfHigher(
+								browserCandidate,
+								{ name: word, version: null },
+								BrowserPrecedence.Fallback,
+							);
 						}
 						break;
 					}
@@ -268,10 +278,11 @@ export function parse(ua: string): Classification {
 	// Apple's iMessage / LinkPresentation sends a composite UA masquerading as
 	// Facebook and Twitter crawlers so sites serve Open Graph metadata.
 	if (sawFacebookexternalhit && sawFacebot && sawTwitterbot) {
-		browserCandidate = setBrowserCandidateIfHigher(browserCandidate, {
-			browser: { name: "LinkPresentation", version: null },
-			precedence: BrowserPrecedence.Bot,
-		});
+		browserCandidate = setBrowserCandidateIfHigher(
+			browserCandidate,
+			{ name: "LinkPresentation", version: null },
+			BrowserPrecedence.Bot,
+		);
 	}
 
 	const isApplePlatform =

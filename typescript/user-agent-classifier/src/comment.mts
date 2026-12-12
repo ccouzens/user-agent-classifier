@@ -53,10 +53,11 @@ export function parseComment(
 			isWebview = true;
 		} else if (segment === "SteamChatURLLookup") {
 			isBot = true;
-			browser = setBrowserCandidate(browser, {
-				browser: { name: segment, version: null },
-				precedence: BrowserPrecedence.Bot,
-			});
+			browser = setBrowserCandidate(
+				browser,
+				{ name: segment, version: null },
+				BrowserPrecedence.Bot,
+			);
 		} else if (segment.startsWith("Valve Steam ")) {
 			const slashIdx = segment.indexOf("/");
 			let name = slashIdx === -1 ? segment : segment.slice(0, slashIdx);
@@ -64,10 +65,11 @@ export function parseComment(
 			if (bracketIdx !== -1) {
 				name = name.slice(0, bracketIdx).trim();
 			}
-			browser = setBrowserCandidate(browser, {
-				browser: { name, version: null },
-				precedence: BrowserPrecedence.Specific,
-			});
+			browser = setBrowserCandidate(
+				browser,
+				{ name, version: null },
+				BrowserPrecedence.Specific,
+			);
 		} else if (
 			segment === "K" &&
 			platform?.name === "Android" &&
@@ -81,46 +83,51 @@ export function parseComment(
 			const next = segments[i + 1];
 			if (next !== undefined) {
 				if (next.startsWith("MSIE ")) {
-					browser = setBrowserCandidate(browser, {
-						browser: {
+					browser = setBrowserCandidate(
+						browser,
+						{
 							name: "MSIE",
 							version: parseVersion(next.slice(5)) ?? null,
 						},
-						precedence: BrowserPrecedence.Specific,
-					});
+						BrowserPrecedence.Specific,
+					);
 				} else if (next === "MSIE") {
-					browser = setBrowserCandidate(browser, {
-						browser: { name: "MSIE", version: null },
-						precedence: BrowserPrecedence.Specific,
-					});
+					browser = setBrowserCandidate(
+						browser,
+						{ name: "MSIE", version: null },
+						BrowserPrecedence.Specific,
+					);
 				} else if (next === "ms-office") {
 				} else {
 					isBot = true;
 					const parsed = parseCommentBrowser(next, parseVersion);
 					if (parsed !== undefined && parsed.name !== "Mozilla") {
-						browser = setBrowserCandidate(browser, {
-							browser: parsed,
-							precedence: BrowserPrecedence.Bot,
-						});
+						browser = setBrowserCandidate(
+							browser,
+							parsed,
+							BrowserPrecedence.Bot,
+						);
 					}
 				}
 			}
 		} else if (segment.startsWith("Microsoft Outlook ")) {
-			browser = setBrowserCandidate(browser, {
-				browser: {
+			browser = setBrowserCandidate(
+				browser,
+				{
 					name: "Microsoft Outlook",
 					version: parseVersion(segment.slice(18)) ?? null,
 				},
-				precedence: BrowserPrecedence.Specific,
-			});
+				BrowserPrecedence.Specific,
+			);
 		} else if (segment.startsWith("MSOffice ")) {
-			browser = setBrowserCandidateIfHigher(browser, {
-				browser: {
+			browser = setBrowserCandidateIfHigher(
+				browser,
+				{
 					name: "MSOffice",
 					version: parseVersion(segment.slice(9)) ?? null,
 				},
-				precedence: BrowserPrecedence.Specific,
-			});
+				BrowserPrecedence.Specific,
+			);
 		} else if (segment.startsWith("Trident/")) {
 			const parsed = parseVersion(segment.slice(8));
 			if (parsed !== undefined) {
@@ -145,28 +152,31 @@ export function parseComment(
 			) {
 				const parsed = parseCommentBrowser(firstSegment, parseVersion);
 				if (parsed !== undefined) {
-					browser = setBrowserCandidateIfHigher(browser, {
-						browser: parsed,
-						precedence: BrowserPrecedence.Bot,
-					});
+					browser = setBrowserCandidateIfHigher(
+						browser,
+						parsed,
+						BrowserPrecedence.Bot,
+					);
 				}
 			}
 		} else if (segment.startsWith("via ")) {
 			isBot = true;
 			const name = lastWhitespaceWord(segment.slice(4));
 			if (name !== undefined) {
-				browser = setBrowserCandidate(browser, {
-					browser: { name, version: null },
-					precedence: BrowserPrecedence.Bot,
-				});
+				browser = setBrowserCandidate(
+					browser,
+					{ name, version: null },
+					BrowserPrecedence.Bot,
+				);
 			}
 		} else {
 			const atBrowser = parseCommentAtBrowser(segment, parseVersion);
 			if (atBrowser !== undefined) {
-				browser = setBrowserCandidate(browser, {
-					browser: atBrowser,
-					precedence: BrowserPrecedence.Specific,
-				});
+				browser = setBrowserCandidate(
+					browser,
+					atBrowser,
+					BrowserPrecedence.Specific,
+				);
 			} else {
 				const parsedPlatform = parsePlatformSegment(
 					segment,

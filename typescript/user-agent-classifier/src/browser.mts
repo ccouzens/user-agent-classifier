@@ -24,20 +24,22 @@ export interface BrowserCandidate {
 
 export function setBrowserCandidate(
 	current: BrowserCandidate | undefined,
-	candidate: BrowserCandidate,
+	browser: Browser,
+	precedence: BrowserPrecedence,
 ): BrowserCandidate {
-	if (current === undefined || candidate.precedence >= current.precedence) {
-		return candidate;
+	if (current === undefined || precedence >= current.precedence) {
+		return { browser, precedence };
 	}
 	return current;
 }
 
 export function setBrowserCandidateIfHigher(
 	current: BrowserCandidate | undefined,
-	candidate: BrowserCandidate,
+	browser: Browser,
+	precedence: BrowserPrecedence,
 ): BrowserCandidate {
-	if (current === undefined || candidate.precedence > current.precedence) {
-		return candidate;
+	if (current === undefined || precedence > current.precedence) {
+		return { browser, precedence };
 	}
 	return current;
 }

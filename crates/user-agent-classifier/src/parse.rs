@@ -82,7 +82,11 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                     platform = Some(parsed_platform);
                 }
                 if let Some(candidate) = info.browser {
-                    set_browser_candidate(&mut browser_candidate, candidate);
+                    set_browser_candidate(
+                        &mut browser_candidate,
+                        candidate.browser,
+                        candidate.precedence,
+                    );
                 }
             }
             UaToken::NameSepNumber { name, number } => match name.as_bytes() {
@@ -116,7 +120,8 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                                 }
                                 b"GoogleMessages" => set_browser_candidate(
                                     &mut browser_candidate,
-                                    BrowserCandidate::new(browser, BrowserPrecedence::Bot),
+                                    browser,
+                                    BrowserPrecedence::Bot,
                                 ),
                                 b"facebookexternalhit" => saw_facebookexternalhit = true,
                                 b"Twitterbot" => saw_twitterbot = true,
@@ -132,7 +137,8 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                             {
                                 set_browser_candidate(
                                     &mut browser_candidate,
-                                    BrowserCandidate::new(browser, BrowserPrecedence::Specific),
+                                    browser,
+                                    BrowserPrecedence::Specific,
                                 );
                             }
                         }
@@ -158,13 +164,11 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                     saw_wv = true;
                     set_browser_candidate(
                         &mut browser_candidate,
-                        BrowserCandidate::new(
-                            Browser {
-                                name: BrowserName::Facebook,
-                                version: fb_version,
-                            },
-                            BrowserPrecedence::Specific,
-                        ),
+                        Browser {
+                            name: BrowserName::Facebook,
+                            version: fb_version,
+                        },
+                        BrowserPrecedence::Specific,
                     );
                 } else if !content.as_bytes().contains(&b';')
                     && let Some((name, val)) = content.split_once_ascii(b'/')
@@ -176,24 +180,20 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                         }
                         set_browser_candidate(
                             &mut browser_candidate,
-                            BrowserCandidate::new(
-                                Browser {
-                                    name: BrowserName::Sliced(name),
-                                    version: Some(ver),
-                                },
-                                BrowserPrecedence::Specific,
-                            ),
+                            Browser {
+                                name: BrowserName::Sliced(name),
+                                version: Some(ver),
+                            },
+                            BrowserPrecedence::Specific,
                         );
                     } else if matches!(val.as_bytes(), b"Android" | b"iOS") {
                         set_browser_candidate(
                             &mut browser_candidate,
-                            BrowserCandidate::new(
-                                Browser {
-                                    name: BrowserName::Sliced(name),
-                                    version: None,
-                                },
-                                BrowserPrecedence::Specific,
-                            ),
+                            Browser {
+                                name: BrowserName::Sliced(name),
+                                version: None,
+                            },
+                            BrowserPrecedence::Specific,
                         );
                     }
                 }
@@ -208,25 +208,21 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                         Some(UaToken::NameSepNumber { name, number }) => {
                             set_browser_candidate(
                                 &mut browser_candidate,
-                                BrowserCandidate::new(
-                                    Browser {
-                                        name: BrowserName::Sliced(name),
-                                        version: parse_version(number.as_bytes()),
-                                    },
-                                    BrowserPrecedence::Bot,
-                                ),
+                                Browser {
+                                    name: BrowserName::Sliced(name),
+                                    version: parse_version(number.as_bytes()),
+                                },
+                                BrowserPrecedence::Bot,
                             );
                         }
                         Some(UaToken::Other(name)) => {
                             set_browser_candidate(
                                 &mut browser_candidate,
-                                BrowserCandidate::new(
-                                    Browser {
-                                        name: BrowserName::Sliced(name),
-                                        version: None,
-                                    },
-                                    BrowserPrecedence::Bot,
-                                ),
+                                Browser {
+                                    name: BrowserName::Sliced(name),
+                                    version: None,
+                                },
+                                BrowserPrecedence::Bot,
                             );
                         }
                         _ => {}
@@ -238,13 +234,11 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                     } else if word.as_bytes().starts_with(b"BytedanceWebview/") {
                         set_browser_candidate(
                             &mut browser_candidate,
-                            BrowserCandidate::new(
-                                Browser {
-                                    name: BrowserName::BytedanceWebview,
-                                    version: None,
-                                },
-                                BrowserPrecedence::Specific,
-                            ),
+                            Browser {
+                                name: BrowserName::BytedanceWebview,
+                                version: None,
+                            },
+                            BrowserPrecedence::Specific,
                         );
                     }
                     if word
@@ -257,13 +251,11 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                         }
                         set_browser_candidate_if_higher(
                             &mut browser_candidate,
-                            BrowserCandidate::new(
-                                Browser {
-                                    name: BrowserName::Sliced(word),
-                                    version: None,
-                                },
-                                BrowserPrecedence::Fallback,
-                            ),
+                            Browser {
+                                name: BrowserName::Sliced(word),
+                                version: None,
+                            },
+                            BrowserPrecedence::Fallback,
                         );
                     }
                 }
@@ -284,13 +276,11 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
     if saw_facebookexternalhit && saw_facebot && saw_twitterbot {
         set_browser_candidate_if_higher(
             &mut browser_candidate,
-            BrowserCandidate::new(
-                Browser {
-                    name: BrowserName::LinkPresentation,
-                    version: None,
-                },
-                BrowserPrecedence::Bot,
-            ),
+            Browser {
+                name: BrowserName::LinkPresentation,
+                version: None,
+            },
+            BrowserPrecedence::Bot,
         );
     }
 
