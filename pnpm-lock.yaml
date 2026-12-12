@@ -17,6 +17,12 @@ importers:
       user-agent-classifier:
         specifier: workspace:*
         version: link:../typescript/user-agent-classifier
+      user-agent-classifier-wasm:
+        specifier: workspace:*
+        version: link:../typescript/user-agent-classifier-wasm
+      user-agent-classifier-wasm-ascii:
+        specifier: workspace:*
+        version: link:../typescript/user-agent-classifier-wasm-ascii
     devDependencies:
       '@types/ua-parser-js':
         specifier: ^0.7.39
@@ -45,12 +51,30 @@ importers:
       user-agent-classifier:
         specifier: workspace:*
         version: link:../user-agent-classifier
+      user-agent-classifier-wasm:
+        specifier: workspace:*
+        version: link:../user-agent-classifier-wasm
+      user-agent-classifier-wasm-ascii:
+        specifier: workspace:*
+        version: link:../user-agent-classifier-wasm-ascii
     devDependencies:
       '@types/node':
         specifier: ^24.0.0
         version: 24.19.2
 
   typescript/user-agent-classifier:
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.6
+        version: 26.6.6
+
+  typescript/user-agent-classifier-wasm:
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.6
+        version: 26.6.6
+
+  typescript/user-agent-classifier-wasm-ascii:
     devDependencies:
       '@types/node':
         specifier: ^26.6.6

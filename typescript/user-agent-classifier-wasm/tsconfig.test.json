@@ -1,0 +1,7 @@
+{
+	"extends": "../user-agent-classifier/tsconfig.test.json",
+	"compilerOptions": {
+		"rootDir": "."
+	},
+	"include": ["src/**/*.mts", "tests/**/*.mts"]
+}

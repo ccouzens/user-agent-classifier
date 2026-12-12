@@ -37,23 +37,28 @@ test-default:
 test-no-default-features:
     cargo test -p user-agent-classifier --no-default-features
 
-test-ts:
-    node --test typescript/user-agent-classifier/tests/*.test.mts
+test-ts: build-wasm-pkg
+    node --test typescript/user-agent-classifier*/tests/*.test.mts
 
-[working-directory('typescript/user-agent-classifier')]
 build-ts:
-    tsc
+    tsc -p typescript/user-agent-classifier/tsconfig.json
+    tsc -p typescript/user-agent-classifier-wasm/tsconfig.json
+
+build-wasm-pkg:
+    mkdir -p typescript/user-agent-classifier-wasm/dist
+    RUSTFLAGS="-C link-arg=-zstack-size=512" cargo build -p wasm-pkg --target wasm32-unknown-unknown --release
+    cp target/wasm32-unknown-unknown/release/wasm_pkg.wasm typescript/user-agent-classifier-wasm/dist/wasm_pkg.wasm
 
 build-wasm:
     cargo build -p wasm-site --target wasm32-unknown-unknown --release
     cp target/wasm32-unknown-unknown/release/wasm_site.wasm site/src/rust_site.wasm
 
 [working-directory('site')]
-dev-site: build-ts build-wasm
+dev-site: build-ts build-wasm build-wasm-pkg
     pnpm exec vite
 
 [working-directory('site')]
-build-site: build-ts build-wasm
+build-site: build-ts build-wasm build-wasm-pkg
     pnpm exec vite build
 
 [working-directory('site')]
@@ -80,7 +85,7 @@ bench-rust:
     test -f crates/benchmarks/data/regexes.yaml || curl -fsSL https://raw.githubusercontent.com/ua-parser/uap-core/73e7340c3ed8055051607b296bf46ead7aa5f19e/regexes.yaml -o crates/benchmarks/data/regexes.yaml
     cargo bench -p benchmarks
 
-bench-ts: build-ts
+bench-ts: build-ts build-wasm-pkg
     node typescript/benchmarks/compare.mts
 
 check-biome:
@@ -96,7 +101,7 @@ check-no-std:
     cargo check -p user-agent-classifier
 
 [parallel]
-check-ts: check-ts-src check-ts-tests check-ts-benchmarks check-ts-site check-ts-site-worker
+check-ts: check-ts-src check-ts-tests check-ts-wasm-src check-ts-wasm-tests check-ts-benchmarks check-ts-site check-ts-site-worker
 
 [working-directory('typescript/user-agent-classifier')]
 check-ts-src:
@@ -104,6 +109,14 @@ check-ts-src:
 
 [working-directory('typescript/user-agent-classifier')]
 check-ts-tests:
+    tsc -p tsconfig.test.json
+
+[working-directory('typescript/user-agent-classifier-wasm')]
+check-ts-wasm-src:
+    tsc --noEmit
+
+[working-directory('typescript/user-agent-classifier-wasm')]
+check-ts-wasm-tests:
     tsc -p tsconfig.test.json
 
 [working-directory('typescript/benchmarks')]
