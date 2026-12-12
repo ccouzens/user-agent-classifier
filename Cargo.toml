@@ -8,3 +8,6 @@ edition = "2024"
 documentation = "https://docs.rs/user-agent-classifier"
 repository = "https://github.com/ccouzens/user-agent-classifier"
 license = "MIT"
+
+[profile.release]
+lto = true
