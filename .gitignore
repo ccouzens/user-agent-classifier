@@ -3,8 +3,5 @@
 /site/src/rust_site.wasm
 /typescript/user-agent-classifier/dist
 /typescript/user-agent-classifier-wasm/dist
-/typescript/user-agent-classifier-wasm/src/wasm_pkg.wasm
-/typescript/user-agent-classifier-wasm-ascii/dist
-/typescript/user-agent-classifier-wasm-ascii/src/wasm_pkg.wasm
 /site/dist
 node_modules/
