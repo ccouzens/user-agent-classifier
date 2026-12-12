@@ -60,10 +60,10 @@ interface WasmExports {
 }
 
 const STATIC_BROWSERS = [
-	"MSIE",
-	"Facebook",
 	"BytedanceWebview",
+	"Facebook",
 	"LinkPresentation",
+	"MSIE",
 	"WKWebView",
 ] as const;
 

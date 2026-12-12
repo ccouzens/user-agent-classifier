@@ -118,10 +118,10 @@ fn encode_output<S: UaSlice>(parsed: &Classification<S>, input_base: usize) -> *
             flags |= 1 << 5;
         }
         browser_kind = match browser.name {
-            BrowserName::MSIE => 2,
+            BrowserName::BytedanceWebview => 2,
             BrowserName::Facebook => 3,
-            BrowserName::BytedanceWebview => 4,
-            BrowserName::LinkPresentation => 5,
+            BrowserName::LinkPresentation => 4,
+            BrowserName::MSIE => 5,
             BrowserName::WKWebView => 6,
             BrowserName::Sliced(name) => {
                 let name_bytes = name.as_bytes();
