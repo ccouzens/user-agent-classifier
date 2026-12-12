@@ -5,7 +5,35 @@ use core::cell::UnsafeCell;
 use user_agent_classifier::{BrowserName, Classification, UaSlice};
 
 const MAX_INPUT_LEN: usize = 65_536;
-const OUTPUT_LEN: usize = 32;
+
+#[repr(C)]
+struct Output {
+    flags: u8,
+    platform_id: u8,
+    platform_ver: [u16; 3],
+    engine_id: u8,
+    browser_kind: u8,
+    engine_ver: [u16; 3],
+    browser_ver: [u16; 3],
+    _pad: u16,
+    slice_offset: u32,
+    slice_len: u32,
+}
+
+impl Output {
+    const ZERO: Self = Self {
+        flags: 0,
+        platform_id: 0,
+        platform_ver: [0; 3],
+        engine_id: 0,
+        browser_kind: 0,
+        engine_ver: [0; 3],
+        browser_ver: [0; 3],
+        _pad: 0,
+        slice_offset: 0,
+        slice_len: 0,
+    };
+}
 
 struct SyncBuf<T>(UnsafeCell<T>);
 
@@ -13,7 +41,7 @@ struct SyncBuf<T>(UnsafeCell<T>);
 unsafe impl<T> Sync for SyncBuf<T> {}
 
 static INPUT_BUF: SyncBuf<[u8; MAX_INPUT_LEN]> = SyncBuf(UnsafeCell::new([0; MAX_INPUT_LEN]));
-static OUTPUT_BUF: SyncBuf<[u8; OUTPUT_LEN]> = SyncBuf(UnsafeCell::new([0; OUTPUT_LEN]));
+static OUTPUT_BUF: SyncBuf<Output> = SyncBuf(UnsafeCell::new(Output::ZERO));
 
 #[cfg(all(target_arch = "wasm32", not(test)))]
 #[panic_handler]
@@ -104,28 +132,28 @@ fn encode_output<S: UaSlice>(parsed: &Classification<S>, input_base: usize) -> *
         };
     }
 
-    let mut out = [0u8; OUTPUT_LEN];
-    out[0] = flags;
-    out[1] = platform_id;
-    write_ver(&mut out[2..8], platform_ver);
-    out[8] = engine_id;
-    out[9] = browser_kind;
-    write_ver(&mut out[10..16], engine_ver);
-    write_ver(&mut out[16..22], browser_ver);
-    out[24..28].copy_from_slice(&slice_offset.to_le_bytes());
-    out[28..32].copy_from_slice(&slice_len.to_le_bytes());
-
     // SAFETY: Single-threaded WASM instance.
     unsafe {
-        *OUTPUT_BUF.0.get() = out;
-        (*OUTPUT_BUF.0.get()).as_ptr()
+        let out = OUTPUT_BUF.0.get();
+        *out = Output {
+            flags,
+            platform_id,
+            platform_ver: to_ver_array(platform_ver),
+            engine_id,
+            browser_kind,
+            engine_ver: to_ver_array(engine_ver),
+            browser_ver: to_ver_array(browser_ver),
+            _pad: 0,
+            slice_offset,
+            slice_len,
+        };
+        out.cast::<u8>()
     }
 }
 
-fn write_ver(dst: &mut [u8], ver: Option<(u16, u16, u16)>) {
-    if let Some((a, b, c)) = ver {
-        dst[0..2].copy_from_slice(&a.to_le_bytes());
-        dst[2..4].copy_from_slice(&b.to_le_bytes());
-        dst[4..6].copy_from_slice(&c.to_le_bytes());
+const fn to_ver_array(ver: Option<(u16, u16, u16)>) -> [u16; 3] {
+    match ver {
+        Some((a, b, c)) => [a, b, c],
+        None => [0; 3],
     }
 }
