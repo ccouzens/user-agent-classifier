@@ -7,17 +7,14 @@ import { bench, do_not_optimize, run } from "mitata";
 import { UAParser } from "ua-parser-js";
 import UAParserV1 from "ua-parser-js-v1";
 import { parse } from "user-agent-classifier";
-import {
-	init as initWasm,
-	parse as parseWasm,
-} from "user-agent-classifier-wasm";
+import { init as initWasm } from "user-agent-classifier-wasm";
 import cases from "../../parsed_user_agent_test_cases.json" with {
 	type: "json",
 };
 
 const corpus: readonly string[] = cases.map((c) => c.user_agent);
 
-await initWasm(
+const parseWasm = await initWasm(
 	await readFile(
 		new URL(import.meta.resolve("user-agent-classifier-wasm/wasm_pkg.wasm")),
 	),

@@ -7,9 +7,9 @@ crate.
 ## Usage
 
 ```ts
-import { init, parse } from "user-agent-classifier-wasm";
+import { init } from "user-agent-classifier-wasm";
 
-await init();
+const parse = await init();
 
 const result = parse(
 	"Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
@@ -22,9 +22,9 @@ bytes or compiled module to `init(...)`:
 
 ```ts
 import { readFile } from "node:fs/promises";
-import { init, parse } from "user-agent-classifier-wasm";
+import { init } from "user-agent-classifier-wasm";
 
-await init(
+const parse = await init(
 	await readFile(
 		new URL(import.meta.resolve("user-agent-classifier-wasm/wasm_pkg.wasm")),
 	),

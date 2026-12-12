@@ -6,8 +6,7 @@
 		"bowser": "^2.15.1",
 		"ua-parser-js": "^1.0.41",
 		"user-agent-classifier": "workspace:*",
-		"user-agent-classifier-wasm": "workspace:*",
-		"user-agent-classifier-wasm-ascii": "workspace:*"
+		"user-agent-classifier-wasm": "workspace:*"
 	},
 	"devDependencies": {
 		"@types/ua-parser-js": "^0.7.39",

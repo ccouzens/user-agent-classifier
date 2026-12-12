@@ -7,7 +7,7 @@ import test from "node:test";
 import cases from "../../../parsed_user_agent_test_cases.json" with {
 	type: "json",
 };
-import { type Classification, init, parse } from "../src/index.mts";
+import { type Classification, init } from "../src/index.mts";
 
 interface TestCase {
 	user_agent: string;
@@ -32,7 +32,7 @@ function toNamedVersion(
 const wasmUrl = new URL("../dist/wasm_pkg.wasm", import.meta.url);
 
 test("parsed_user_agent_test_cases.json (wasm)", async () => {
-	await init(await readFile(wasmUrl));
+	const parse = await init(await readFile(wasmUrl));
 	assert.ok(cases.length > 0);
 
 	for (const c of cases as readonly TestCase[]) {
