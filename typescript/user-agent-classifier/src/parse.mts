@@ -191,27 +191,6 @@ export function parse(ua: string): Classification {
 					case "Mobile":
 						isMobile = true;
 						break;
-					case "Valve": {
-						const rest = tokens.restFromCurrent();
-						if (rest.startsWith("Valve Steam Client")) {
-							const next = rest[18];
-							if (
-								next === undefined ||
-								next === " " ||
-								next === "\t" ||
-								next === ";" ||
-								next === "(" ||
-								next === "["
-							) {
-								specificBrowser = { name: "Valve Steam Client", version: null };
-								break;
-							}
-						}
-						if (specificBrowser === undefined) {
-							specificBrowser = { name: word, version: null };
-						}
-						break;
-					}
 					case "Mozilla":
 					case "Gecko":
 					case "AppleWebKit":

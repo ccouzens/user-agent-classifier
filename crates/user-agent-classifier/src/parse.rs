@@ -177,27 +177,6 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
             }
             UaToken::Other(word) => match word.as_bytes() {
                 b"Mobile" => is_mobile = true,
-                b"Valve" => {
-                    if let Some((full_name, after)) = tokens
-                        .rest_from_current()
-                        .split_at_checked("Valve Steam Client".len())
-                        && full_name.as_bytes() == b"Valve Steam Client"
-                        && after
-                            .as_bytes()
-                            .first()
-                            .is_none_or(|&b| matches!(b, b' ' | b'\t' | b';' | b'(' | b'['))
-                    {
-                        specific_browser = Some(Browser {
-                            name: BrowserName::Sliced(full_name),
-                            version: None,
-                        });
-                    } else if specific_browser.is_none() {
-                        specific_browser = Some(Browser {
-                            name: BrowserName::Sliced(word),
-                            version: None,
-                        });
-                    }
-                }
                 b"Mozilla" | b"Gecko" | b"AppleWebKit" | b"Version" | b"Safari" | b"Chrome"
                 | b"Firefox" | b"like" => {}
                 b"compatible" => {

@@ -13,20 +13,13 @@ export type UaToken =
 
 export class Tokenizer {
 	#rest: string;
-	#currentRest: string;
 
 	constructor(input: string) {
 		this.#rest = input;
-		this.#currentRest = input;
-	}
-
-	restFromCurrent(): string {
-		return this.#currentRest;
 	}
 
 	next(): UaToken | undefined {
 		this.#rest = trimStartWhitespaceOrSemicolon(this.#rest);
-		this.#currentRest = this.#rest;
 		if (this.#rest.length === 0) {
 			return undefined;
 		}

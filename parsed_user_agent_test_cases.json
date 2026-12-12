@@ -1349,12 +1349,6 @@
 		"browser": "Valve Steam Gamepad"
 	},
 	{
-		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Valve Steam Client Safari/537.36",
-		"platform": "Windows",
-		"engine": "webkit",
-		"browser": "Valve Steam Client"
-	},
-	{
 		"user_agent": "Valve/Steam HTTP Client 1.0 (SteamChatURLLookup)",
 		"is_bot": true,
 		"platform": null,
