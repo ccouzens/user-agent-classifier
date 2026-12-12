@@ -38,7 +38,7 @@ test-no-default-features:
     cargo test -p user-agent-classifier --no-default-features
 
 test-ts: build-wasm-pkg
-    node --test typescript/user-agent-classifier/tests/*.test.mts typescript/user-agent-classifier-wasm/tests/*.test.mts typescript/user-agent-classifier-wasm-ascii/tests/*.test.mts
+    node --test typescript/user-agent-classifier*/tests/*.test.mts
 
 build-ts: build-wasm-pkg
     tsc -p typescript/user-agent-classifier/tsconfig.json
