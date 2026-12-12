@@ -38,9 +38,7 @@ export function parse(ua: string): Classification {
 
 	let firefox: PatchVersion | undefined;
 	let chrome: PatchVersion | undefined;
-	let ladybird: PatchVersion | null | undefined;
-	let servo: PatchVersion | null | undefined;
-	let edgeHtml: PatchVersion | undefined;
+	let explicitEngine: Engine | undefined;
 	let trident: PatchVersion | undefined;
 	let rv: PatchVersion | undefined;
 	let hasGecko = false;
@@ -127,14 +125,22 @@ export function parse(ua: string): Classification {
 								chrome = parsed ?? undefined;
 								break;
 							case "Ladybird":
-								ladybird = parsed;
+								explicitEngine = { name: "ladybird", version: parsed };
 								break;
 							case "Servo":
-								servo = parsed;
+								if (explicitEngine?.name !== "ladybird") {
+									explicitEngine = { name: "servo", version: parsed };
+								}
 								break;
 							case "Edge":
-								edgeHtml =
-									parsed !== null && parsed[0] <= 18 ? parsed : undefined;
+								if (
+									parsed !== null &&
+									parsed[0] <= 18 &&
+									(explicitEngine === undefined ||
+										explicitEngine.name === "edgehtml")
+								) {
+									explicitEngine = { name: "edgehtml", version: parsed };
+								}
 								break;
 							case "GoogleMessages":
 								browserCandidate = setBrowserCandidate(
@@ -329,12 +335,8 @@ export function parse(ua: string): Classification {
 	}
 
 	let engine: Engine | null;
-	if (ladybird !== undefined) {
-		engine = { name: "ladybird", version: ladybird };
-	} else if (servo !== undefined) {
-		engine = { name: "servo", version: servo };
-	} else if (edgeHtml !== undefined) {
-		engine = { name: "edgehtml", version: edgeHtml };
+	if (explicitEngine !== undefined) {
+		engine = explicitEngine;
 	} else if (chrome !== undefined) {
 		engine = { name: "blink", version: chrome };
 	} else if (firefox !== undefined) {

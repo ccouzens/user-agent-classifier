@@ -53,9 +53,7 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
 
     let mut firefox: Option<Browser<S>> = None;
     let mut chrome: Option<Browser<S>> = None;
-    let mut ladybird = None;
-    let mut servo = None;
-    let mut edge_html = None;
+    let mut explicit_engine: Option<Engine> = None;
     let mut trident = None;
     let mut rv = None;
     let mut has_gecko = false;
@@ -123,10 +121,42 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                                     is_bot = true;
                                     chrome = parsed.map(|_| browser);
                                 }
-                                b"Ladybird" => ladybird = Some(parsed),
-                                b"Servo" => servo = Some(parsed),
+                                b"Ladybird" => {
+                                    explicit_engine = Some(Engine {
+                                        name: EngineName::Ladybird,
+                                        version: parsed,
+                                    });
+                                }
+                                b"Servo" => {
+                                    if !matches!(
+                                        explicit_engine,
+                                        Some(Engine {
+                                            name: EngineName::Ladybird,
+                                            ..
+                                        })
+                                    ) {
+                                        explicit_engine = Some(Engine {
+                                            name: EngineName::Servo,
+                                            version: parsed,
+                                        });
+                                    }
+                                }
                                 b"Edge" => {
-                                    edge_html = parsed.filter(|&(major, _, _)| major <= 18);
+                                    if let Some(version) =
+                                        parsed.filter(|&(major, _, _)| major <= 18)
+                                        && matches!(
+                                            explicit_engine,
+                                            None | Some(Engine {
+                                                name: EngineName::EdgeHTML,
+                                                ..
+                                            })
+                                        )
+                                    {
+                                        explicit_engine = Some(Engine {
+                                            name: EngineName::EdgeHTML,
+                                            version: Some(version),
+                                        });
+                                    }
                                 }
                                 b"GoogleMessages" => set_browser_candidate(
                                     &mut browser_candidate,
@@ -322,21 +352,8 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                 })
         });
 
-    let engine = if let Some(version) = ladybird {
-        Some(Engine {
-            name: EngineName::Ladybird,
-            version,
-        })
-    } else if let Some(version) = servo {
-        Some(Engine {
-            name: EngineName::Servo,
-            version,
-        })
-    } else if let Some(version) = edge_html {
-        Some(Engine {
-            name: EngineName::EdgeHTML,
-            version: Some(version),
-        })
+    let engine = if let Some(engine) = explicit_engine {
+        Some(engine)
     } else if let Some(Browser {
         version: Some(version),
         ..
