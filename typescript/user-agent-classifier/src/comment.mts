@@ -12,8 +12,8 @@ export interface CommentInfo {
 	readonly is_mobile: boolean;
 	readonly is_webview: boolean;
 	readonly is_bot: boolean;
-	readonly trident: number | undefined;
-	readonly rv: number | undefined;
+	readonly trident: PatchVersion | undefined;
+	readonly rv: PatchVersion | undefined;
 	readonly platform: Platform | undefined;
 	readonly browser: BrowserCandidate | undefined;
 }
@@ -30,8 +30,8 @@ export function parseComment(
 	let isMobile = false;
 	let isWebview = false;
 	let isBot = false;
-	let trident: number | undefined;
-	let rv: number | undefined;
+	let trident: PatchVersion | undefined;
+	let rv: PatchVersion | undefined;
 	let platform: Platform | undefined;
 	let browser: BrowserCandidate | undefined;
 
@@ -137,12 +137,12 @@ export function parseComment(
 		} else if (segment.startsWith("Trident/")) {
 			const parsed = parseVersion(segment.slice(8));
 			if (parsed !== undefined) {
-				trident = parsed[0];
+				trident = parsed;
 			}
 		} else if (segment.startsWith("rv:")) {
 			const parsed = parseVersion(segment.slice(3));
 			if (parsed !== undefined) {
-				rv = parsed[0];
+				rv = parsed;
 			}
 		} else if (
 			segment.startsWith("+http://") ||

@@ -14,8 +14,8 @@ pub(super) struct CommentInfo<S> {
     pub is_mobile: bool,
     pub is_webview: bool,
     pub is_bot: bool,
-    pub trident: Option<u16>,
-    pub rv: Option<u16>,
+    pub trident: Option<(u16, u16, u16)>,
+    pub rv: Option<(u16, u16, u16)>,
     pub platform: Option<Platform>,
     pub browser: Option<BrowserCandidate<S>>,
 }
@@ -128,13 +128,13 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
                 );
             }
             _ if let Some(ver) = segment.strip_ascii_prefix("Trident/") => {
-                if let Some((major, _, _)) = parse_version(ver.as_bytes()) {
-                    info.trident = Some(major);
+                if let Some(parsed) = parse_version(ver.as_bytes()) {
+                    info.trident = Some(parsed);
                 }
             }
             _ if let Some(ver) = segment.strip_ascii_prefix("rv:") => {
-                if let Some((major, _, _)) = parse_version(ver.as_bytes()) {
-                    info.rv = Some(major);
+                if let Some(parsed) = parse_version(ver.as_bytes()) {
+                    info.rv = Some(parsed);
                 }
             }
             _ if segment.as_bytes().starts_with(b"+http://")
@@ -273,7 +273,7 @@ mod tests {
                 "compatible; MSIE 7.0; Windows NT 10.0; WOW64; Trident/7.0; Microsoft Outlook 16.0.4266"
             ),
             CommentInfo {
-                trident: Some(7),
+                trident: Some((7, 0, 0)),
                 platform: Some(Platform {
                     name: PlatformName::Windows,
                     version: None,
@@ -340,7 +340,7 @@ mod tests {
             parse_comment("compatible; Windows NT 10.0; Trident/7.0"),
             CommentInfo {
                 is_bot: true,
-                trident: Some(7),
+                trident: Some((7, 0, 0)),
                 platform: Some(Platform {
                     name: PlatformName::Windows,
                     version: None,
