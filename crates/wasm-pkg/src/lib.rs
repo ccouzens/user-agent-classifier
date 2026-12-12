@@ -4,7 +4,7 @@ use core::cell::UnsafeCell;
 
 use user_agent_classifier::{BrowserName, Classification, UaSlice};
 
-const MAX_INPUT_LEN: usize = 65_536;
+const MAX_INPUT_LEN: usize = 64_998;
 
 #[repr(C)]
 struct Output {
@@ -55,7 +55,7 @@ pub extern "C" fn input_ptr() -> *mut u8 {
 
 /// # Safety
 ///
-/// `len` must be `<= 65536`, and when the `ascii` feature is disabled,
+/// `len` must be `<= 64_998`, and when the `ascii` feature is disabled,
 /// `INPUT_BUF[..len]` must contain valid UTF-8 bytes.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn parse(len: usize) -> *const u8 {

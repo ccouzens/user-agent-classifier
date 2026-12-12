@@ -52,4 +52,11 @@ export function runWasmTests(
 			assert.deepEqual(actual, expected, `Failed for UA: ${c.user_agent}`);
 		}
 	});
+
+	test(`fits in single 64 KiB WASM page (${label})`, async () => {
+		const bytes = await readFile(wasmUrl);
+		const { instance } = await WebAssembly.instantiate(bytes);
+		const memory = instance.exports.memory as WebAssembly.Memory;
+		assert.equal(memory.buffer.byteLength, 65_536);
+	});
 }

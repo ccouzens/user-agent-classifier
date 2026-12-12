@@ -80,7 +80,7 @@ function refreshViews(exports: WasmExports): void {
 	const buf = exports.memory.buffer;
 	if (buf !== memoryBuffer || inputView === undefined) {
 		memoryBuffer = buf;
-		inputView = new Uint8Array(buf, inputPtr, 65_536);
+		inputView = new Uint8Array(buf, inputPtr, 64_998);
 		outputView = new DataView(buf);
 	}
 }
