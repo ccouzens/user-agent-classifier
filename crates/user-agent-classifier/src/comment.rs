@@ -3,7 +3,7 @@ use super::{
     browser::{
         BrowserCandidate, BrowserPrecedence, set_browser_candidate, set_browser_candidate_if_higher,
     },
-    parse::parse_version,
+    parse::{parse_prefixed_browser, parse_version},
     ua_slice::{
         SplitAscii, SplitWhitespace, UaSlice, contains_ascii_whitespace, trim_ascii_whitespace,
     },
@@ -111,7 +111,16 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
                     }
                 }
             }
-            _ if let Some(browser) = parse_microsoft_app_segment(segment) => {
+            _ if let Some(browser) = parse_prefixed_browser(
+                segment,
+                &[
+                    "Microsoft Outlook",
+                    "Microsoft Excel",
+                    "Microsoft Word",
+                    "Microsoft PowerPoint",
+                ],
+            ) =>
+            {
                 set_browser_candidate(&mut info.browser, browser, BrowserPrecedence::Specific);
             }
             _ if let Some((name, after)) = segment.split_at_checked("MSOffice".len())
@@ -207,26 +216,6 @@ fn parse_comment_at_browser<S: UaSlice>(segment: S) -> Option<Browser<S>> {
         name: BrowserName::Sliced(name),
         version: Some(version),
     })
-}
-
-fn parse_microsoft_app_segment<S: UaSlice>(segment: S) -> Option<Browser<S>> {
-    for prefix in [
-        "Microsoft Outlook",
-        "Microsoft Excel",
-        "Microsoft Word",
-        "Microsoft PowerPoint",
-    ] {
-        if let Some((name, after)) = segment.split_at_checked(prefix.len())
-            && name.as_bytes() == prefix.as_bytes()
-            && let Some(ver) = after.strip_ascii_prefix(" ")
-        {
-            return Some(Browser {
-                name: BrowserName::Sliced(name),
-                version: parse_version(ver.as_bytes()),
-            });
-        }
-    }
-    None
 }
 
 #[cfg(test)]

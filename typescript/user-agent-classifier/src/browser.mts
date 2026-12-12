@@ -43,3 +43,19 @@ export function setBrowserCandidateIfHigher(
 	}
 	return current;
 }
+
+export function parsePrefixedBrowser(
+	input: string,
+	prefixes: readonly string[],
+	parseVersion: (raw: string) => PatchVersion | undefined,
+): Browser | undefined {
+	for (const prefix of prefixes) {
+		if (input.startsWith(`${prefix} `)) {
+			return {
+				name: prefix,
+				version: parseVersion(input.slice(prefix.length + 1)) ?? null,
+			};
+		}
+	}
+	return undefined;
+}

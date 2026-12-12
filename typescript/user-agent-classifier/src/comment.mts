@@ -2,6 +2,7 @@ import {
 	type Browser,
 	type BrowserCandidate,
 	BrowserPrecedence,
+	parsePrefixedBrowser,
 	setBrowserCandidate,
 	setBrowserCandidateIfHigher,
 } from "./browser.mts";
@@ -110,21 +111,6 @@ export function parseComment(
 					}
 				}
 			}
-		} else if (
-			segment.startsWith("Microsoft Outlook ") ||
-			segment.startsWith("Microsoft Excel ") ||
-			segment.startsWith("Microsoft Word ") ||
-			segment.startsWith("Microsoft PowerPoint ")
-		) {
-			const spaceIdx = segment.indexOf(" ", 10);
-			browser = setBrowserCandidate(
-				browser,
-				{
-					name: segment.slice(0, spaceIdx),
-					version: parseVersion(segment.slice(spaceIdx + 1)) ?? null,
-				},
-				BrowserPrecedence.Specific,
-			);
 		} else if (segment.startsWith("MSOffice ")) {
 			browser = setBrowserCandidate(
 				browser,
@@ -176,11 +162,21 @@ export function parseComment(
 				);
 			}
 		} else {
-			const atBrowser = parseCommentAtBrowser(segment, parseVersion);
-			if (atBrowser !== undefined) {
+			const matched =
+				parsePrefixedBrowser(
+					segment,
+					[
+						"Microsoft Outlook",
+						"Microsoft Excel",
+						"Microsoft Word",
+						"Microsoft PowerPoint",
+					],
+					parseVersion,
+				) ?? parseCommentAtBrowser(segment, parseVersion);
+			if (matched !== undefined) {
 				browser = setBrowserCandidate(
 					browser,
-					atBrowser,
+					matched,
 					BrowserPrecedence.Specific,
 				);
 			} else {
