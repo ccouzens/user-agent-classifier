@@ -1,5 +1,8 @@
 use super::{
     Browser, BrowserName, Platform, PlatformName,
+    browser::{
+        BrowserCandidate, BrowserPrecedence, set_browser_candidate, set_browser_candidate_if_higher,
+    },
     parse::parse_version,
     ua_slice::{
         SplitAscii, SplitWhitespace, UaSlice, contains_ascii_whitespace, trim_ascii_whitespace,
@@ -14,8 +17,7 @@ pub(super) struct CommentInfo<S> {
     pub trident: Option<u16>,
     pub rv: Option<u16>,
     pub platform: Option<Platform>,
-    pub specific_browser: Option<Browser<S>>,
-    pub bot_browser: Option<Browser<S>>,
+    pub browser: Option<BrowserCandidate<S>>,
 }
 
 pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
@@ -34,10 +36,16 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
             b"wv" => info.is_webview = true,
             b"SteamChatURLLookup" => {
                 info.is_bot = true;
-                info.bot_browser = Some(Browser {
-                    name: BrowserName::Sliced(segment),
-                    version: None,
-                });
+                set_browser_candidate(
+                    &mut info.browser,
+                    BrowserCandidate::new(
+                        Browser {
+                            name: BrowserName::Sliced(segment),
+                            version: None,
+                        },
+                        BrowserPrecedence::Bot,
+                    ),
+                );
             }
             _ if segment.as_bytes().starts_with(b"Valve Steam ") => {
                 let name = segment
@@ -48,10 +56,16 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
                     .map_or(name, |(before_bracket, _)| {
                         trim_ascii_whitespace(before_bracket)
                     });
-                info.specific_browser = Some(Browser {
-                    name: BrowserName::Sliced(name),
-                    version: None,
-                });
+                set_browser_candidate(
+                    &mut info.browser,
+                    BrowserCandidate::new(
+                        Browser {
+                            name: BrowserName::Sliced(name),
+                            version: None,
+                        },
+                        BrowserPrecedence::Specific,
+                    ),
+                );
             }
             b"K" if matches!(
                 info.platform,
@@ -69,39 +83,64 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
             b"compatible" => {
                 if let Some(&next) = segments.peek() {
                     if let Some(ver) = next.strip_ascii_prefix("MSIE ") {
-                        info.specific_browser = Some(Browser {
-                            name: BrowserName::MSIE,
-                            version: parse_version(ver.as_bytes()),
-                        });
+                        set_browser_candidate(
+                            &mut info.browser,
+                            BrowserCandidate::new(
+                                Browser {
+                                    name: BrowserName::MSIE,
+                                    version: parse_version(ver.as_bytes()),
+                                },
+                                BrowserPrecedence::Specific,
+                            ),
+                        );
                     } else if next.as_bytes() == b"MSIE" {
-                        info.specific_browser = Some(Browser {
-                            name: BrowserName::MSIE,
-                            version: None,
-                        });
+                        set_browser_candidate(
+                            &mut info.browser,
+                            BrowserCandidate::new(
+                                Browser {
+                                    name: BrowserName::MSIE,
+                                    version: None,
+                                },
+                                BrowserPrecedence::Specific,
+                            ),
+                        );
                     } else if next.as_bytes() == b"ms-office" {
                     } else {
                         info.is_bot = true;
                         if let Some(browser) = parse_comment_browser(next)
                             && browser.name.as_bytes() != b"Mozilla"
                         {
-                            info.bot_browser = Some(browser);
+                            set_browser_candidate(
+                                &mut info.browser,
+                                BrowserCandidate::new(browser, BrowserPrecedence::Bot),
+                            );
                         }
                     }
                 }
             }
             _ if let Some(ver) = segment.strip_ascii_prefix("Microsoft Outlook ") => {
-                info.specific_browser = Some(Browser {
-                    name: BrowserName::MicrosoftOutlook,
-                    version: parse_version(ver.as_bytes()),
-                });
+                set_browser_candidate(
+                    &mut info.browser,
+                    BrowserCandidate::new(
+                        Browser {
+                            name: BrowserName::MicrosoftOutlook,
+                            version: parse_version(ver.as_bytes()),
+                        },
+                        BrowserPrecedence::Specific,
+                    ),
+                );
             }
             _ if let Some(ver) = segment.strip_ascii_prefix("MSOffice ") => {
-                if info.specific_browser.is_none() {
-                    info.specific_browser = Some(Browser {
-                        name: BrowserName::MSOffice,
-                        version: parse_version(ver.as_bytes()),
-                    });
-                }
+                set_browser_candidate_if_higher(
+                    &mut info.browser,
+                    BrowserCandidate::new(
+                        Browser {
+                            name: BrowserName::MSOffice,
+                            version: parse_version(ver.as_bytes()),
+                        },
+                        BrowserPrecedence::Specific,
+                    ),
+                );
             }
             _ if let Some(ver) = segment.strip_ascii_prefix("Trident/") => {
                 if let Some((major, _, _)) = parse_version(ver.as_bytes()) {
@@ -117,27 +156,39 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
                 || segment.as_bytes().starts_with(b"+https://") =>
             {
                 info.is_bot = true;
-                if info.bot_browser.is_none()
-                    && let Some(first) = first_segment
+                if let Some(first) = first_segment
                     && !first.as_bytes().starts_with(b"+http://")
                     && !first.as_bytes().starts_with(b"+https://")
                     && !first.as_bytes().starts_with(b"http://")
                     && !first.as_bytes().starts_with(b"https://")
+                    && let Some(browser) = parse_comment_browser(first)
                 {
-                    info.bot_browser = parse_comment_browser(first);
+                    set_browser_candidate_if_higher(
+                        &mut info.browser,
+                        BrowserCandidate::new(browser, BrowserPrecedence::Bot),
+                    );
                 }
             }
             _ if let Some(via) = segment.strip_ascii_prefix("via ") => {
                 info.is_bot = true;
                 if let Some(name) = SplitWhitespace::new(via).last() {
-                    info.bot_browser = Some(Browser {
-                        name: BrowserName::Sliced(name),
-                        version: None,
-                    });
+                    set_browser_candidate(
+                        &mut info.browser,
+                        BrowserCandidate::new(
+                            Browser {
+                                name: BrowserName::Sliced(name),
+                                version: None,
+                            },
+                            BrowserPrecedence::Bot,
+                        ),
+                    );
                 }
             }
             _ if let Some(browser) = parse_comment_at_browser(segment) => {
-                info.specific_browser = Some(browser);
+                set_browser_candidate(
+                    &mut info.browser,
+                    BrowserCandidate::new(browser, BrowserPrecedence::Specific),
+                );
             }
             _ => {
                 if let Some(platform) = Platform::parse_segment(segment, info.platform) {
@@ -202,10 +253,13 @@ mod tests {
             parse_comment("compatible; Googlebot/2.1; +http://www.google.com/bot.html"),
             CommentInfo {
                 is_bot: true,
-                bot_browser: Some(Browser {
-                    name: BrowserName::Sliced("Googlebot"),
-                    version: Some((2, 1, 0)),
-                }),
+                browser: Some(BrowserCandidate::new(
+                    Browser {
+                        name: BrowserName::Sliced("Googlebot"),
+                        version: Some((2, 1, 0)),
+                    },
+                    BrowserPrecedence::Bot,
+                )),
                 ..Default::default()
             }
         );
@@ -223,10 +277,13 @@ mod tests {
                     name: PlatformName::Windows,
                     version: None,
                 }),
-                specific_browser: Some(Browser {
-                    name: BrowserName::MicrosoftOutlook,
-                    version: Some((16, 0, 4266)),
-                }),
+                browser: Some(BrowserCandidate::new(
+                    Browser {
+                        name: BrowserName::MicrosoftOutlook,
+                        version: Some((16, 0, 4266)),
+                    },
+                    BrowserPrecedence::Specific,
+                )),
                 ..Default::default()
             }
         );
@@ -242,10 +299,13 @@ mod tests {
                     name: PlatformName::Macintosh,
                     version: None,
                 }),
-                bot_browser: Some(Browser {
-                    name: BrowserName::Sliced("ExampleProxy"),
-                    version: None,
-                }),
+                browser: Some(BrowserCandidate::new(
+                    Browser {
+                        name: BrowserName::Sliced("ExampleProxy"),
+                        version: None,
+                    },
+                    BrowserPrecedence::Bot,
+                )),
                 ..Default::default()
             }
         );
@@ -261,10 +321,13 @@ mod tests {
                     name: PlatformName::IPhone,
                     version: Some((18, 0, 0)),
                 }),
-                specific_browser: Some(Browser {
-                    name: BrowserName::Sliced("MyApp"),
-                    version: Some((1, 2, 3)),
-                }),
+                browser: Some(BrowserCandidate::new(
+                    Browser {
+                        name: BrowserName::Sliced("MyApp"),
+                        version: Some((1, 2, 3)),
+                    },
+                    BrowserPrecedence::Specific,
+                )),
                 ..Default::default()
             }
         );
@@ -281,10 +344,13 @@ mod tests {
                     name: PlatformName::Windows,
                     version: None,
                 }),
-                bot_browser: Some(Browser {
-                    name: BrowserName::Sliced("Windows"),
-                    version: None,
-                }),
+                browser: Some(BrowserCandidate::new(
+                    Browser {
+                        name: BrowserName::Sliced("Windows"),
+                        version: None,
+                    },
+                    BrowserPrecedence::Bot,
+                )),
                 ..Default::default()
             }
         );

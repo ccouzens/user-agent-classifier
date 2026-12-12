@@ -1,4 +1,10 @@
-import type { Browser } from "./browser.mts";
+import {
+	type Browser,
+	type BrowserCandidate,
+	BrowserPrecedence,
+	setBrowserCandidate,
+	setBrowserCandidateIfHigher,
+} from "./browser.mts";
 import type { Classification } from "./classification.mts";
 import { parseComment } from "./comment.mts";
 import type { Engine, PatchVersion } from "./engine.mts";
@@ -29,8 +35,7 @@ export function parse(ua: string): Classification {
 	let version: PatchVersion | undefined;
 	let hasSafari = false;
 	let hasAppleWebKit = false;
-	let specificBrowser: Browser | undefined;
-	let botBrowser: Browser | undefined;
+	let browserCandidate: BrowserCandidate | undefined;
 	let sawFacebookexternalhit = false;
 	let sawFacebot = false;
 	let sawTwitterbot = false;
@@ -58,11 +63,11 @@ export function parse(ua: string): Classification {
 				) {
 					platform = info.platform;
 				}
-				if (info.specific_browser !== undefined) {
-					specificBrowser = info.specific_browser;
-				}
-				if (info.bot_browser !== undefined) {
-					botBrowser = info.bot_browser;
+				if (info.browser !== undefined) {
+					browserCandidate = setBrowserCandidate(
+						browserCandidate,
+						info.browser,
+					);
 				}
 				break;
 			}
@@ -118,7 +123,10 @@ export function parse(ua: string): Classification {
 									parsed !== null && parsed[0] <= 18 ? parsed[0] : undefined;
 								break;
 							case "GoogleMessages":
-								botBrowser = browser;
+								browserCandidate = setBrowserCandidate(browserCandidate, {
+									browser,
+									precedence: BrowserPrecedence.Bot,
+								});
 								break;
 							case "facebookexternalhit":
 								sawFacebookexternalhit = true;
@@ -133,10 +141,13 @@ export function parse(ua: string): Classification {
 						if (
 							!(
 								name === "OculusBrowser" &&
-								specificBrowser?.name === "PicoBrowser"
+								browserCandidate?.browser.name === "PicoBrowser"
 							)
 						) {
-							specificBrowser = browser;
+							browserCandidate = setBrowserCandidate(browserCandidate, {
+								browser,
+								precedence: BrowserPrecedence.Specific,
+							});
 						}
 						break;
 					}
@@ -161,10 +172,13 @@ export function parse(ua: string): Classification {
 				}
 				if (isFacebook) {
 					sawWv = true;
-					specificBrowser = {
-						name: "Facebook",
-						version: fbVersion ?? null,
-					};
+					browserCandidate = setBrowserCandidate(browserCandidate, {
+						browser: {
+							name: "Facebook",
+							version: fbVersion ?? null,
+						},
+						precedence: BrowserPrecedence.Specific,
+					});
 				} else if (!content.includes(";")) {
 					const pair = splitOnce(content, "/");
 					if (pair !== undefined) {
@@ -174,12 +188,18 @@ export function parse(ua: string): Classification {
 							if (isBotName(name)) {
 								isBot = true;
 							}
-							specificBrowser = { name, version: ver };
+							browserCandidate = setBrowserCandidate(browserCandidate, {
+								browser: { name, version: ver },
+								precedence: BrowserPrecedence.Specific,
+							});
 						} else if (
 							name.length > 0 &&
 							(val === "Android" || val === "iOS")
 						) {
-							specificBrowser = { name, version: null };
+							browserCandidate = setBrowserCandidate(browserCandidate, {
+								browser: { name, version: null },
+								precedence: BrowserPrecedence.Specific,
+							});
 						}
 					}
 				}
@@ -204,12 +224,18 @@ export function parse(ua: string): Classification {
 						isBot = true;
 						const next = tokens.next();
 						if (next?.kind === "name_sep_number") {
-							botBrowser = {
-								name: next.name,
-								version: parseVersion(next.number) ?? null,
-							};
+							browserCandidate = setBrowserCandidate(browserCandidate, {
+								browser: {
+									name: next.name,
+									version: parseVersion(next.number) ?? null,
+								},
+								precedence: BrowserPrecedence.Bot,
+							});
 						} else if (next?.kind === "other") {
-							botBrowser = { name: next.value, version: null };
+							browserCandidate = setBrowserCandidate(browserCandidate, {
+								browser: { name: next.value, version: null },
+								precedence: BrowserPrecedence.Bot,
+							});
 						}
 						break;
 					}
@@ -217,16 +243,19 @@ export function parse(ua: string): Classification {
 						if (word === "Facebot") {
 							sawFacebot = true;
 						} else if (word.startsWith("BytedanceWebview/")) {
-							specificBrowser = { name: "BytedanceWebview", version: null };
+							browserCandidate = setBrowserCandidate(browserCandidate, {
+								browser: { name: "BytedanceWebview", version: null },
+								precedence: BrowserPrecedence.Specific,
+							});
 						}
-						if (
-							specificBrowser === undefined &&
-							isAsciiAlnumDashUnderscore(word)
-						) {
+						if (isAsciiAlnumDashUnderscore(word)) {
 							if (isBotName(word)) {
 								isBot = true;
 							}
-							specificBrowser = { name: word, version: null };
+							browserCandidate = setBrowserCandidateIfHigher(browserCandidate, {
+								browser: { name: word, version: null },
+								precedence: BrowserPrecedence.Fallback,
+							});
 						}
 						break;
 					}
@@ -238,20 +267,19 @@ export function parse(ua: string): Classification {
 
 	// Apple's iMessage / LinkPresentation sends a composite UA masquerading as
 	// Facebook and Twitter crawlers so sites serve Open Graph metadata.
-	let browser: Browser | null =
-		botBrowser === undefined &&
-		sawFacebookexternalhit &&
-		sawFacebot &&
-		sawTwitterbot
-			? { name: "LinkPresentation", version: null }
-			: (botBrowser ?? null);
+	if (sawFacebookexternalhit && sawFacebot && sawTwitterbot) {
+		browserCandidate = setBrowserCandidateIfHigher(browserCandidate, {
+			browser: { name: "LinkPresentation", version: null },
+			precedence: BrowserPrecedence.Bot,
+		});
+	}
 
 	const isApplePlatform =
 		platform?.name === "iPhone" ||
 		platform?.name === "iPad" ||
 		platform?.name === "Macintosh";
 
-	browser ??= specificBrowser ?? null;
+	let browser: Browser | null = browserCandidate?.browser ?? null;
 	if (browser === null && firefox !== undefined) {
 		browser = { name: "Firefox", version: firefox };
 	}

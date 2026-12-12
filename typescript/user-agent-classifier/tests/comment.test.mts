@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import { BrowserPrecedence } from "../src/browser.mts";
 import { parseComment } from "../src/comment.mts";
 import { parseLeadingU16, parseVersion } from "../src/parse.mts";
 
@@ -21,8 +22,7 @@ test("android webview comment", () => {
 			trident: undefined,
 			rv: undefined,
 			platform: { name: "Android", version: [11, 0, 0] },
-			specific_browser: undefined,
-			bot_browser: undefined,
+			browser: undefined,
 		},
 	);
 });
@@ -40,8 +40,10 @@ test("compatible bot comment", () => {
 			trident: undefined,
 			rv: undefined,
 			platform: undefined,
-			specific_browser: undefined,
-			bot_browser: { name: "Googlebot", version: [2, 1, 0] },
+			browser: {
+				browser: { name: "Googlebot", version: [2, 1, 0] },
+				precedence: BrowserPrecedence.Bot,
+			},
 		},
 	);
 });
@@ -59,11 +61,13 @@ test("ie outlook comment", () => {
 			trident: 7,
 			rv: undefined,
 			platform: { name: "Windows", version: null },
-			specific_browser: {
-				name: "Microsoft Outlook",
-				version: [16, 0, 4266],
+			browser: {
+				browser: {
+					name: "Microsoft Outlook",
+					version: [16, 0, 4266],
+				},
+				precedence: BrowserPrecedence.Specific,
 			},
-			bot_browser: undefined,
 		},
 	);
 });
@@ -81,8 +85,10 @@ test("via proxy comment", () => {
 			trident: undefined,
 			rv: undefined,
 			platform: { name: "Macintosh", version: null },
-			specific_browser: undefined,
-			bot_browser: { name: "ExampleProxy", version: null },
+			browser: {
+				browser: { name: "ExampleProxy", version: null },
+				precedence: BrowserPrecedence.Bot,
+			},
 		},
 	);
 });
@@ -100,8 +106,10 @@ test("comment at browser", () => {
 			trident: undefined,
 			rv: undefined,
 			platform: { name: "iPhone", version: [18, 0, 0] },
-			specific_browser: { name: "MyApp", version: [1, 2, 3] },
-			bot_browser: undefined,
+			browser: {
+				browser: { name: "MyApp", version: [1, 2, 3] },
+				precedence: BrowserPrecedence.Specific,
+			},
 		},
 	);
 });
@@ -116,8 +124,10 @@ test("compatible does not swallow next segment", () => {
 			trident: 7,
 			rv: undefined,
 			platform: { name: "Windows", version: null },
-			specific_browser: undefined,
-			bot_browser: { name: "Windows", version: null },
+			browser: {
+				browser: { name: "Windows", version: null },
+				precedence: BrowserPrecedence.Bot,
+			},
 		},
 	);
 });
