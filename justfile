@@ -47,9 +47,9 @@ build-ts: build-wasm-pkg
 
 build-wasm-pkg:
     mkdir -p typescript/user-agent-classifier-wasm/dist typescript/user-agent-classifier-wasm-ascii/dist
-    cargo build -p wasm-pkg --target wasm32-unknown-unknown --release
+    RUSTFLAGS="-C link-arg=-zstack-size=512" cargo build -p wasm-pkg --target wasm32-unknown-unknown --release
     cp target/wasm32-unknown-unknown/release/wasm_pkg.wasm typescript/user-agent-classifier-wasm/dist/wasm_pkg.wasm
-    cargo build -p wasm-pkg --target wasm32-unknown-unknown --release --features ascii
+    RUSTFLAGS="-C link-arg=-zstack-size=512" cargo build -p wasm-pkg --target wasm32-unknown-unknown --release --features ascii
     cp target/wasm32-unknown-unknown/release/wasm_pkg.wasm typescript/user-agent-classifier-wasm-ascii/dist/wasm_pkg.wasm
 
 build-wasm:
