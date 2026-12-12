@@ -11,30 +11,17 @@ import {
 	init as initWasm,
 	parse as parseWasm,
 } from "user-agent-classifier-wasm";
-import {
-	init as initWasmAscii,
-	parse as parseWasmAscii,
-} from "user-agent-classifier-wasm-ascii";
 import cases from "../../parsed_user_agent_test_cases.json" with {
 	type: "json",
 };
 
 const corpus: readonly string[] = cases.map((c) => c.user_agent);
 
-await Promise.all([
-	initWasm(
-		await readFile(
-			new URL(import.meta.resolve("user-agent-classifier-wasm/wasm_pkg.wasm")),
-		),
+await initWasm(
+	await readFile(
+		new URL(import.meta.resolve("user-agent-classifier-wasm/wasm_pkg.wasm")),
 	),
-	initWasmAscii(
-		await readFile(
-			new URL(
-				import.meta.resolve("user-agent-classifier-wasm-ascii/wasm_pkg.wasm"),
-			),
-		),
-	),
-]);
+);
 
 const deviceDetector = new DeviceDetector();
 
@@ -47,12 +34,6 @@ bench(`user-agent-classifier (${corpus.length} UAs)`, () => {
 bench(`user-agent-classifier-wasm (${corpus.length} UAs)`, () => {
 	for (const ua of corpus) {
 		do_not_optimize(parseWasm(ua));
-	}
-});
-
-bench(`user-agent-classifier-wasm-ascii (${corpus.length} UAs)`, () => {
-	for (const ua of corpus) {
-		do_not_optimize(parseWasmAscii(ua));
 	}
 });
 

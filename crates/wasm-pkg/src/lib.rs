@@ -55,8 +55,7 @@ pub extern "C" fn input_ptr() -> *mut u8 {
 
 /// # Safety
 ///
-/// `len` must be `<= 64_998`, and when the `ascii` feature is disabled,
-/// `INPUT_BUF[..len]` must contain valid UTF-8 bytes.
+/// `len` must be `<= 64_998`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn parse(len: usize) -> *const u8 {
     let clamped_len = len.min(MAX_INPUT_LEN);
@@ -64,19 +63,13 @@ pub unsafe extern "C" fn parse(len: usize) -> *const u8 {
     let input = unsafe { &(&*INPUT_BUF.0.get())[..clamped_len] };
     let input_base = input.as_ptr() as usize;
 
-    #[cfg(feature = "ascii")]
-    {
-        let parsed = user_agent_classifier::parse(input);
-        encode_output(&parsed, input_base)
-    }
-
-    #[cfg(not(feature = "ascii"))]
-    {
-        // SAFETY: Caller (our JS harness via TextEncoder.encodeInto) guarantees valid UTF-8.
-        let s = unsafe { core::str::from_utf8_unchecked(input) };
-        let parsed = user_agent_classifier::parse(s);
-        encode_output(&parsed, input_base)
-    }
+    // Parse `&[u8]` directly even though the JS wrapper passes UTF-8 bytes from `TextEncoder`:
+    // every delimiter, whitespace, and digit check in `user_agent_classifier` is ASCII (`<= 0x7F`),
+    // and ASCII bytes never appear inside multi-byte UTF-8 sequences (`0x80..=0xFF`).
+    // Thus byte-level splitting always lands on valid UTF-8 boundaries and produces identical
+    // results to `&str` without redundant UTF-8 boundary checks.
+    let parsed = user_agent_classifier::parse(input);
+    encode_output(&parsed, input_base)
 }
 
 fn encode_output<S: UaSlice>(parsed: &Classification<S>, input_base: usize) -> *const u8 {

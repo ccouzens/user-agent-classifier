@@ -9,8 +9,7 @@
 		"ua-parser-js": "^2.0.0",
 		"ua-parser-js-v1": "npm:ua-parser-js@^1.0.41",
 		"user-agent-classifier": "workspace:*",
-		"user-agent-classifier-wasm": "workspace:*",
-		"user-agent-classifier-wasm-ascii": "workspace:*"
+		"user-agent-classifier-wasm": "workspace:*"
 	},
 	"devDependencies": {
 		"@types/node": "^24.0.0"

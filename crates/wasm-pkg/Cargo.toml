@@ -10,6 +10,3 @@ crate-type = ["cdylib"]
 
 [dependencies]
 user-agent-classifier = { path = "../user-agent-classifier", default-features = false }
-
-[features]
-ascii = []

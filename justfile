@@ -43,14 +43,11 @@ test-ts: build-wasm-pkg
 build-ts: build-wasm-pkg
     tsc -p typescript/user-agent-classifier/tsconfig.json
     tsc -p typescript/user-agent-classifier-wasm/tsconfig.json
-    tsc -p typescript/user-agent-classifier-wasm-ascii/tsconfig.json
 
 build-wasm-pkg:
-    mkdir -p typescript/user-agent-classifier-wasm/dist typescript/user-agent-classifier-wasm-ascii/dist
+    mkdir -p typescript/user-agent-classifier-wasm/dist
     RUSTFLAGS="-C link-arg=-zstack-size=512" cargo build -p wasm-pkg --target wasm32-unknown-unknown --release
     cp target/wasm32-unknown-unknown/release/wasm_pkg.wasm typescript/user-agent-classifier-wasm/dist/wasm_pkg.wasm
-    RUSTFLAGS="-C link-arg=-zstack-size=512" cargo build -p wasm-pkg --target wasm32-unknown-unknown --release --features ascii
-    cp target/wasm32-unknown-unknown/release/wasm_pkg.wasm typescript/user-agent-classifier-wasm-ascii/dist/wasm_pkg.wasm
 
 build-wasm:
     cargo build -p wasm-site --target wasm32-unknown-unknown --release
@@ -104,7 +101,7 @@ check-no-std:
     cargo check -p user-agent-classifier
 
 [parallel]
-check-ts: check-ts-src check-ts-tests check-ts-wasm-src check-ts-wasm-tests check-ts-wasm-ascii-src check-ts-wasm-ascii-tests check-ts-benchmarks check-ts-site check-ts-site-worker
+check-ts: check-ts-src check-ts-tests check-ts-wasm-src check-ts-wasm-tests check-ts-benchmarks check-ts-site check-ts-site-worker
 
 [working-directory('typescript/user-agent-classifier')]
 check-ts-src:
@@ -120,14 +117,6 @@ check-ts-wasm-src:
 
 [working-directory('typescript/user-agent-classifier-wasm')]
 check-ts-wasm-tests:
-    tsc -p tsconfig.test.json
-
-[working-directory('typescript/user-agent-classifier-wasm-ascii')]
-check-ts-wasm-ascii-src:
-    tsc --noEmit
-
-[working-directory('typescript/user-agent-classifier-wasm-ascii')]
-check-ts-wasm-ascii-tests:
     tsc -p tsconfig.test.json
 
 [working-directory('typescript/benchmarks')]
