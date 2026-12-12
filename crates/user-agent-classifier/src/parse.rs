@@ -136,13 +136,6 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                                 b"Edge" => {
                                     if let Some(version) =
                                         parsed.filter(|&(major, _, _)| major <= 18)
-                                        && matches!(
-                                            explicit_engine,
-                                            None | Some(Engine {
-                                                name: EngineName::EdgeHTML,
-                                                ..
-                                            })
-                                        )
                                     {
                                         explicit_engine = Some(Engine {
                                             name: EngineName::EdgeHTML,

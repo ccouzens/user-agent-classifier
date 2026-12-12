@@ -131,12 +131,7 @@ export function parse(ua: string): Classification {
 								explicitEngine = { name: "servo", version: parsed };
 								break;
 							case "Edge":
-								if (
-									parsed !== null &&
-									parsed[0] <= 18 &&
-									(explicitEngine === undefined ||
-										explicitEngine.name === "edgehtml")
-								) {
+								if (parsed !== null && parsed[0] <= 18) {
 									explicitEngine = { name: "edgehtml", version: parsed };
 								}
 								break;
