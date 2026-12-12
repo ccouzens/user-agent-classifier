@@ -1,32 +1,38 @@
 export type PatchVersion = readonly [number, number, number];
 
-export type PlatformName =
-	| "Android"
-	| "CrOS"
-	| "iPad"
-	| "iPhone"
-	| "Linux"
-	| "Macintosh"
-	| "Windows"
-	| "PlayStation4"
-	| "PlayStation5"
-	| "XboxOne"
-	| "Tizen"
-	| "WebOS";
+const PLATFORM_NAMES = [
+	"Android",
+	"CrOS",
+	"iPad",
+	"iPhone",
+	"Linux",
+	"Macintosh",
+	"PlayStation4",
+	"PlayStation5",
+	"Tizen",
+	"WebOS",
+	"Windows",
+	"XboxOne",
+] as const;
+
+export type PlatformName = (typeof PLATFORM_NAMES)[number];
 
 export interface Platform {
 	readonly name: PlatformName;
 	readonly version: PatchVersion | null;
 }
 
-export type EngineName =
-	| "blink"
-	| "gecko"
-	| "webkit"
-	| "ladybird"
-	| "servo"
-	| "trident"
-	| "edgehtml";
+const ENGINE_NAMES = [
+	"blink",
+	"edgehtml",
+	"gecko",
+	"ladybird",
+	"servo",
+	"trident",
+	"webkit",
+] as const;
+
+export type EngineName = (typeof ENGINE_NAMES)[number];
 
 export interface Engine {
 	readonly name: EngineName;
@@ -52,31 +58,6 @@ interface WasmExports {
 	input_ptr(): number;
 	parse(len: number): number;
 }
-
-const PLATFORM_NAMES: readonly PlatformName[] = [
-	"Android",
-	"CrOS",
-	"iPad",
-	"iPhone",
-	"Linux",
-	"Macintosh",
-	"PlayStation4",
-	"PlayStation5",
-	"Tizen",
-	"WebOS",
-	"Windows",
-	"XboxOne",
-];
-
-const ENGINE_NAMES: readonly EngineName[] = [
-	"blink",
-	"edgehtml",
-	"gecko",
-	"ladybird",
-	"servo",
-	"trident",
-	"webkit",
-];
 
 const STATIC_BROWSERS = [
 	"MSIE",
