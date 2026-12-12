@@ -19,6 +19,18 @@ import { Tokenizer } from "./tokenizer.mts";
  * high-cardinality metric label without an allowlist or cap.
  */
 export function parse(ua: string): Classification {
+	const officeBrowser = parseMicrosoftOfficeUa(ua);
+	if (officeBrowser !== undefined) {
+		return {
+			is_mobile: false,
+			is_webview: false,
+			is_bot: false,
+			platform: null,
+			engine: null,
+			browser: officeBrowser,
+		};
+	}
+
 	let platform: Platform | null = null;
 	let isMobile = false;
 	let isBot = false;
@@ -83,6 +95,7 @@ export function parse(ua: string): Classification {
 					case "CFNetwork":
 					case "Darwin":
 					case "WebView":
+					case "denylistedbackend":
 						break;
 					case "Gecko":
 						hasGecko = true;
@@ -367,6 +380,25 @@ export function parse(ua: string): Classification {
 		engine,
 		browser,
 	};
+}
+
+function parseMicrosoftOfficeUa(ua: string): Browser | undefined {
+	if (ua === "Microsoft Office Protocol Discovery") {
+		return { name: ua, version: null };
+	}
+	for (const prefix of [
+		"Microsoft Office Outlook",
+		"Microsoft Office PowerPoint",
+		"Microsoft Office Word",
+	]) {
+		if (ua.startsWith(`${prefix} `)) {
+			return {
+				name: prefix,
+				version: parseVersion(ua.slice(prefix.length + 1)) ?? null,
+			};
+		}
+	}
+	return undefined;
 }
 
 const BOT_SUFFIXES = [

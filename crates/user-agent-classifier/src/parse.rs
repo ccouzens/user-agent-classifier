@@ -35,6 +35,17 @@ assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some((BrowserName::Slice
 ```
 */
 pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
+    if let Some(browser) = parse_microsoft_office_ua(ua) {
+        return Classification {
+            is_mobile: false,
+            is_webview: false,
+            is_bot: false,
+            platform: None,
+            engine: None,
+            browser: Some(browser),
+        };
+    }
+
     let mut platform: Option<Platform> = None;
     let mut is_mobile = false;
     let mut is_bot = false;
@@ -91,7 +102,7 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
             }
             UaToken::NameSepNumber { name, number } => match name.as_bytes() {
                 b"Mozilla" | b"FBNV" | b"NW" | b"NV" | b"Electron" | b"CFNetwork" | b"Darwin"
-                | b"WebView" => {}
+                | b"WebView" | b"denylistedbackend" => {}
                 b"Gecko" => has_gecko = true,
                 b"AppleWebKit" => has_apple_webkit = true,
                 b"Mobile" => is_mobile = true,
@@ -398,6 +409,31 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
         engine,
         browser,
     }
+}
+
+fn parse_microsoft_office_ua<S: UaSlice>(ua: S) -> Option<Browser<S>> {
+    if ua.as_bytes() == b"Microsoft Office Protocol Discovery" {
+        return Some(Browser {
+            name: BrowserName::Sliced(ua),
+            version: None,
+        });
+    }
+    for prefix in [
+        "Microsoft Office Outlook",
+        "Microsoft Office PowerPoint",
+        "Microsoft Office Word",
+    ] {
+        if let Some((name, after)) = ua.split_at_checked(prefix.len())
+            && name.as_bytes() == prefix.as_bytes()
+            && let Some(ver) = after.strip_ascii_prefix(" ")
+        {
+            return Some(Browser {
+                name: BrowserName::Sliced(name),
+                version: parse_version(ver.as_bytes()),
+            });
+        }
+    }
+    None
 }
 
 fn is_bot_name(name: &[u8]) -> bool {

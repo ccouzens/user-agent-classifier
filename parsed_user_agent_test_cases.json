@@ -1389,5 +1389,80 @@
 		"platform": null,
 		"engine": null,
 		"browser": "Google-Apps-Script"
+	},
+	{
+		"user_agent": "Microsoft Office Outlook 2014",
+		"platform": null,
+		"engine": null,
+		"browser": "Microsoft Office Outlook",
+		"browser_version": [2014, 0, 0]
+	},
+	{
+		"user_agent": "Microsoft Office/16.0 (Windows NT 10.0; Microsoft Excel 16.0.20527; Pro)",
+		"platform": "Windows",
+		"engine": null,
+		"browser": "Microsoft Excel",
+		"browser_version": [16, 0, 20527]
+	},
+	{
+		"user_agent": "Microsoft Office/16.0 (Microsoft Outlook 16.0.14326; Pro), Mozilla/4.0 (compatible; ms-office; MSOffice rmj)",
+		"platform": null,
+		"engine": null,
+		"browser": "Microsoft Outlook",
+		"browser_version": [16, 0, 14326]
+	},
+	{
+		"user_agent": "Microsoft Office PowerPoint 2014",
+		"platform": null,
+		"engine": null,
+		"browser": "Microsoft Office PowerPoint",
+		"browser_version": [2014, 0, 0]
+	},
+	{
+		"user_agent": "Microsoft Office Word 2014",
+		"platform": null,
+		"engine": null,
+		"browser": "Microsoft Office Word",
+		"browser_version": [2014, 0, 0]
+	},
+	{
+		"user_agent": "Microsoft Office/16.0 (Windows NT 10.0; Microsoft Word 16.0.20527; Pro)",
+		"platform": "Windows",
+		"engine": null,
+		"browser": "Microsoft Word",
+		"browser_version": [16, 0, 20527]
+	},
+	{
+		"user_agent": "Microsoft Office Protocol Discovery",
+		"platform": null,
+		"engine": null,
+		"browser": "Microsoft Office Protocol Discovery"
+	},
+	{
+		"user_agent": "Microsoft Office/16.0 (Windows NT 10.0; Microsoft Outlook 16.0.14228; Pro)",
+		"platform": "Windows",
+		"engine": null,
+		"browser": "Microsoft Outlook",
+		"browser_version": [16, 0, 14228]
+	},
+	{
+		"user_agent": "Microsoft Office/16.0 (Windows NT 10.0; Microsoft PowerPoint 16.0.20326; Pro)",
+		"platform": "Windows",
+		"engine": null,
+		"browser": "Microsoft PowerPoint",
+		"browser_version": [16, 0, 20326]
+	},
+	{
+		"user_agent": "LibreOffice 25.2.7.2 denylistedbackend/8.14.1 Schannel",
+		"platform": null,
+		"engine": null,
+		"browser": "LibreOffice",
+		"browser_version": [25, 2, 7]
+	},
+	{
+		"user_agent": "LibreOffice",
+		"platform": null,
+		"engine": null,
+		"browser": "LibreOffice"
 	}
 ]
