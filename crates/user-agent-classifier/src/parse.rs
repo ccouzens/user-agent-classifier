@@ -128,18 +128,10 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                                     });
                                 }
                                 b"Servo" => {
-                                    if !matches!(
-                                        explicit_engine,
-                                        Some(Engine {
-                                            name: EngineName::Ladybird,
-                                            ..
-                                        })
-                                    ) {
-                                        explicit_engine = Some(Engine {
-                                            name: EngineName::Servo,
-                                            version: parsed,
-                                        });
-                                    }
+                                    explicit_engine = Some(Engine {
+                                        name: EngineName::Servo,
+                                        version: parsed,
+                                    });
                                 }
                                 b"Edge" => {
                                     if let Some(version) =

@@ -128,9 +128,7 @@ export function parse(ua: string): Classification {
 								explicitEngine = { name: "ladybird", version: parsed };
 								break;
 							case "Servo":
-								if (explicitEngine?.name !== "ladybird") {
-									explicitEngine = { name: "servo", version: parsed };
-								}
+								explicitEngine = { name: "servo", version: parsed };
 								break;
 							case "Edge":
 								if (
