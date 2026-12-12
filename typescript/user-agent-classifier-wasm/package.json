@@ -11,6 +11,9 @@
 			"default": "./dist/index.mjs"
 		}
 	},
+	"files": [
+		"dist"
+	],
 	"devDependencies": {
 		"@types/node": "^26.6.6"
 	}
