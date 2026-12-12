@@ -94,6 +94,15 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                 b"Mobile" => is_mobile = true,
                 b"Version" => version = parse_version(number.as_bytes()),
                 b"Safari" => safari_name = Some(name),
+                b"Client"
+                    if specific_browser
+                        .as_ref()
+                        .is_some_and(|b| b.name.as_bytes() == b"Valve/Steam HTTP Client") =>
+                {
+                    if let Some(browser) = &mut specific_browser {
+                        browser.version = parse_version(number.as_bytes());
+                    }
+                }
                 _ => {
                     let parsed = parse_version(number.as_bytes());
                     let browser = Browser {
@@ -178,32 +187,28 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
             UaToken::Other(word) => match word.as_bytes() {
                 b"Mobile" => is_mobile = true,
                 b"Valve/Steam" => {
-                    let mut lookahead = tokens.clone();
-                    if matches!(lookahead.next(), Some(UaToken::Other(w)) if w.as_bytes() == b"HTTP")
-                        && let Some(UaToken::NameSepNumber { name, number }) = lookahead.next()
-                        && name.as_bytes() == b"Client"
-                        && let Some((full_name, _)) = tokens
-                            .rest_from_current()
-                            .split_at_checked("Valve/Steam HTTP Client".len())
+                    if let Some((full_name, after)) = tokens
+                        .rest_from_current()
+                        .split_at_checked("Valve/Steam HTTP Client".len())
                         && full_name.as_bytes() == b"Valve/Steam HTTP Client"
+                        && after.as_bytes().first().is_some_and(|&b| b == b' ')
                     {
-                        tokens = lookahead;
                         specific_browser = Some(Browser {
                             name: BrowserName::Sliced(full_name),
-                            version: parse_version(number.as_bytes()),
+                            version: None,
                         });
                     }
                 }
                 b"Valve" => {
-                    let mut lookahead = tokens.clone();
-                    if matches!(lookahead.next(), Some(UaToken::Other(w)) if w.as_bytes() == b"Steam")
-                        && matches!(lookahead.next(), Some(UaToken::Other(w)) if w.as_bytes() == b"Client")
-                        && let Some((full_name, _)) = tokens
-                            .rest_from_current()
-                            .split_at_checked("Valve Steam Client".len())
+                    if let Some((full_name, after)) = tokens
+                        .rest_from_current()
+                        .split_at_checked("Valve Steam Client".len())
                         && full_name.as_bytes() == b"Valve Steam Client"
+                        && after
+                            .as_bytes()
+                            .first()
+                            .is_none_or(|&b| matches!(b, b' ' | b'\t' | b';' | b'(' | b'['))
                     {
-                        tokens = lookahead;
                         specific_browser = Some(Browser {
                             name: BrowserName::Sliced(full_name),
                             version: None,

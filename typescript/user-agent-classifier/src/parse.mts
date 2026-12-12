@@ -35,7 +35,7 @@ export function parse(ua: string): Classification {
 	let sawFacebot = false;
 	let sawTwitterbot = false;
 
-	let tokens = new Tokenizer(ua);
+	const tokens = new Tokenizer(ua);
 	for (let token = tokens.next(); token !== undefined; token = tokens.next()) {
 		switch (token.kind) {
 			case "round_brackets": {
@@ -100,6 +100,16 @@ export function parse(ua: string): Classification {
 						firefox = parseVersion(number);
 						break;
 					default: {
+						if (
+							name === "Client" &&
+							specificBrowser?.name === "Valve/Steam HTTP Client"
+						) {
+							specificBrowser = {
+								name: specificBrowser.name,
+								version: parseVersion(number) ?? null,
+							};
+							break;
+						}
 						const parsed = parseVersion(number) ?? null;
 						const browser: Browser = { name, version: parsed };
 						switch (name) {
@@ -192,36 +202,33 @@ export function parse(ua: string): Classification {
 						isMobile = true;
 						break;
 					case "Valve/Steam": {
-						const lookahead = tokens.clone();
-						const t1 = lookahead.next();
-						const t2 = lookahead.next();
 						if (
-							t1?.kind === "other" &&
-							t1.value === "HTTP" &&
-							t2?.kind === "name_sep_number" &&
-							t2.name === "Client"
+							tokens.restFromCurrent().startsWith("Valve/Steam HTTP Client ")
 						) {
-							tokens = lookahead;
 							specificBrowser = {
 								name: "Valve/Steam HTTP Client",
-								version: parseVersion(t2.number) ?? null,
+								version: null,
 							};
 						}
 						break;
 					}
 					case "Valve": {
-						const lookahead = tokens.clone();
-						const t1 = lookahead.next();
-						const t2 = lookahead.next();
-						if (
-							t1?.kind === "other" &&
-							t1.value === "Steam" &&
-							t2?.kind === "other" &&
-							t2.value === "Client"
-						) {
-							tokens = lookahead;
-							specificBrowser = { name: "Valve Steam Client", version: null };
-						} else if (specificBrowser === undefined) {
+						const rest = tokens.restFromCurrent();
+						if (rest.startsWith("Valve Steam Client")) {
+							const next = rest[18];
+							if (
+								next === undefined ||
+								next === " " ||
+								next === "\t" ||
+								next === ";" ||
+								next === "(" ||
+								next === "["
+							) {
+								specificBrowser = { name: "Valve Steam Client", version: null };
+								break;
+							}
+						}
+						if (specificBrowser === undefined) {
 							specificBrowser = { name: word, version: null };
 						}
 						break;

@@ -13,7 +13,6 @@ pub(super) enum UaToken<S> {
     Other(S),
 }
 
-#[derive(Clone)]
 pub(super) struct Tokenizer<S> {
     rest: S,
     current_rest: S,
