@@ -2,7 +2,7 @@
 
 use core::cell::UnsafeCell;
 
-use user_agent_classifier::{Classification, Engine, ReportedPlatform, UaSlice};
+use user_agent_classifier::{BrowserName, Classification, EngineName, PlatformName, UaSlice};
 
 const MAX_INPUT_LEN: usize = 65_536;
 const OUTPUT_LEN: usize = 32;
@@ -65,34 +65,44 @@ fn encode_output<S: UaSlice>(parsed: &Classification<S>, input_base: usize) -> *
         flags |= 1 << 2;
     }
 
-    let (platform_id, platform_ver) = match parsed.reported_platform {
-        ReportedPlatform::Other => (0u8, None),
-        ReportedPlatform::Android { version } => (1, version),
-        ReportedPlatform::CrOS { version } => (2, version),
-        ReportedPlatform::IPad { version } => (3, version),
-        ReportedPlatform::IPhone { version } => (4, version),
-        ReportedPlatform::Linux => (5, None),
-        ReportedPlatform::Macintosh { version } => (6, version),
-        ReportedPlatform::Windows { version } => (7, version),
-        ReportedPlatform::PlayStation4 { version } => (8, version),
-        ReportedPlatform::PlayStation5 { version } => (9, version),
-        ReportedPlatform::XboxOne => (10, None),
-        ReportedPlatform::Tizen { version } => (11, version),
-        ReportedPlatform::WebOS => (12, None),
+    let (platform_id, platform_ver) = match parsed.platform {
+        None => (0u8, None),
+        Some(platform) => {
+            let id = match platform.name {
+                PlatformName::Android => 1,
+                PlatformName::CrOS => 2,
+                PlatformName::IPad => 3,
+                PlatformName::IPhone => 4,
+                PlatformName::Linux => 5,
+                PlatformName::Macintosh => 6,
+                PlatformName::Windows => 7,
+                PlatformName::PlayStation4 => 8,
+                PlatformName::PlayStation5 => 9,
+                PlatformName::XboxOne => 10,
+                PlatformName::Tizen => 11,
+                PlatformName::WebOS => 12,
+            };
+            (id, platform.version)
+        }
     };
     if platform_ver.is_some() {
         flags |= 1 << 3;
     }
 
     let (engine_id, engine_ver) = match parsed.engine {
-        Engine::Other => (0u8, None),
-        Engine::Blink { major } => (1, Some((major, 0, 0))),
-        Engine::Gecko { major } => (2, Some((major, 0, 0))),
-        Engine::WebKit { version } => (3, version.map(|(major, minor)| (major, minor, 0))),
-        Engine::Ladybird { version } => (4, version),
-        Engine::Servo { version } => (5, version),
-        Engine::Trident { major } => (6, Some((major, 0, 0))),
-        Engine::EdgeHTML { major } => (7, Some((major, 0, 0))),
+        None => (0u8, None),
+        Some(engine) => {
+            let id = match engine.name {
+                EngineName::Blink => 1,
+                EngineName::Gecko => 2,
+                EngineName::WebKit => 3,
+                EngineName::Ladybird => 4,
+                EngineName::Servo => 5,
+                EngineName::Trident => 6,
+                EngineName::EdgeHTML => 7,
+            };
+            (id, engine.version)
+        }
     };
     if engine_ver.is_some() {
         flags |= 1 << 4;
@@ -108,19 +118,14 @@ fn encode_output<S: UaSlice>(parsed: &Classification<S>, input_base: usize) -> *
         if browser_ver.is_some() {
             flags |= 1 << 5;
         }
-        let name_bytes = browser.name.as_bytes();
-        browser_kind = match name_bytes {
-            b"MSIE" => 2,
-            b"Microsoft Outlook" => 3,
-            b"MSOffice" => 4,
-            b"Facebook" => 5,
-            b"BytedanceWebview" => 6,
-            b"LinkPresentation" => 7,
-            b"Firefox" => 8,
-            b"Chrome" => 9,
-            b"Safari" => 10,
-            b"WKWebView" => 11,
-            _ => {
+        browser_kind = match browser.name {
+            BrowserName::MSIE => 2,
+            BrowserName::Facebook => 3,
+            BrowserName::BytedanceWebview => 4,
+            BrowserName::LinkPresentation => 5,
+            BrowserName::WKWebView => 6,
+            BrowserName::Sliced(name) => {
+                let name_bytes = name.as_bytes();
                 slice_offset = (name_bytes.as_ptr() as usize).saturating_sub(input_base) as u32;
                 slice_len = name_bytes.len() as u32;
                 1

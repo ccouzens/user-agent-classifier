@@ -1,30 +1,37 @@
-export type MinorVersion = readonly [number, number];
 export type PatchVersion = readonly [number, number, number];
 
-export type ReportedPlatform =
-	| { readonly name: "Android"; readonly version: PatchVersion | null }
-	| { readonly name: "CrOS"; readonly version: PatchVersion | null }
-	| { readonly name: "iPad"; readonly version: PatchVersion | null }
-	| { readonly name: "iPhone"; readonly version: PatchVersion | null }
-	| { readonly name: "Linux" }
-	| { readonly name: "Macintosh"; readonly version: PatchVersion | null }
-	| { readonly name: "Windows"; readonly version: PatchVersion | null }
-	| { readonly name: "PlayStation4"; readonly version: PatchVersion | null }
-	| { readonly name: "PlayStation5"; readonly version: PatchVersion | null }
-	| { readonly name: "XboxOne" }
-	| { readonly name: "Tizen"; readonly version: PatchVersion | null }
-	| { readonly name: "WebOS" }
-	| { readonly name: "Other" };
+export type PlatformName =
+	| "Android"
+	| "CrOS"
+	| "iPad"
+	| "iPhone"
+	| "Linux"
+	| "Macintosh"
+	| "Windows"
+	| "PlayStation4"
+	| "PlayStation5"
+	| "XboxOne"
+	| "Tizen"
+	| "WebOS";
 
-export type Engine =
-	| { readonly name: "blink"; readonly major: number }
-	| { readonly name: "gecko"; readonly major: number }
-	| { readonly name: "webkit"; readonly version: MinorVersion | null }
-	| { readonly name: "ladybird"; readonly version: PatchVersion | null }
-	| { readonly name: "servo"; readonly version: PatchVersion | null }
-	| { readonly name: "trident"; readonly major: number }
-	| { readonly name: "edgehtml"; readonly major: number }
-	| { readonly name: "other" };
+export interface Platform {
+	readonly name: PlatformName;
+	readonly version: PatchVersion | null;
+}
+
+export type EngineName =
+	| "blink"
+	| "gecko"
+	| "webkit"
+	| "ladybird"
+	| "servo"
+	| "trident"
+	| "edgehtml";
+
+export interface Engine {
+	readonly name: EngineName;
+	readonly version: PatchVersion | null;
+}
 
 export interface Browser {
 	readonly name: string;
@@ -35,8 +42,8 @@ export interface Classification {
 	readonly is_mobile: boolean;
 	readonly is_webview: boolean;
 	readonly is_bot: boolean;
-	readonly reported_platform: ReportedPlatform;
-	readonly engine: Engine;
+	readonly platform: Platform | null;
+	readonly engine: Engine | null;
 	readonly browser: Browser | null;
 }
 
@@ -46,16 +53,36 @@ interface WasmExports {
 	parse(len: number): number;
 }
 
+const PLATFORM_NAMES: readonly PlatformName[] = [
+	"Android",
+	"CrOS",
+	"iPad",
+	"iPhone",
+	"Linux",
+	"Macintosh",
+	"Windows",
+	"PlayStation4",
+	"PlayStation5",
+	"XboxOne",
+	"Tizen",
+	"WebOS",
+];
+
+const ENGINE_NAMES: readonly EngineName[] = [
+	"blink",
+	"gecko",
+	"webkit",
+	"ladybird",
+	"servo",
+	"trident",
+	"edgehtml",
+];
+
 const STATIC_BROWSERS = [
 	"MSIE",
-	"Microsoft Outlook",
-	"MSOffice",
 	"Facebook",
 	"BytedanceWebview",
 	"LinkPresentation",
-	"Firefox",
-	"Chrome",
-	"Safari",
 	"WKWebView",
 ] as const;
 
@@ -124,38 +151,15 @@ export async function init(
 	refreshViews(exports);
 }
 
-function decodePlatform(
-	id: number,
-	ver: PatchVersion | null,
-): ReportedPlatform {
-	switch (id) {
-		case 1:
-			return { name: "Android", version: ver };
-		case 2:
-			return { name: "CrOS", version: ver };
-		case 3:
-			return { name: "iPad", version: ver };
-		case 4:
-			return { name: "iPhone", version: ver };
-		case 5:
-			return { name: "Linux" };
-		case 6:
-			return { name: "Macintosh", version: ver };
-		case 7:
-			return { name: "Windows", version: ver };
-		case 8:
-			return { name: "PlayStation4", version: ver };
-		case 9:
-			return { name: "PlayStation5", version: ver };
-		case 10:
-			return { name: "XboxOne" };
-		case 11:
-			return { name: "Tizen", version: ver };
-		case 12:
-			return { name: "WebOS" };
-		default:
-			return { name: "Other" };
+function decodePlatform(id: number, ver: PatchVersion | null): Platform | null {
+	if (id === 0) {
+		return null;
 	}
+	const name = PLATFORM_NAMES[id - 1];
+	if (name === undefined) {
+		return null;
+	}
+	return { name, version: ver };
 }
 
 function decodeEngine(
@@ -163,51 +167,24 @@ function decodeEngine(
 	view: DataView,
 	outPtr: number,
 	hasVersion: boolean,
-): Engine {
-	switch (id) {
-		case 1:
-			return { name: "blink", major: view.getUint16(outPtr + 10, true) };
-		case 2:
-			return { name: "gecko", major: view.getUint16(outPtr + 10, true) };
-		case 3:
-			return {
-				name: "webkit",
-				version: hasVersion
-					? [
-							view.getUint16(outPtr + 10, true),
-							view.getUint16(outPtr + 12, true),
-						]
-					: null,
-			};
-		case 4:
-			return {
-				name: "ladybird",
-				version: hasVersion
-					? [
-							view.getUint16(outPtr + 10, true),
-							view.getUint16(outPtr + 12, true),
-							view.getUint16(outPtr + 14, true),
-						]
-					: null,
-			};
-		case 5:
-			return {
-				name: "servo",
-				version: hasVersion
-					? [
-							view.getUint16(outPtr + 10, true),
-							view.getUint16(outPtr + 12, true),
-							view.getUint16(outPtr + 14, true),
-						]
-					: null,
-			};
-		case 6:
-			return { name: "trident", major: view.getUint16(outPtr + 10, true) };
-		case 7:
-			return { name: "edgehtml", major: view.getUint16(outPtr + 10, true) };
-		default:
-			return { name: "other" };
+): Engine | null {
+	if (id === 0) {
+		return null;
 	}
+	const name = ENGINE_NAMES[id - 1];
+	if (name === undefined) {
+		return null;
+	}
+	return {
+		name,
+		version: hasVersion
+			? [
+					view.getUint16(outPtr + 10, true),
+					view.getUint16(outPtr + 12, true),
+					view.getUint16(outPtr + 14, true),
+				]
+			: null,
+	};
 }
 
 export function parse(ua: string): Classification {
@@ -242,7 +219,7 @@ export function parse(ua: string): Classification {
 				outView.getUint16(outPtr + 6, true),
 			]
 		: null;
-	const reportedPlatform = decodePlatform(platformId, platformVer);
+	const platform = decodePlatform(platformId, platformVer);
 
 	const engineId = outView.getUint8(outPtr + 8);
 	const engine = decodeEngine(engineId, outView, outPtr, hasEngineVer);
@@ -276,7 +253,7 @@ export function parse(ua: string): Classification {
 		is_mobile: isMobile,
 		is_webview: isWebview,
 		is_bot: isBot,
-		reported_platform: reportedPlatform,
+		platform,
 		engine,
 		browser,
 	};
