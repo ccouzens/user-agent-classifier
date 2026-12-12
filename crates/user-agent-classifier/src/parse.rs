@@ -1,5 +1,8 @@
 use super::{
-    Browser, Classification, Engine, ReportedPlatform,
+    Browser, BrowserName, Classification, Engine, EngineName, Platform, PlatformName,
+    browser::{
+        BrowserCandidate, BrowserPrecedence, set_browser_candidate, set_browser_candidate_if_higher,
+    },
     comment::parse_comment,
     tokenizer::{Tokenizer, UaToken},
     ua_slice::{SplitAscii, UaSlice},
@@ -18,7 +21,7 @@ high-cardinality metric label without an allowlist or cap.
 # Examples
 
 ```
-use user_agent_classifier::{Engine, ReportedPlatform, parse};
+use user_agent_classifier::{BrowserName, Engine, EngineName, Platform, PlatformName, parse};
 
 let ua = "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1";
 let parsed = parse(ua);
@@ -26,30 +29,38 @@ let parsed = parse(ua);
 assert!(parsed.is_mobile);
 assert!(!parsed.is_webview);
 assert!(!parsed.is_bot);
-assert_eq!(parsed.reported_platform, ReportedPlatform::IPhone { version: Some((27, 2, 0)) });
-assert_eq!(parsed.engine, Engine::WebKit { version: Some((27, 2)) });
-assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some(("Safari", Some((27, 2, 0)))));
+assert_eq!(parsed.platform, Some(Platform { name: PlatformName::IPhone, version: Some((27, 2, 0)) }));
+assert_eq!(parsed.engine, Some(Engine { name: EngineName::WebKit, version: Some((27, 2, 0)) }));
+assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some((BrowserName::Sliced("Safari"), Some((27, 2, 0)))));
 ```
 */
 pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
-    let mut reported_platform = ReportedPlatform::Other;
+    if let Some(browser) = parse_microsoft_office_ua(ua) {
+        return Classification {
+            is_mobile: false,
+            is_webview: false,
+            is_bot: false,
+            platform: None,
+            engine: None,
+            browser: Some(browser),
+        };
+    }
+
+    let mut platform: Option<Platform> = None;
     let mut is_mobile = false;
     let mut is_bot = false;
     let mut saw_wv = false;
 
-    let mut firefox = None;
-    let mut chrome = None;
-    let mut ladybird = None;
-    let mut servo = None;
-    let mut edge_html = None;
+    let mut firefox: Option<Browser<S>> = None;
+    let mut chrome: Option<Browser<S>> = None;
+    let mut explicit_engine: Option<Engine> = None;
     let mut trident = None;
-    let mut gecko_rv = None;
+    let mut rv = None;
     let mut has_gecko = false;
     let mut version = None;
-    let mut has_safari = false;
+    let mut safari_name = None;
     let mut has_apple_webkit = false;
-    let mut specific_browser: Option<Browser<S>> = None;
-    let mut bot_browser: Option<Browser<S>> = None;
+    let mut browser_candidate: Option<BrowserCandidate<S>> = None;
     let mut saw_facebookexternalhit = false;
     let mut saw_facebot = false;
     let mut saw_twitterbot = false;
@@ -65,94 +76,104 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                 if let Some(major) = info.trident {
                     trident = Some(major);
                 }
-                if let Some(major) = info.gecko_rv {
-                    gecko_rv = Some(major);
+                if let Some(major) = info.rv {
+                    rv = Some(major);
                 }
-                if let Some(platform) = info.reported_platform
+                if let Some(parsed_platform) = info.platform
                     && matches!(
-                        reported_platform,
-                        ReportedPlatform::Other | ReportedPlatform::Linux
+                        platform,
+                        None | Some(Platform {
+                            name: PlatformName::Linux,
+                            ..
+                        })
                     )
                 {
-                    reported_platform = platform;
+                    platform = Some(parsed_platform);
                 }
-                if let Some(browser) = info.specific_browser {
-                    specific_browser = Some(browser);
-                }
-                if let Some(browser) = info.bot_browser {
-                    bot_browser = Some(browser);
+                if let Some(candidate) = info.browser {
+                    set_browser_candidate(
+                        &mut browser_candidate,
+                        candidate.browser,
+                        candidate.precedence,
+                    );
                 }
             }
-            UaToken::NameSepNumber { name, number } => match name.as_bytes() {
-                b"Mozilla" | b"FBNV" | b"NW" | b"NV" | b"Electron" | b"CFNetwork" | b"Darwin"
-                | b"WebView" => {}
-                b"Gecko" => has_gecko = true,
-                b"AppleWebKit" => has_apple_webkit = true,
-                b"Mobile" => is_mobile = true,
-                b"Version" => version = parse_version(number.as_bytes()),
-                b"Safari" => has_safari = true,
-                b"Chrome" => chrome = parse_version_3(number.as_bytes()),
-                b"HeadlessChrome" => {
-                    let parsed = parse_version_3(number.as_bytes());
-                    is_bot = true;
-                    chrome = parsed;
-                    specific_browser = Some(Browser {
-                        name,
-                        version: parsed,
-                    });
-                }
-                b"Firefox" => firefox = parse_version_3(number.as_bytes()),
-                b"Ladybird" => {
-                    let parsed = parse_version_3(number.as_bytes());
-                    ladybird = Some(parsed);
-                    specific_browser = Some(Browser {
-                        name,
-                        version: parsed,
-                    });
-                }
-                b"Servo" => {
-                    let parsed = parse_version_3(number.as_bytes());
-                    servo = Some(parsed);
-                    specific_browser = Some(Browser {
-                        name,
-                        version: parsed,
-                    });
-                }
-                b"Edge" => {
-                    let parsed = parse_version_3(number.as_bytes());
-                    edge_html = parsed.map(|(major, _, _)| major).filter(|&m| m <= 18);
-                    specific_browser = Some(Browser {
-                        name,
-                        version: parsed,
-                    });
-                }
-                _ => {
-                    let parsed = parse_version_3(number.as_bytes());
-                    if name.as_bytes() == b"GoogleMessages" {
-                        bot_browser = Some(Browser {
-                            name,
+            UaToken::NameSepNumber { name, number } => {
+                let parsed = parse_version(number.as_bytes());
+                let browser = Browser {
+                    name: BrowserName::Sliced(name),
+                    version: parsed,
+                };
+                let mut set_specific = false;
+                match name.as_bytes() {
+                    b"Mozilla" | b"FBNV" | b"NW" | b"NV" | b"Electron" | b"CFNetwork"
+                    | b"Darwin" | b"WebView" | b"denylistedbackend" => {}
+                    b"Gecko" => has_gecko = true,
+                    b"AppleWebKit" => has_apple_webkit = true,
+                    b"Mobile" => is_mobile = true,
+                    b"Version" => version = parsed,
+                    b"Safari" => safari_name = Some(name),
+                    b"Chrome" => chrome = parsed.map(|_| browser),
+                    b"Firefox" => firefox = parsed.map(|_| browser),
+                    b"GoogleMessages" => set_browser_candidate(
+                        &mut browser_candidate,
+                        browser,
+                        BrowserPrecedence::Bot,
+                    ),
+                    b"OculusBrowser" => {
+                        set_specific = browser_candidate
+                            .as_ref()
+                            .is_none_or(|c| c.browser.name.as_bytes() != b"PicoBrowser");
+                    }
+                    b"HeadlessChrome" => {
+                        is_bot = true;
+                        chrome = parsed.map(|_| browser);
+                        set_specific = true;
+                    }
+                    b"Ladybird" => {
+                        explicit_engine = Some(Engine {
+                            name: EngineName::Ladybird,
                             version: parsed,
                         });
-                    } else if name.as_bytes() == b"facebookexternalhit" {
-                        saw_facebookexternalhit = true;
-                    } else if name.as_bytes() == b"Twitterbot" {
-                        saw_twitterbot = true;
+                        set_specific = true;
                     }
+                    b"Servo" => {
+                        explicit_engine = Some(Engine {
+                            name: EngineName::Servo,
+                            version: parsed,
+                        });
+                        set_specific = true;
+                    }
+                    b"Edge" => {
+                        if let Some(version) = parsed.filter(|&(major, _, _)| major <= 18) {
+                            explicit_engine = Some(Engine {
+                                name: EngineName::EdgeHTML,
+                                version: Some(version),
+                            });
+                        }
+                        set_specific = true;
+                    }
+                    b"facebookexternalhit" => {
+                        saw_facebookexternalhit = true;
+                        set_specific = true;
+                    }
+                    b"Twitterbot" => {
+                        saw_twitterbot = true;
+                        set_specific = true;
+                    }
+                    _ => set_specific = true,
+                }
+                if set_specific {
                     if is_bot_name(name.as_bytes()) {
                         is_bot = true;
                     }
-                    if !(name.as_bytes() == b"OculusBrowser"
-                        && specific_browser
-                            .as_ref()
-                            .is_some_and(|b| b.name.as_bytes() == b"PicoBrowser"))
-                    {
-                        specific_browser = Some(Browser {
-                            name,
-                            version: parsed,
-                        });
-                    }
+                    set_browser_candidate(
+                        &mut browser_candidate,
+                        browser,
+                        BrowserPrecedence::Specific,
+                    );
                 }
-            },
+            }
             UaToken::SquareBrackets(content) => {
                 let mut is_facebook = false;
                 let mut fb_version = None;
@@ -162,7 +183,7 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                             b"FBAN" | b"FB_IAB" => is_facebook = true,
                             b"FBAV" => {
                                 is_facebook = true;
-                                fb_version = parse_version_3(val.as_bytes());
+                                fb_version = parse_version(val.as_bytes());
                             }
                             _ => {}
                         }
@@ -170,27 +191,39 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                 }
                 if is_facebook {
                     saw_wv = true;
-                    specific_browser = Some(Browser {
-                        name: S::from_ascii_literal("Facebook"),
-                        version: fb_version,
-                    });
+                    set_browser_candidate(
+                        &mut browser_candidate,
+                        Browser {
+                            name: BrowserName::Facebook,
+                            version: fb_version,
+                        },
+                        BrowserPrecedence::Specific,
+                    );
                 } else if !content.as_bytes().contains(&b';')
                     && let Some((name, val)) = content.split_once_ascii(b'/')
                     && !name.as_bytes().is_empty()
                 {
-                    if let Some(ver) = parse_version_3(val.as_bytes()) {
+                    if let Some(ver) = parse_version(val.as_bytes()) {
                         if is_bot_name(name.as_bytes()) {
                             is_bot = true;
                         }
-                        specific_browser = Some(Browser {
-                            name,
-                            version: Some(ver),
-                        });
+                        set_browser_candidate(
+                            &mut browser_candidate,
+                            Browser {
+                                name: BrowserName::Sliced(name),
+                                version: Some(ver),
+                            },
+                            BrowserPrecedence::Specific,
+                        );
                     } else if matches!(val.as_bytes(), b"Android" | b"iOS") {
-                        specific_browser = Some(Browser {
-                            name,
-                            version: None,
-                        });
+                        set_browser_candidate(
+                            &mut browser_candidate,
+                            Browser {
+                                name: BrowserName::Sliced(name),
+                                version: None,
+                            },
+                            BrowserPrecedence::Specific,
+                        );
                     }
                 }
             }
@@ -202,16 +235,24 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                     is_bot = true;
                     match tokens.next() {
                         Some(UaToken::NameSepNumber { name, number }) => {
-                            bot_browser = Some(Browser {
-                                name,
-                                version: parse_version_3(number.as_bytes()),
-                            });
+                            set_browser_candidate(
+                                &mut browser_candidate,
+                                Browser {
+                                    name: BrowserName::Sliced(name),
+                                    version: parse_version(number.as_bytes()),
+                                },
+                                BrowserPrecedence::Bot,
+                            );
                         }
                         Some(UaToken::Other(name)) => {
-                            bot_browser = Some(Browser {
-                                name,
-                                version: None,
-                            });
+                            set_browser_candidate(
+                                &mut browser_candidate,
+                                Browser {
+                                    name: BrowserName::Sliced(name),
+                                    version: None,
+                                },
+                                BrowserPrecedence::Bot,
+                            );
                         }
                         _ => {}
                     }
@@ -220,24 +261,31 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                     if word.as_bytes() == b"Facebot" {
                         saw_facebot = true;
                     } else if word.as_bytes().starts_with(b"BytedanceWebview/") {
-                        specific_browser = Some(Browser {
-                            name: S::from_ascii_literal("BytedanceWebview"),
-                            version: None,
-                        });
+                        set_browser_candidate(
+                            &mut browser_candidate,
+                            Browser {
+                                name: BrowserName::BytedanceWebview,
+                                version: None,
+                            },
+                            BrowserPrecedence::Specific,
+                        );
                     }
-                    if specific_browser.is_none()
-                        && word
-                            .as_bytes()
-                            .iter()
-                            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_'))
+                    if word
+                        .as_bytes()
+                        .iter()
+                        .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_'))
                     {
                         if is_bot_name(word.as_bytes()) {
                             is_bot = true;
                         }
-                        specific_browser = Some(Browser {
-                            name: word,
-                            version: None,
-                        });
+                        set_browser_candidate_if_higher(
+                            &mut browser_candidate,
+                            Browser {
+                                name: BrowserName::Sliced(word),
+                                version: None,
+                            },
+                            BrowserPrecedence::Fallback,
+                        );
                     }
                 }
             },
@@ -245,92 +293,164 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
     }
 
     let is_apple_platform = matches!(
-        reported_platform,
-        ReportedPlatform::IPhone { .. }
-            | ReportedPlatform::IPad { .. }
-            | ReportedPlatform::Macintosh { .. }
+        platform,
+        Some(Platform {
+            name: PlatformName::IPhone | PlatformName::IPad | PlatformName::Macintosh,
+            ..
+        })
     );
 
     // Apple's iMessage / LinkPresentation sends a composite UA masquerading as
     // Facebook and Twitter crawlers so sites serve Open Graph metadata.
-    let browser =
-        if bot_browser.is_none() && saw_facebookexternalhit && saw_facebot && saw_twitterbot {
-            Some(Browser {
-                name: S::from_ascii_literal("LinkPresentation"),
+    if saw_facebookexternalhit && saw_facebot && saw_twitterbot {
+        set_browser_candidate_if_higher(
+            &mut browser_candidate,
+            Browser {
+                name: BrowserName::LinkPresentation,
                 version: None,
-            })
-        } else {
-            bot_browser
-        }
-        .or(specific_browser)
+            },
+            BrowserPrecedence::Bot,
+        );
+    }
+
+    let browser = browser_candidate
+        .map(|c| c.browser)
+        .or(firefox)
+        .or(chrome)
         .or_else(|| {
-            firefox.map(|v| Browser {
-                name: S::from_ascii_literal("Firefox"),
-                version: Some(v),
-            })
-        })
-        .or_else(|| {
-            chrome.map(|v| Browser {
-                name: S::from_ascii_literal("Chrome"),
-                version: Some(v),
-            })
-        })
-        .or_else(|| {
-            version
-                .filter(|_| has_safari && is_apple_platform)
-                .map(|(major, minor)| Browser {
-                    name: S::from_ascii_literal("Safari"),
-                    version: Some((major, minor, 0)),
+            safari_name
+                .zip(version)
+                .filter(|_| is_apple_platform)
+                .map(|(name, ver)| Browser {
+                    name: BrowserName::Sliced(name),
+                    version: Some(ver),
                 })
         })
         .or_else(|| {
             (has_apple_webkit && is_apple_platform).then_some(Browser {
-                name: S::from_ascii_literal("WKWebView"),
+                name: BrowserName::WKWebView,
                 version: None,
             })
+        })
+        .or_else(|| {
+            trident
+                .filter(|&(major, _, _)| major >= 7)
+                .map(|_| Browser {
+                    name: BrowserName::MSIE,
+                    version: rv,
+                })
         });
 
-    let engine = if let Some(version) = ladybird {
-        Engine::Ladybird { version }
-    } else if let Some(version) = servo {
-        Engine::Servo { version }
-    } else if let Some(major) = edge_html {
-        Engine::EdgeHTML { major }
-    } else if let Some((major, _, _)) = chrome {
-        Engine::Blink { major }
-    } else if let Some((major, _, _)) = firefox {
-        Engine::Gecko { major }
-    } else if has_gecko && let Some(major) = gecko_rv {
-        Engine::Gecko { major }
+    let engine = if let Some(engine) = explicit_engine {
+        Some(engine)
+    } else if let Some(Browser {
+        version: Some(version),
+        ..
+    }) = chrome
+    {
+        Some(Engine {
+            name: EngineName::Blink,
+            version: Some(version),
+        })
+    } else if let Some(Browser {
+        version: Some(version),
+        ..
+    }) = firefox
+    {
+        Some(Engine {
+            name: EngineName::Gecko,
+            version: Some(version),
+        })
+    } else if has_gecko && let Some(version) = rv {
+        Some(Engine {
+            name: EngineName::Gecko,
+            version: Some(version),
+        })
     } else if has_apple_webkit {
-        Engine::WebKit {
-            version: if !is_apple_platform && version == Some((4, 0)) {
+        Some(Engine {
+            name: EngineName::WebKit,
+            version: if !is_apple_platform && version == Some((4, 0, 0)) {
                 None
             } else {
                 version
             },
-        }
-    } else if let Some(major) = trident {
-        Engine::Trident { major }
+        })
     } else {
-        Engine::Other
+        trident.map(|version| Engine {
+            name: EngineName::Trident,
+            version: Some(version),
+        })
     };
 
     let is_webview = !is_bot
-        && ((matches!(reported_platform, ReportedPlatform::Android { .. })
-            && (saw_wv || (matches!(engine, Engine::Blink { .. }) && version == Some((4, 0)))))
-            || (matches!(engine, Engine::WebKit { .. })
-                && is_apple_platform
-                && browser.is_none_or(|b| b.name.as_bytes() != b"Safari")));
+        && ((matches!(
+            platform,
+            Some(Platform {
+                name: PlatformName::Android,
+                ..
+            })
+        ) && (saw_wv
+            || (matches!(
+                engine,
+                Some(Engine {
+                    name: EngineName::Blink,
+                    ..
+                })
+            ) && version == Some((4, 0, 0)))))
+            || (matches!(
+                engine,
+                Some(Engine {
+                    name: EngineName::WebKit,
+                    ..
+                })
+            ) && is_apple_platform
+                && browser
+                    .as_ref()
+                    .is_none_or(|b| b.name.as_bytes() != b"Safari")));
 
     Classification {
         is_mobile,
         is_webview,
         is_bot,
-        reported_platform,
+        platform,
         engine,
         browser,
     }
+}
+
+fn parse_microsoft_office_ua<S: UaSlice>(ua: S) -> Option<Browser<S>> {
+    if ua.as_bytes() == b"Microsoft Office Protocol Discovery" {
+        return Some(Browser {
+            name: BrowserName::Sliced(ua),
+            version: None,
+        });
+    }
+    parse_prefixed_browser(
+        ua,
+        &[
+            "Microsoft Office Outlook",
+            "Microsoft Office PowerPoint",
+            "Microsoft Office Word",
+        ],
+    )
+}
+
+pub(super) fn parse_prefixed_browser<S: UaSlice>(
+    input: S,
+    prefixes: &[&str],
+) -> Option<Browser<S>> {
+    for prefix in prefixes {
+        if let Some((name, after)) = input.split_at_checked(prefix.len())
+            && name.as_bytes() == prefix.as_bytes()
+            && let Some(ver) = after.strip_ascii_prefix(" ")
+        {
+            return Some(Browser {
+                name: BrowserName::Sliced(name),
+                version: parse_version(ver.as_bytes()),
+            });
+        }
+    }
+    None
 }
 
 fn is_bot_name(name: &[u8]) -> bool {
@@ -359,18 +479,7 @@ fn is_bot_name(name: &[u8]) -> bool {
         .any(|suffix| name.ends_with(suffix))
 }
 
-pub(super) fn parse_version(version: &[u8]) -> Option<(u16, u16)> {
-    let version = version
-        .strip_prefix(b"v")
-        .or_else(|| version.strip_prefix(b"V"))
-        .unwrap_or(version);
-    let mut parts = version.split(|&b| b == b'.');
-    let major = parse_leading_u16(parts.next()?)?;
-    let minor = parts.next().and_then(parse_leading_u16).unwrap_or(0);
-    Some((major, minor))
-}
-
-pub(super) fn parse_version_3(version: &[u8]) -> Option<(u16, u16, u16)> {
+pub(super) fn parse_version(version: &[u8]) -> Option<(u16, u16, u16)> {
     let version = version
         .strip_prefix(b"v")
         .or_else(|| version.strip_prefix(b"V"))
@@ -434,14 +543,18 @@ mod tests {
             );
             assert_eq!(bytes_parsed.is_bot, parse(case.user_agent.as_str()).is_bot);
             assert_eq!(
-                bytes_parsed.reported_platform,
-                parse(case.user_agent.as_str()).reported_platform
+                bytes_parsed.platform,
+                parse(case.user_agent.as_str()).platform
             );
             assert_eq!(bytes_parsed.engine, parse(case.user_agent.as_str()).engine);
             assert_eq!(
-                bytes_parsed.browser.map(|b| (b.name, b.version)),
+                bytes_parsed
+                    .browser
+                    .as_ref()
+                    .map(|b| (b.name.as_bytes(), b.version)),
                 parse(case.user_agent.as_str())
                     .browser
+                    .as_ref()
                     .map(|b| (b.name.as_bytes(), b.version))
             );
         }
@@ -454,14 +567,15 @@ mod tests {
 
         assert_eq!(
             from_slice.browser.map(|b| b.name),
-            Some(b"Safari".as_slice())
+            Some(BrowserName::Sliced(b"Safari".as_slice()))
         );
         assert!(from_slice.is_mobile);
         assert_eq!(
-            from_slice.reported_platform,
-            ReportedPlatform::IPhone {
-                version: Some((27, 2, 0))
-            }
+            from_slice.platform,
+            Some(Platform {
+                name: PlatformName::IPhone,
+                version: Some((27, 2, 0)),
+            })
         );
     }
 }

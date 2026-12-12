@@ -3,51 +3,28 @@ import type { PatchVersion } from "./engine.mts";
 /**
  * Bounded platform classification as reported in the `User-Agent` string.
  */
-export type ReportedPlatform =
-	| { readonly name: "Android"; readonly version: PatchVersion | null }
-	| { readonly name: "CrOS"; readonly version: PatchVersion | null }
-	| { readonly name: "iPad"; readonly version: PatchVersion | null }
-	| { readonly name: "iPhone"; readonly version: PatchVersion | null }
-	| { readonly name: "Linux" }
-	| { readonly name: "Macintosh"; readonly version: PatchVersion | null }
-	| { readonly name: "Windows"; readonly version: PatchVersion | null }
-	| { readonly name: "PlayStation4"; readonly version: PatchVersion | null }
-	| { readonly name: "PlayStation5"; readonly version: PatchVersion | null }
-	| { readonly name: "XboxOne" }
-	| { readonly name: "Tizen"; readonly version: PatchVersion | null }
-	| { readonly name: "WebOS" }
-	| { readonly name: "Other" };
-
-/**
- * Returns the `[major, minor, patch]` version for a {@link ReportedPlatform}, or `null` when unavailable.
- */
-export function reportedPlatformVersion(
-	platform: ReportedPlatform,
-): PatchVersion | null {
-	switch (platform.name) {
-		case "Android":
-		case "CrOS":
-		case "iPad":
-		case "iPhone":
-		case "Macintosh":
-		case "Windows":
-		case "PlayStation4":
-		case "PlayStation5":
-		case "Tizen":
-			return platform.version;
-		case "Linux":
-		case "XboxOne":
-		case "WebOS":
-		case "Other":
-			return null;
-	}
+export interface Platform {
+	readonly name:
+		| "Android"
+		| "CrOS"
+		| "iPad"
+		| "iPhone"
+		| "Linux"
+		| "Macintosh"
+		| "Windows"
+		| "PlayStation4"
+		| "PlayStation5"
+		| "XboxOne"
+		| "Tizen"
+		| "WebOS";
+	readonly version: PatchVersion | null;
 }
 
 export function parsePlatformSegment(
 	segment: string,
-	current: ReportedPlatform | undefined,
+	current: Platform | undefined,
 	parseLeadingU16: (s: string) => number | undefined,
-): ReportedPlatform | undefined {
+): Platform | undefined {
 	const words = splitWhitespace(segment);
 	for (let i = 0; i < words.length; i++) {
 		const word = words[i];
@@ -174,7 +151,7 @@ export function parsePlatformSegment(
 			return { name: "Macintosh", version: null };
 		}
 		if (word === "Linux" && current === undefined) {
-			return { name: "Linux" };
+			return { name: "Linux", version: null };
 		}
 		if (word === "PlayStation" && current === undefined) {
 			const next = words[i + 1];
@@ -196,7 +173,7 @@ export function parsePlatformSegment(
 			(current === undefined || current.name === "Windows") &&
 			words[i + 1] === "One"
 		) {
-			return { name: "XboxOne" };
+			return { name: "XboxOne", version: null };
 		}
 		if (
 			word === "Tizen" &&
@@ -215,7 +192,7 @@ export function parsePlatformSegment(
 			word === "Web0S" &&
 			(current === undefined || current.name === "Linux")
 		) {
-			return { name: "WebOS" };
+			return { name: "WebOS", version: null };
 		}
 	}
 	return undefined;

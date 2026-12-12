@@ -3,10 +3,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import { BrowserPrecedence } from "../src/browser.mts";
 import { parseComment } from "../src/comment.mts";
-import { parseLeadingU16, parseVersion, parseVersion3 } from "../src/parse.mts";
+import { parseLeadingU16, parseVersion } from "../src/parse.mts";
 
-const parsers = { parseVersion, parseVersion3, parseLeadingU16 };
+const parsers = { parseVersion, parseLeadingU16 };
 
 test("android webview comment", () => {
 	assert.deepEqual(
@@ -19,10 +20,9 @@ test("android webview comment", () => {
 			is_webview: true,
 			is_bot: false,
 			trident: undefined,
-			gecko_rv: undefined,
-			reported_platform: { name: "Android", version: [11, 0, 0] },
-			specific_browser: undefined,
-			bot_browser: undefined,
+			rv: undefined,
+			platform: { name: "Android", version: [11, 0, 0] },
+			browser: undefined,
 		},
 	);
 });
@@ -38,10 +38,12 @@ test("compatible bot comment", () => {
 			is_webview: false,
 			is_bot: true,
 			trident: undefined,
-			gecko_rv: undefined,
-			reported_platform: undefined,
-			specific_browser: undefined,
-			bot_browser: { name: "Googlebot", version: [2, 1, 0] },
+			rv: undefined,
+			platform: undefined,
+			browser: {
+				browser: { name: "Googlebot", version: [2, 1, 0] },
+				precedence: BrowserPrecedence.Bot,
+			},
 		},
 	);
 });
@@ -56,14 +58,16 @@ test("ie outlook comment", () => {
 			is_mobile: false,
 			is_webview: false,
 			is_bot: false,
-			trident: 7,
-			gecko_rv: undefined,
-			reported_platform: { name: "Windows", version: null },
-			specific_browser: {
-				name: "Microsoft Outlook",
-				version: [16, 0, 4266],
+			trident: [7, 0, 0],
+			rv: undefined,
+			platform: { name: "Windows", version: null },
+			browser: {
+				browser: {
+					name: "Microsoft Outlook",
+					version: [16, 0, 4266],
+				},
+				precedence: BrowserPrecedence.Specific,
 			},
-			bot_browser: undefined,
 		},
 	);
 });
@@ -79,10 +83,12 @@ test("via proxy comment", () => {
 			is_webview: false,
 			is_bot: true,
 			trident: undefined,
-			gecko_rv: undefined,
-			reported_platform: { name: "Macintosh", version: null },
-			specific_browser: undefined,
-			bot_browser: { name: "ExampleProxy", version: null },
+			rv: undefined,
+			platform: { name: "Macintosh", version: null },
+			browser: {
+				browser: { name: "ExampleProxy", version: null },
+				precedence: BrowserPrecedence.Bot,
+			},
 		},
 	);
 });
@@ -98,10 +104,12 @@ test("comment at browser", () => {
 			is_webview: false,
 			is_bot: false,
 			trident: undefined,
-			gecko_rv: undefined,
-			reported_platform: { name: "iPhone", version: [18, 0, 0] },
-			specific_browser: { name: "MyApp", version: [1, 2, 3] },
-			bot_browser: undefined,
+			rv: undefined,
+			platform: { name: "iPhone", version: [18, 0, 0] },
+			browser: {
+				browser: { name: "MyApp", version: [1, 2, 3] },
+				precedence: BrowserPrecedence.Specific,
+			},
 		},
 	);
 });
@@ -113,11 +121,13 @@ test("compatible does not swallow next segment", () => {
 			is_mobile: false,
 			is_webview: false,
 			is_bot: true,
-			trident: 7,
-			gecko_rv: undefined,
-			reported_platform: { name: "Windows", version: null },
-			specific_browser: undefined,
-			bot_browser: { name: "Windows", version: null },
+			trident: [7, 0, 0],
+			rv: undefined,
+			platform: { name: "Windows", version: null },
+			browser: {
+				browser: { name: "Windows", version: null },
+				precedence: BrowserPrecedence.Bot,
+			},
 		},
 	);
 });

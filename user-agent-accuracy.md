@@ -1,14 +1,14 @@
-# User-Agent Accuracy & `reported_platform`
+# User-Agent Accuracy & `platform`
 
 `User-Agent` headers are self-reported strings designed for web compatibility
 rather than accurate telemetry. Modern browsers intentionally freeze, omit, or
 spoof tokens to reduce fingerprinting and avoid site breakage, while bots and
 in-app browsers frequently masquerade as other clients.
 
-## Why `reported_platform`?
+## Why `platform` can differ from the real device
 
-The platform field is named `reported_platform` because the OS reported in a
-`User-Agent` string often differs from the actual underlying device:
+The `platform` field reflects the OS reported in the `User-Agent` string, which
+often differs from the actual underlying device:
 
 - **[User-Agent reduction](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/User-agent_reduction):**
   Browsers freeze OS version tokens to reduce fingerprinting (`Android 10; K`,

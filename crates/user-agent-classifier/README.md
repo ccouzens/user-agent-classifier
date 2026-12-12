@@ -26,8 +26,8 @@ behind by the HTTPS requirements of the modern web).
 
 See
 [user-agent-accuracy.md](https://github.com/ccouzens/user-agent-classifier/blob/main/user-agent-accuracy.md)
-for why `User-Agent` strings are often frozen or spoofed (and why the platform
-field is named `reported_platform`).
+for why `User-Agent` strings are often frozen or spoofed (and what `platform`
+actually represents).
 
 API documentation is available on
 [docs.rs](https://docs.rs/user-agent-classifier).
@@ -39,7 +39,7 @@ cargo add user-agent-classifier
 ```
 
 ```rust
-use user_agent_classifier::{Engine, ReportedPlatform, parse};
+use user_agent_classifier::{BrowserName, Engine, EngineName, Platform, PlatformName, parse};
 
 let ua = "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1";
 let parsed = parse(ua);
@@ -47,23 +47,24 @@ let parsed = parse(ua);
 assert!(parsed.is_mobile);
 assert!(!parsed.is_webview);
 assert!(!parsed.is_bot);
-assert_eq!(parsed.reported_platform, ReportedPlatform::IPhone { version: Some((27, 2, 0)) });
-assert_eq!(parsed.engine, Engine::WebKit { version: Some((27, 2)) });
-assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some(("Safari", Some((27, 2, 0)))));
+assert_eq!(parsed.platform, Some(Platform { name: PlatformName::IPhone, version: Some((27, 2, 0)) }));
+assert_eq!(parsed.engine, Some(Engine { name: EngineName::WebKit, version: Some((27, 2, 0)) }));
+assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some((BrowserName::Sliced("Safari"), Some((27, 2, 0)))));
 ```
 
 See
 [parsed_user_agent_test_cases.json](https://github.com/ccouzens/user-agent-classifier/blob/main/parsed_user_agent_test_cases.json)
 for a set of examples illustrating how various browser, WebView, and bot
 `User-Agent` strings are parsed. In the JSON output, `is_mobile`, `is_webview`,
-and `is_bot` are omitted when `false`, and engine version fields are only
-present on engine variants that carry them.
+and `is_bot` are omitted when `false`, and `platform_version`, `engine_version`,
+and `browser_version` are omitted when `None`.
 
 ### Cargo features
 
 - `serde` (enabled by default): Implements `serde::Serialize` for
-  `Classification`, `ReportedPlatform`, `Engine`, and `Browser`. Disable with
-  `default-features = false` for zero runtime dependencies.
+  `Classification`, `Platform`, `PlatformName`, `Engine`, `EngineName`,
+  `Browser`, and `BrowserName`. Disable with `default-features = false` for zero
+  runtime dependencies.
 
 ## Benchmarks
 

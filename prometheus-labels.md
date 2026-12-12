@@ -16,32 +16,38 @@ directly as Prometheus labels) from **unbounded** fields (`browser.name`,
 
 ### Engine (`engine`)
 
-`Engine::as_str()` (ignoring its version fields) has **7** possible values:
+`EngineName::as_str()` (for `Some(engine)`) has **7** possible values (plus
+`None` when no engine is detected):
 
-| Variant                   | `as_str()` / Label Value | Description                                                                                                                    |
-| :------------------------ | :----------------------- | :----------------------------------------------------------------------------------------------------------------------------- |
-| `Engine::Blink { .. }`    | `"blink"`                | Chromium / Blink rendering engine (`Chrome`, `Edg`, `SamsungBrowser`, `OPR`, Android WebView, etc.)                            |
-| `Engine::Gecko { .. }`    | `"gecko"`                | Mozilla Gecko rendering engine (`Firefox` on desktop and Android)                                                              |
-| `Engine::WebKit { .. }`   | `"webkit"`               | Apple WebKit rendering engine (`Safari`, `WKWebView`, and all iOS/iPadOS browsers including `CriOS`, `FxiOS`, `EdgiOS`, `GSA`) |
-| `Engine::Ladybird { .. }` | `"ladybird"`             | Ladybird browser (`Ladybird`)                                                                                                  |
-| `Engine::Servo { .. }`    | `"servo"`                | Servo rendering engine (`Servo`)                                                                                               |
-| `Engine::Trident { .. }`  | `"trident"`              | Internet Explorer Trident rendering engine (`Trident/4.0`–`Trident/7.0`)                                                       |
-| `Engine::Other`           | `"other"`                | Non-browser clients, bots without a rendering engine token, or unrecognised engines                                            |
+| Variant                | `as_str()` / Label Value | Description                                                                                                                    |
+| :--------------------- | :----------------------- | :----------------------------------------------------------------------------------------------------------------------------- |
+| `EngineName::Blink`    | `"blink"`                | Chromium / Blink rendering engine (`Chrome`, `Edg`, `SamsungBrowser`, `OPR`, Android WebView, etc.)                            |
+| `EngineName::Gecko`    | `"gecko"`                | Mozilla Gecko rendering engine (`Firefox` on desktop and Android)                                                              |
+| `EngineName::WebKit`   | `"webkit"`               | Apple WebKit rendering engine (`Safari`, `WKWebView`, and all iOS/iPadOS browsers including `CriOS`, `FxiOS`, `EdgiOS`, `GSA`) |
+| `EngineName::Ladybird` | `"ladybird"`             | Ladybird browser (`Ladybird`)                                                                                                  |
+| `EngineName::Servo`    | `"servo"`                | Servo rendering engine (`Servo`)                                                                                               |
+| `EngineName::Trident`  | `"trident"`              | Internet Explorer Trident rendering engine (`Trident/4.0`–`Trident/7.0`)                                                       |
+| `EngineName::EdgeHTML` | `"edgehtml"`             | Legacy EdgeHTML rendering engine (`Edge/12`–`Edge/18`)                                                                         |
 
-### Reported Platform (`reported_platform`)
+### Platform (`platform`)
 
-`ReportedPlatform::as_str()` has **8** possible values:
+`PlatformName::as_str()` (for `Some(platform)`) has **12** possible values (plus
+`None` when no platform is detected):
 
-| Variant                              | `as_str()` / Label Value |
-| :----------------------------------- | :----------------------- |
-| `ReportedPlatform::Android { .. }`   | `"Android"`              |
-| `ReportedPlatform::CrOS { .. }`      | `"CrOS"`                 |
-| `ReportedPlatform::IPad { .. }`      | `"iPad"`                 |
-| `ReportedPlatform::IPhone { .. }`    | `"iPhone"`               |
-| `ReportedPlatform::Linux`            | `"Linux"`                |
-| `ReportedPlatform::Macintosh { .. }` | `"Macintosh"`            |
-| `ReportedPlatform::Windows { .. }`   | `"Windows"`              |
-| `ReportedPlatform::Other`            | `"Other"`                |
+| Variant                      | `as_str()` / Label Value |
+| :--------------------------- | :----------------------- |
+| `PlatformName::Android`      | `"Android"`              |
+| `PlatformName::CrOS`         | `"CrOS"`                 |
+| `PlatformName::IPad`         | `"iPad"`                 |
+| `PlatformName::IPhone`       | `"iPhone"`               |
+| `PlatformName::Linux`        | `"Linux"`                |
+| `PlatformName::Macintosh`    | `"Macintosh"`            |
+| `PlatformName::Windows`      | `"Windows"`              |
+| `PlatformName::PlayStation4` | `"PlayStation4"`         |
+| `PlatformName::PlayStation5` | `"PlayStation5"`         |
+| `PlatformName::XboxOne`      | `"XboxOne"`              |
+| `PlatformName::Tizen`        | `"Tizen"`                |
+| `PlatformName::WebOS`        | `"WebOS"`                |
 
 ### Boolean Flags (`is_bot`, `is_webview`, `is_mobile`)
 

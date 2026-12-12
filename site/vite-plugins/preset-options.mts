@@ -90,6 +90,10 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 			"Mozilla/5.0 (Linux; Android 15; 23124RA7EO Build/AQ3A.240829.003; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.8103.50 Mobile Safari/537.36 [Pinterest/Android]",
 		"Snapchat In-App (iPhone)":
 			"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.1 Mobile/15E148 Snapchat/14.32.0.53 (like Safari/8624.5.1.10.3, panda)",
+		"Steam Client":
+			"Mozilla/5.0 (Windows NT 10.0; Win64; x64; Valve Steam Client/default/1794536281) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6478.183 Safari/537.36",
+		"Steam GameOverlay":
+			"Mozilla/5.0 (Windows NT 10.0; Win64; x64; Valve Steam GameOverlay/default/1794536281) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6478.183 Safari/537.36",
 		"Threads / Barcelona In-App (Android)":
 			"Mozilla/5.0 (Linux; Android 16; SM-S938B Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.8103.50 Mobile Safari/537.36 Barcelona 457.0.0.57.74 Android (36/16; 450dpi; 1080x2340; samsung; SM-S938B; pa3q; qcom; en_US; 1122312669)",
 		"Threads / Barcelona In-App (iPhone)":
@@ -112,6 +116,8 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 		"Mail.ru (MRMail)": "MRMail/60192 CFNetwork/3896.200.61 Darwin/27.2.0",
 		Mailbird:
 			"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Mailbird/3.0.63.0",
+		"Microsoft Outlook (Office 16)":
+			"Microsoft Office/16.0 (Windows NT 10.0; Microsoft Outlook 16.0.14228; Pro)",
 		"Microsoft Outlook (Trident)":
 			"Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 10.0; WOW64; Trident/7.0; .NET4.0C; .NET4.0E; Tablet PC 2.0; Microsoft Outlook 16.0.4266; ms-office; MSOffice 16)",
 		MSOffice: "Mozilla/4.0 (compatible; ms-office; MSOffice 16)",
@@ -130,6 +136,22 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 		YahooMailProxy:
 			"YahooMailProxy; https://help.yahoo.com/kb/yahoo-mail-proxy-SLN28749.html",
 	},
+	"Office Apps": {
+		LibreOffice: "LibreOffice",
+		"LibreOffice (25.2)":
+			"LibreOffice 25.2.7.2 denylistedbackend/8.14.1 Schannel",
+		"Microsoft Excel":
+			"Microsoft Office/16.0 (Windows NT 10.0; Microsoft Excel 16.0.20527; Pro)",
+		"Microsoft Office Outlook 2014": "Microsoft Office Outlook 2014",
+		"Microsoft Office PowerPoint 2014": "Microsoft Office PowerPoint 2014",
+		"Microsoft Office Protocol Discovery":
+			"Microsoft Office Protocol Discovery",
+		"Microsoft Office Word 2014": "Microsoft Office Word 2014",
+		"Microsoft PowerPoint":
+			"Microsoft Office/16.0 (Windows NT 10.0; Microsoft PowerPoint 16.0.20326; Pro)",
+		"Microsoft Word":
+			"Microsoft Office/16.0 (Windows NT 10.0; Microsoft Word 16.0.20527; Pro)",
+	},
 	"TVs & Consoles": {
 		"LG Smart TV (webOS)":
 			"Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/79.0.3945.79 Safari/537.36 WebAppManager",
@@ -139,6 +161,8 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 			"Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15",
 		"Samsung Smart TV (Tizen)":
 			"Mozilla/5.0 (SMART-TV; LINUX; Tizen 4.0) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 TV Safari/537.36, _TV_KantM/T-KTM2DEUC-0000.0 (Samsung, UE49NU7100, Wireless)",
+		"Steam Deck (Gamepad)":
+			"Mozilla/5.0 (X11; Linux x86_64; Valve Steam Gamepad [Steam Deck Stable]/default/1788652215) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6478.183 Safari/537.36",
 		"Xbox One":
 			"Mozilla/5.0 (Windows NT 10.0; Win64; x64; Xbox; Xbox One) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36 Edge/44.18363.8131",
 	},
@@ -186,11 +210,21 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 		DuckDuckBot: "DuckDuckBot/1.1; (+http://duckduckgo.com/duckduckbot.html)",
 		facebookexternalhit:
 			"facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+		"Google-Apps-Script":
+			"Mozilla/5.0 (compatible; Google-Apps-Script; beanserver; +https://script.google.com; id: UAEmdD9k7xP2mQ8wR5tN1vB4cX9zL3jH6gF0)",
 		Googlebot:
 			"Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
 		"Googlebot (Mobile, Chrome 157)":
 			"Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.8103.78 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
 		"Googlebot-News": "Googlebot-News",
+		"GoogleDocs (documents)":
+			"Mozilla/5.0 (compatible; GoogleDocs; documents; +http://docs.google.com)",
+		"GoogleDocs (apps-spreadsheets)":
+			"Mozilla/5.0 (compatible; GoogleDocs; apps-spreadsheets; +http://docs.google.com)",
+		"GoogleDocs (apps-presentations)":
+			"Mozilla/5.0 (compatible; GoogleDocs; apps-presentations; +http://docs.google.com)",
+		"GoogleDocs (conversion)":
+			"Mozilla/5.0 (compatible; GoogleDocs; +http://docs.google.com; +Google-Document-Conversion)",
 		"Google-HotelAdsVerifier":
 			"Mozilla/5.0 (iPad; CPU OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/605.1.15 (compatible; Google-HotelAdsVerifier/2.0)",
 		"Google-InspectionTool":
@@ -226,6 +260,7 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 			"Mozilla/5.0 (compatible; SemrushBot/7~bl; +http://www.semrush.com/bot.html)",
 		"Slackbot-LinkExpanding":
 			"Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)",
+		SteamChatURLLookup: "Valve/Steam HTTP Client 1.0 (SteamChatURLLookup)",
 		TelegramBot: "TelegramBot (like TwitterBot)",
 		Twitterbot: "Twitterbot/1.0",
 		WhatsApp: "WhatsApp/2.23.20.0",

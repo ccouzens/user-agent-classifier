@@ -25,8 +25,8 @@ behind by the HTTPS requirements of the modern web).
 
 See
 [user-agent-accuracy.md](https://github.com/ccouzens/user-agent-classifier/blob/main/user-agent-accuracy.md)
-for why `User-Agent` strings are often frozen or spoofed (and why the platform
-field is named `reported_platform`).
+for why `User-Agent` strings are often frozen or spoofed (and what `platform`
+actually represents).
 
 ## Usage
 
@@ -45,8 +45,8 @@ assert.deepEqual(parse(ua), {
 	is_mobile: true,
 	is_webview: false,
 	is_bot: false,
-	reported_platform: { name: "iPhone", version: [27, 2, 0] },
-	engine: { name: "webkit", version: [27, 2] },
+	platform: { name: "iPhone", version: [27, 2, 0] },
+	engine: { name: "webkit", version: [27, 2, 0] },
 	browser: { name: "Safari", version: [27, 2, 0] },
 });
 ```

@@ -3,22 +3,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { reportedPlatformVersion } from "../src/index.mts";
 import { parseLeadingU16 } from "../src/parse.mts";
-import { parsePlatformSegment } from "../src/reported_platform.mts";
-
-test("reportedPlatformVersion helper", () => {
-	assert.deepEqual(
-		reportedPlatformVersion({ name: "Android", version: [17, 0, 0] }),
-		[17, 0, 0],
-	);
-	assert.deepEqual(
-		reportedPlatformVersion({ name: "iPhone", version: [27, 2, 0] }),
-		[27, 2, 0],
-	);
-	assert.equal(reportedPlatformVersion({ name: "Linux" }), null);
-	assert.equal(reportedPlatformVersion({ name: "Other" }), null);
-});
+import { parsePlatformSegment } from "../src/platform.mts";
 
 test("parsePlatformSegment", () => {
 	assert.deepEqual(

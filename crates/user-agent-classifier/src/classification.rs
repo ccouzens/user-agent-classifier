@@ -1,7 +1,7 @@
 #[cfg(feature = "serde")]
 use serde::{Serialize, ser::SerializeStruct};
 
-use super::{Browser, Engine, ReportedPlatform};
+use super::{Browser, Engine, Platform};
 
 /**
 Structured classification parsed from a `User-Agent` string.
@@ -33,19 +33,28 @@ pub struct Classification<S> {
       `crawler`/`Crawler`, or `proxy`/`Proxy`
     */
     pub is_bot: bool,
-    pub reported_platform: ReportedPlatform,
-    pub engine: Engine,
+    /**
+    Platform reported by the `User-Agent` string (note that browsers may spoof
+    or freeze this value, e.g., iPadOS desktop mode reports `Macintosh`).
+    */
+    pub platform: Option<Platform>,
+    pub engine: Option<Engine>,
     pub browser: Option<Browser<S>>,
 }
 
 #[cfg(feature = "serde")]
 impl<S: Serialize> Serialize for Classification<S> {
     fn serialize<Ser: serde::Serializer>(&self, serializer: Ser) -> Result<Ser::Ok, Ser::Error> {
+        let platform_version = self.platform.and_then(|p| p.version);
+        let engine_version = self.engine.and_then(|e| e.version);
+        let browser_version = self.browser.as_ref().and_then(|b| b.version);
         let len = 3usize
             .saturating_add(usize::from(self.is_mobile))
             .saturating_add(usize::from(self.is_webview))
             .saturating_add(usize::from(self.is_bot))
-            .saturating_add(usize::from(self.reported_platform.version().is_some()));
+            .saturating_add(usize::from(platform_version.is_some()))
+            .saturating_add(usize::from(engine_version.is_some()))
+            .saturating_add(usize::from(browser_version.is_some()));
         let mut state = serializer.serialize_struct("Classification", len)?;
         if self.is_mobile {
             state.serialize_field("is_mobile", &true)?;
@@ -56,12 +65,18 @@ impl<S: Serialize> Serialize for Classification<S> {
         if self.is_bot {
             state.serialize_field("is_bot", &true)?;
         }
-        state.serialize_field("reported_platform", &self.reported_platform)?;
-        if let Some(version) = self.reported_platform.version() {
-            state.serialize_field("reported_platform_version", &version)?;
+        state.serialize_field("platform", &self.platform.map(|p| p.name))?;
+        if let Some(version) = platform_version {
+            state.serialize_field("platform_version", &version)?;
         }
-        state.serialize_field("engine", &self.engine)?;
-        state.serialize_field("browser", &self.browser)?;
+        state.serialize_field("engine", &self.engine.map(|e| e.name))?;
+        if let Some(version) = engine_version {
+            state.serialize_field("engine_version", &version)?;
+        }
+        state.serialize_field("browser", &self.browser.as_ref().map(|b| &b.name))?;
+        if let Some(version) = browser_version {
+            state.serialize_field("browser_version", &version)?;
+        }
         state.end()
     }
 }
