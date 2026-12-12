@@ -100,16 +100,6 @@ export function parse(ua: string): Classification {
 						firefox = parseVersion(number);
 						break;
 					default: {
-						if (
-							name === "Client" &&
-							specificBrowser?.name === "Valve/Steam HTTP Client"
-						) {
-							specificBrowser = {
-								name: specificBrowser.name,
-								version: parseVersion(number) ?? null,
-							};
-							break;
-						}
 						const parsed = parseVersion(number) ?? null;
 						const browser: Browser = { name, version: parsed };
 						switch (name) {
@@ -201,17 +191,6 @@ export function parse(ua: string): Classification {
 					case "Mobile":
 						isMobile = true;
 						break;
-					case "Valve/Steam": {
-						if (
-							tokens.restFromCurrent().startsWith("Valve/Steam HTTP Client ")
-						) {
-							specificBrowser = {
-								name: "Valve/Steam HTTP Client",
-								version: null,
-							};
-						}
-						break;
-					}
 					case "Valve": {
 						const rest = tokens.restFromCurrent();
 						if (rest.startsWith("Valve Steam Client")) {
