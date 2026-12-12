@@ -30,7 +30,7 @@ function toNamedVersion(
 }
 
 test("parsed_user_agent_test_cases.json (wasm ascii/bytes)", async () => {
-	await init(await readFile(new URL("../src/wasm_pkg.wasm", import.meta.url)));
+	await init(await readFile(new URL("../dist/wasm_pkg.wasm", import.meta.url)));
 	assert.ok(cases.length > 0);
 
 	for (const c of cases as readonly TestCase[]) {

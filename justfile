@@ -43,15 +43,14 @@ test-ts: build-wasm-pkg
 build-ts: build-wasm-pkg
     tsc -p typescript/user-agent-classifier/tsconfig.json
     tsc -p typescript/user-agent-classifier-wasm/tsconfig.json
-    cp typescript/user-agent-classifier-wasm/src/wasm_pkg.wasm typescript/user-agent-classifier-wasm/dist/wasm_pkg.wasm
     tsc -p typescript/user-agent-classifier-wasm-ascii/tsconfig.json
-    cp typescript/user-agent-classifier-wasm-ascii/src/wasm_pkg.wasm typescript/user-agent-classifier-wasm-ascii/dist/wasm_pkg.wasm
 
 build-wasm-pkg:
+    mkdir -p typescript/user-agent-classifier-wasm/dist typescript/user-agent-classifier-wasm-ascii/dist
     cargo build -p wasm-pkg --target wasm32-unknown-unknown --release
-    cp target/wasm32-unknown-unknown/release/wasm_pkg.wasm typescript/user-agent-classifier-wasm/src/wasm_pkg.wasm
+    cp target/wasm32-unknown-unknown/release/wasm_pkg.wasm typescript/user-agent-classifier-wasm/dist/wasm_pkg.wasm
     cargo build -p wasm-pkg --target wasm32-unknown-unknown --release --features ascii
-    cp target/wasm32-unknown-unknown/release/wasm_pkg.wasm typescript/user-agent-classifier-wasm-ascii/src/wasm_pkg.wasm
+    cp target/wasm32-unknown-unknown/release/wasm_pkg.wasm typescript/user-agent-classifier-wasm-ascii/dist/wasm_pkg.wasm
 
 build-wasm:
     cargo build -p wasm-site --target wasm32-unknown-unknown --release
