@@ -1,5 +1,6 @@
 /// <reference types="node" />
 
+import { readFile } from "node:fs/promises";
 import Bowser from "bowser";
 import DeviceDetector from "device-detector-js";
 import { bench, do_not_optimize, run } from "mitata";
@@ -20,7 +21,20 @@ import cases from "../../parsed_user_agent_test_cases.json" with {
 
 const corpus: readonly string[] = cases.map((c) => c.user_agent);
 
-await Promise.all([initWasm(), initWasmAscii()]);
+await Promise.all([
+	initWasm(
+		await readFile(
+			new URL(import.meta.resolve("user-agent-classifier-wasm/wasm_pkg.wasm")),
+		),
+	),
+	initWasmAscii(
+		await readFile(
+			new URL(
+				import.meta.resolve("user-agent-classifier-wasm-ascii/wasm_pkg.wasm"),
+			),
+		),
+	),
+]);
 
 const deviceDetector = new DeviceDetector();
 

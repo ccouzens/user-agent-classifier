@@ -105,7 +105,11 @@ function refreshViews(exports: WasmExports): void {
 }
 
 export async function init(
-	wasmSource?: BufferSource | WebAssembly.Module | URL | string,
+	wasmSource?:
+		| WebAssembly.Module
+		| BufferSource
+		| Response
+		| PromiseLike<Response>,
 ): Promise<void> {
 	let instance: WebAssembly.Instance;
 	if (wasmSource instanceof WebAssembly.Module) {
@@ -117,31 +121,18 @@ export async function init(
 		const result = await WebAssembly.instantiate(wasmSource);
 		instance = result.instance;
 	} else {
-		const url =
-			wasmSource === undefined
-				? new URL("./wasm_pkg.wasm", import.meta.url)
-				: typeof wasmSource === "string"
-					? new URL(wasmSource, import.meta.url)
-					: wasmSource;
-		if (url.protocol === "file:") {
-			const fsModule = "node:fs/promises";
-			const { readFile } = (await import(/* @vite-ignore */ fsModule)) as {
-				readFile(path: URL): Promise<BufferSource>;
-			};
-			const bytes = await readFile(url);
-			const result = await WebAssembly.instantiate(bytes);
-			instance = result.instance;
-		} else {
-			const response = await fetch(url);
-			if (!response.ok) {
-				throw new Error(
-					`Failed to fetch WASM (${response.status} ${response.statusText})`,
-				);
-			}
-			const bytes = await response.arrayBuffer();
-			const result = await WebAssembly.instantiate(bytes);
-			instance = result.instance;
-		}
+		const response =
+			wasmSource ??
+			fetch(new URL("./wasm_pkg.wasm", import.meta.url)).then((res) => {
+				if (!res.ok) {
+					throw new Error(
+						`Failed to fetch WASM (${res.status} ${res.statusText})`,
+					);
+				}
+				return res;
+			});
+		const result = await WebAssembly.instantiateStreaming(response);
+		instance = result.instance;
 	}
 
 	const exports = instance.exports as unknown as WasmExports;

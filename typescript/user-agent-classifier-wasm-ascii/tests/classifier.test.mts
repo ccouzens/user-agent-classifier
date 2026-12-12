@@ -1,6 +1,7 @@
 /// <reference types="node" />
 
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 import cases from "../../../parsed_user_agent_test_cases.json" with {
@@ -29,7 +30,7 @@ function toNamedVersion(
 }
 
 test("parsed_user_agent_test_cases.json (wasm ascii/bytes)", async () => {
-	await init();
+	await init(await readFile(new URL("../src/wasm_pkg.wasm", import.meta.url)));
 	assert.ok(cases.length > 0);
 
 	for (const c of cases as readonly TestCase[]) {
