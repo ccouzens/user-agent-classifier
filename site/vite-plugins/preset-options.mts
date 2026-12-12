@@ -116,6 +116,8 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 		"Mail.ru (MRMail)": "MRMail/60192 CFNetwork/3896.200.61 Darwin/27.2.0",
 		Mailbird:
 			"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Mailbird/3.0.63.0",
+		"Microsoft Outlook (Office 16)":
+			"Microsoft Office/16.0 (Windows NT 10.0; Microsoft Outlook 16.0.14228; Pro)",
 		"Microsoft Outlook (Trident)":
 			"Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 10.0; WOW64; Trident/7.0; .NET4.0C; .NET4.0E; Tablet PC 2.0; Microsoft Outlook 16.0.4266; ms-office; MSOffice 16)",
 		MSOffice: "Mozilla/4.0 (compatible; ms-office; MSOffice 16)",
@@ -133,6 +135,22 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 			"Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Thunderbird/161.0",
 		YahooMailProxy:
 			"YahooMailProxy; https://help.yahoo.com/kb/yahoo-mail-proxy-SLN28749.html",
+	},
+	"Office Apps": {
+		LibreOffice: "LibreOffice",
+		"LibreOffice (25.2)":
+			"LibreOffice 25.2.7.2 denylistedbackend/8.14.1 Schannel",
+		"Microsoft Excel":
+			"Microsoft Office/16.0 (Windows NT 10.0; Microsoft Excel 16.0.20527; Pro)",
+		"Microsoft Office Outlook 2014": "Microsoft Office Outlook 2014",
+		"Microsoft Office PowerPoint 2014": "Microsoft Office PowerPoint 2014",
+		"Microsoft Office Protocol Discovery":
+			"Microsoft Office Protocol Discovery",
+		"Microsoft Office Word 2014": "Microsoft Office Word 2014",
+		"Microsoft PowerPoint":
+			"Microsoft Office/16.0 (Windows NT 10.0; Microsoft PowerPoint 16.0.20326; Pro)",
+		"Microsoft Word":
+			"Microsoft Office/16.0 (Windows NT 10.0; Microsoft Word 16.0.20527; Pro)",
 	},
 	"TVs & Consoles": {
 		"LG Smart TV (webOS)":

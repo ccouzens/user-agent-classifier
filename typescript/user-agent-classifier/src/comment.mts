@@ -110,23 +110,29 @@ export function parseComment(
 					}
 				}
 			}
-		} else if (segment.startsWith("Microsoft Outlook ")) {
+		} else if (
+			segment.startsWith("Microsoft Outlook ") ||
+			segment.startsWith("Microsoft Excel ") ||
+			segment.startsWith("Microsoft Word ") ||
+			segment.startsWith("Microsoft PowerPoint ")
+		) {
+			const spaceIdx = segment.indexOf(" ", 10);
 			browser = setBrowserCandidate(
 				browser,
 				{
-					name: "Microsoft Outlook",
-					version: parseVersion(segment.slice(18)) ?? null,
+					name: segment.slice(0, spaceIdx),
+					version: parseVersion(segment.slice(spaceIdx + 1)) ?? null,
 				},
 				BrowserPrecedence.Specific,
 			);
 		} else if (segment.startsWith("MSOffice ")) {
-			browser = setBrowserCandidateIfHigher(
+			browser = setBrowserCandidate(
 				browser,
 				{
 					name: "MSOffice",
 					version: parseVersion(segment.slice(9)) ?? null,
 				},
-				BrowserPrecedence.Specific,
+				BrowserPrecedence.Fallback,
 			);
 		} else if (segment.startsWith("Trident/")) {
 			const parsed = parseVersion(segment.slice(8));
