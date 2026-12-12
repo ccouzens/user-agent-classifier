@@ -4,16 +4,17 @@ use serde::Serialize;
 /**
 Rendering engine parsed from a `User-Agent` string.
 */
+#[repr(u8)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(Serialize), serde(rename_all = "lowercase"))]
 pub enum EngineName {
-    Blink,
-    Gecko,
-    WebKit,
-    Ladybird,
-    Servo,
-    Trident,
-    EdgeHTML,
+    Blink = 1,
+    Gecko = 2,
+    WebKit = 3,
+    Ladybird = 4,
+    Servo = 5,
+    Trident = 6,
+    EdgeHTML = 7,
 }
 
 impl EngineName {

@@ -2,7 +2,7 @@
 
 use core::cell::UnsafeCell;
 
-use user_agent_classifier::{BrowserName, Classification, EngineName, PlatformName, UaSlice};
+use user_agent_classifier::{BrowserName, Classification, UaSlice};
 
 const MAX_INPUT_LEN: usize = 65_536;
 const OUTPUT_LEN: usize = 32;
@@ -65,45 +65,16 @@ fn encode_output<S: UaSlice>(parsed: &Classification<S>, input_base: usize) -> *
         flags |= 1 << 2;
     }
 
-    let (platform_id, platform_ver) = match parsed.platform {
-        None => (0u8, None),
-        Some(platform) => {
-            let id = match platform.name {
-                PlatformName::Android => 1,
-                PlatformName::CrOS => 2,
-                PlatformName::IPad => 3,
-                PlatformName::IPhone => 4,
-                PlatformName::Linux => 5,
-                PlatformName::Macintosh => 6,
-                PlatformName::Windows => 7,
-                PlatformName::PlayStation4 => 8,
-                PlatformName::PlayStation5 => 9,
-                PlatformName::XboxOne => 10,
-                PlatformName::Tizen => 11,
-                PlatformName::WebOS => 12,
-            };
-            (id, platform.version)
-        }
-    };
+    let (platform_id, platform_ver) = parsed.platform.map_or((0, None), |platform| {
+        (platform.name as u8, platform.version)
+    });
     if platform_ver.is_some() {
         flags |= 1 << 3;
     }
 
-    let (engine_id, engine_ver) = match parsed.engine {
-        None => (0u8, None),
-        Some(engine) => {
-            let id = match engine.name {
-                EngineName::Blink => 1,
-                EngineName::Gecko => 2,
-                EngineName::WebKit => 3,
-                EngineName::Ladybird => 4,
-                EngineName::Servo => 5,
-                EngineName::Trident => 6,
-                EngineName::EdgeHTML => 7,
-            };
-            (id, engine.version)
-        }
-    };
+    let (engine_id, engine_ver) = parsed
+        .engine
+        .map_or((0, None), |engine| (engine.name as u8, engine.version));
     if engine_ver.is_some() {
         flags |= 1 << 4;
     }

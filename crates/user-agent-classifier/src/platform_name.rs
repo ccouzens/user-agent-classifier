@@ -4,6 +4,7 @@ use serde::Serialize;
 /**
 Bounded platform name as reported in the `User-Agent` string.
 */
+#[repr(u8)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 pub enum PlatformName {
@@ -22,7 +23,7 @@ pub enum PlatformName {
     - <https://github.com/mozilla-firefox/firefox/blob/5866b3015de8fc803012d8ab800d8c38df1ea5e8/netwerk/protocol/http/nsHttpHandler.cpp>
     - <https://github.com/WebKit/WebKit/blob/2ea5b33be7f0ffde238363fa949ca0eb33aa3565/Source/WebCore/platform/glib/UserAgentGLib.cpp>
     */
-    Android,
+    Android = 1,
     /**
     ChromeOS or GoogleBook OS (`CrOS`).
 
@@ -34,7 +35,7 @@ pub enum PlatformName {
     - <https://chromium.googlesource.com/chromium/src/+/989bfb21678bad41c86612a54df922726246ecd7/components/embedder_support/user_agent_utils.cc>
     - <https://developer.chrome.com/docs/android/identify-googlebooks>
     */
-    CrOS,
+    CrOS = 2,
     /**
     iPad in mobile mode (`iPad`).
 
@@ -48,7 +49,7 @@ pub enum PlatformName {
     - <https://chromium.googlesource.com/chromium/src/+/989bfb21678bad41c86612a54df922726246ecd7/components/embedder_support/user_agent_utils.cc>
     */
     #[cfg_attr(feature = "serde", serde(rename = "iPad"))]
-    IPad,
+    IPad = 3,
     /**
     iPhone or iPod touch (`iPhone`).
 
@@ -64,7 +65,7 @@ pub enum PlatformName {
     - <https://github.com/mozilla-firefox/firefox/blob/5866b3015de8fc803012d8ab800d8c38df1ea5e8/netwerk/protocol/http/nsHttpHandler.cpp>
     */
     #[cfg_attr(feature = "serde", serde(rename = "iPhone"))]
-    IPhone,
+    IPhone = 4,
     /**
     Linux, or Android in "Desktop site" / DeX mode (`Linux`).
 
@@ -83,7 +84,7 @@ pub enum PlatformName {
     - <https://developer.samsung.com/browser/user-agent-string-format.html>
     - <https://github.com/WebKit/WebKit/blob/2ea5b33be7f0ffde238363fa949ca0eb33aa3565/Source/WebCore/platform/glib/UserAgentGLib.cpp>
     */
-    Linux,
+    Linux = 5,
     /**
     macOS or iPadOS in desktop mode (`Macintosh`).
 
@@ -100,7 +101,7 @@ pub enum PlatformName {
     - <https://chromium.googlesource.com/chromium/src/+/989bfb21678bad41c86612a54df922726246ecd7/components/embedder_support/user_agent_utils.cc>
     - <https://github.com/mozilla-firefox/firefox/blob/5866b3015de8fc803012d8ab800d8c38df1ea5e8/netwerk/protocol/http/nsHttpHandler.cpp>
     */
-    Macintosh,
+    Macintosh = 6,
     /**
     Windows, including Windows tablets and 2-in-1s (`Windows`).
 
@@ -113,27 +114,27 @@ pub enum PlatformName {
     - <https://chromium.googlesource.com/chromium/src/+/989bfb21678bad41c86612a54df922726246ecd7/components/embedder_support/user_agent_utils.cc>
     - <https://github.com/mozilla-firefox/firefox/blob/5866b3015de8fc803012d8ab800d8c38df1ea5e8/netwerk/protocol/http/nsHttpHandler.cpp>
     */
-    Windows,
+    Windows = 7,
     /**
     PlayStation 4 (`PlayStation4`).
     */
-    PlayStation4,
+    PlayStation4 = 8,
     /**
     PlayStation 5 (`PlayStation5`).
     */
-    PlayStation5,
+    PlayStation5 = 9,
     /**
     Xbox One (`XboxOne`).
     */
-    XboxOne,
+    XboxOne = 10,
     /**
     Tizen (`Tizen`).
     */
-    Tizen,
+    Tizen = 11,
     /**
     LG webOS (`WebOS`).
     */
-    WebOS,
+    WebOS = 12,
 }
 
 impl PlatformName {
