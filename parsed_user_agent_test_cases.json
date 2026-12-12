@@ -1354,5 +1354,40 @@
 		"platform": null,
 		"engine": null,
 		"browser": "SteamChatURLLookup"
+	},
+	{
+		"user_agent": "Mozilla/5.0 (compatible; GoogleDocs; documents; +http://docs.google.com)",
+		"is_bot": true,
+		"platform": null,
+		"engine": null,
+		"browser": "GoogleDocs"
+	},
+	{
+		"user_agent": "Mozilla/5.0 (compatible; GoogleDocs; apps-spreadsheets; +http://docs.google.com)",
+		"is_bot": true,
+		"platform": null,
+		"engine": null,
+		"browser": "GoogleDocs"
+	},
+	{
+		"user_agent": "Mozilla/5.0 (compatible; GoogleDocs; apps-presentations; +http://docs.google.com)",
+		"is_bot": true,
+		"platform": null,
+		"engine": null,
+		"browser": "GoogleDocs"
+	},
+	{
+		"user_agent": "Mozilla/5.0 (compatible; GoogleDocs; +http://docs.google.com; +Google-Document-Conversion)",
+		"is_bot": true,
+		"platform": null,
+		"engine": null,
+		"browser": "GoogleDocs"
+	},
+	{
+		"user_agent": "Mozilla/5.0 (compatible; Google-Apps-Script; beanserver; +https://script.google.com; id: UAEmdD9k7xP2mQ8wR5tN1vB4cX9zL3jH6gF0)",
+		"is_bot": true,
+		"platform": null,
+		"engine": null,
+		"browser": "Google-Apps-Script"
 	}
 ]
