@@ -123,13 +123,9 @@ fn encode_output<S: UaSlice>(parsed: &Classification<S>, input_base: usize) -> *
             BrowserName::WKWebView => 6,
             BrowserName::Sliced(name) => {
                 let name_bytes = name.as_bytes();
-                if name_bytes.is_empty() {
-                    0
-                } else {
-                    slice_offset = (name_bytes.as_ptr() as usize).saturating_sub(input_base) as u16;
-                    slice_len = (name_bytes.len() - 1) as u16;
-                    1
-                }
+                slice_offset = (name_bytes.as_ptr() as usize).saturating_sub(input_base) as u16;
+                slice_len = name_bytes.len() as u16;
+                1
             }
         };
     }

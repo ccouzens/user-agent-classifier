@@ -209,7 +209,7 @@ export function parse(ua: string): Classification {
 		let name: string;
 		if (browserKind === 1) {
 			const offset = outView.getUint16(outPtr + 22, true);
-			const len = outView.getUint16(outPtr + 24, true) + 1;
+			const len = outView.getUint16(outPtr + 24, true);
 			name = decoder.decode(inView.subarray(offset, offset + len));
 		} else {
 			const staticName = STATIC_BROWSERS[browserKind - 2];
