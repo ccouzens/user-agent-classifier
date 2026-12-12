@@ -98,78 +98,82 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                     );
                 }
             }
-            UaToken::NameSepNumber { name, number } => match name.as_bytes() {
-                b"Mozilla" | b"FBNV" | b"NW" | b"NV" | b"Electron" | b"CFNetwork" | b"Darwin"
-                | b"WebView" | b"denylistedbackend" => {}
-                b"Gecko" => has_gecko = true,
-                b"AppleWebKit" => has_apple_webkit = true,
-                b"Mobile" => is_mobile = true,
-                b"Version" => version = parse_version(number.as_bytes()),
-                b"Safari" => safari_name = Some(name),
-                _ => {
-                    let parsed = parse_version(number.as_bytes());
-                    let browser = Browser {
-                        name: BrowserName::Sliced(name),
-                        version: parsed,
-                    };
-                    match name.as_bytes() {
-                        b"Chrome" => chrome = parsed.map(|_| browser),
-                        b"Firefox" => firefox = parsed.map(|_| browser),
-                        _ => {
-                            match name.as_bytes() {
-                                b"HeadlessChrome" => {
-                                    is_bot = true;
-                                    chrome = parsed.map(|_| browser);
-                                }
-                                b"Ladybird" => {
-                                    explicit_engine = Some(Engine {
-                                        name: EngineName::Ladybird,
-                                        version: parsed,
-                                    });
-                                }
-                                b"Servo" => {
-                                    explicit_engine = Some(Engine {
-                                        name: EngineName::Servo,
-                                        version: parsed,
-                                    });
-                                }
-                                b"Edge" => {
-                                    if let Some(version) =
-                                        parsed.filter(|&(major, _, _)| major <= 18)
-                                    {
-                                        explicit_engine = Some(Engine {
-                                            name: EngineName::EdgeHTML,
-                                            version: Some(version),
-                                        });
-                                    }
-                                }
-                                b"GoogleMessages" => set_browser_candidate(
-                                    &mut browser_candidate,
-                                    browser,
-                                    BrowserPrecedence::Bot,
-                                ),
-                                b"facebookexternalhit" => saw_facebookexternalhit = true,
-                                b"Twitterbot" => saw_twitterbot = true,
-                                _ => {}
-                            }
-                            if is_bot_name(name.as_bytes()) {
-                                is_bot = true;
-                            }
-                            if !(name.as_bytes() == b"OculusBrowser"
-                                && browser_candidate
-                                    .as_ref()
-                                    .is_some_and(|c| c.browser.name.as_bytes() == b"PicoBrowser"))
-                            {
-                                set_browser_candidate(
-                                    &mut browser_candidate,
-                                    browser,
-                                    BrowserPrecedence::Specific,
-                                );
-                            }
-                        }
+            UaToken::NameSepNumber { name, number } => {
+                let parsed = parse_version(number.as_bytes());
+                let browser = Browser {
+                    name: BrowserName::Sliced(name),
+                    version: parsed,
+                };
+                let mut set_specific = false;
+                match name.as_bytes() {
+                    b"Mozilla" | b"FBNV" | b"NW" | b"NV" | b"Electron" | b"CFNetwork"
+                    | b"Darwin" | b"WebView" | b"denylistedbackend" => {}
+                    b"Gecko" => has_gecko = true,
+                    b"AppleWebKit" => has_apple_webkit = true,
+                    b"Mobile" => is_mobile = true,
+                    b"Version" => version = parsed,
+                    b"Safari" => safari_name = Some(name),
+                    b"Chrome" => chrome = parsed.map(|_| browser),
+                    b"Firefox" => firefox = parsed.map(|_| browser),
+                    b"GoogleMessages" => set_browser_candidate(
+                        &mut browser_candidate,
+                        browser,
+                        BrowserPrecedence::Bot,
+                    ),
+                    b"OculusBrowser" => {
+                        set_specific = browser_candidate
+                            .as_ref()
+                            .is_none_or(|c| c.browser.name.as_bytes() != b"PicoBrowser");
                     }
+                    b"HeadlessChrome" => {
+                        is_bot = true;
+                        chrome = parsed.map(|_| browser);
+                        set_specific = true;
+                    }
+                    b"Ladybird" => {
+                        explicit_engine = Some(Engine {
+                            name: EngineName::Ladybird,
+                            version: parsed,
+                        });
+                        set_specific = true;
+                    }
+                    b"Servo" => {
+                        explicit_engine = Some(Engine {
+                            name: EngineName::Servo,
+                            version: parsed,
+                        });
+                        set_specific = true;
+                    }
+                    b"Edge" => {
+                        if let Some(version) = parsed.filter(|&(major, _, _)| major <= 18) {
+                            explicit_engine = Some(Engine {
+                                name: EngineName::EdgeHTML,
+                                version: Some(version),
+                            });
+                        }
+                        set_specific = true;
+                    }
+                    b"facebookexternalhit" => {
+                        saw_facebookexternalhit = true;
+                        set_specific = true;
+                    }
+                    b"Twitterbot" => {
+                        saw_twitterbot = true;
+                        set_specific = true;
+                    }
+                    _ => set_specific = true,
                 }
-            },
+                if set_specific {
+                    if is_bot_name(name.as_bytes()) {
+                        is_bot = true;
+                    }
+                    set_browser_candidate(
+                        &mut browser_candidate,
+                        browser,
+                        BrowserPrecedence::Specific,
+                    );
+                }
+            }
             UaToken::SquareBrackets(content) => {
                 let mut is_facebook = false;
                 let mut fb_version = None;
