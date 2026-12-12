@@ -40,9 +40,9 @@ export function parse(ua: string): Classification {
 	let chrome: PatchVersion | undefined;
 	let ladybird: PatchVersion | null | undefined;
 	let servo: PatchVersion | null | undefined;
-	let edgeHtml: number | undefined;
-	let trident: number | undefined;
-	let rv: number | undefined;
+	let edgeHtml: PatchVersion | undefined;
+	let trident: PatchVersion | undefined;
+	let rv: PatchVersion | undefined;
 	let hasGecko = false;
 	let version: PatchVersion | undefined;
 	let hasSafari = false;
@@ -134,7 +134,7 @@ export function parse(ua: string): Classification {
 								break;
 							case "Edge":
 								edgeHtml =
-									parsed !== null && parsed[0] <= 18 ? parsed[0] : undefined;
+									parsed !== null && parsed[0] <= 18 ? parsed : undefined;
 								break;
 							case "GoogleMessages":
 								browserCandidate = setBrowserCandidate(
@@ -321,10 +321,10 @@ export function parse(ua: string): Classification {
 	if (browser === null && hasAppleWebKit && isApplePlatform) {
 		browser = { name: "WKWebView", version: null };
 	}
-	if (browser === null && trident !== undefined && trident >= 7) {
+	if (browser === null && trident !== undefined && trident[0] >= 7) {
 		browser = {
 			name: "MSIE",
-			version: rv !== undefined ? [rv, 0, 0] : null,
+			version: rv ?? null,
 		};
 	}
 
@@ -334,13 +334,13 @@ export function parse(ua: string): Classification {
 	} else if (servo !== undefined) {
 		engine = { name: "servo", version: servo };
 	} else if (edgeHtml !== undefined) {
-		engine = { name: "edgehtml", version: [edgeHtml, 0, 0] };
+		engine = { name: "edgehtml", version: edgeHtml };
 	} else if (chrome !== undefined) {
-		engine = { name: "blink", version: [chrome[0], 0, 0] };
+		engine = { name: "blink", version: chrome };
 	} else if (firefox !== undefined) {
-		engine = { name: "gecko", version: [firefox[0], 0, 0] };
+		engine = { name: "gecko", version: firefox };
 	} else if (hasGecko && rv !== undefined) {
-		engine = { name: "gecko", version: [rv, 0, 0] };
+		engine = { name: "gecko", version: rv };
 	} else if (hasAppleWebKit) {
 		engine = {
 			name: "webkit",
@@ -354,7 +354,7 @@ export function parse(ua: string): Classification {
 					: (version ?? null),
 		};
 	} else if (trident !== undefined) {
-		engine = { name: "trident", version: [trident, 0, 0] };
+		engine = { name: "trident", version: trident };
 	} else {
 		engine = null;
 	}

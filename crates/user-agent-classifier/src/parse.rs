@@ -126,8 +126,7 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                                 b"Ladybird" => ladybird = Some(parsed),
                                 b"Servo" => servo = Some(parsed),
                                 b"Edge" => {
-                                    edge_html =
-                                        parsed.map(|(major, _, _)| major).filter(|&m| m <= 18);
+                                    edge_html = parsed.filter(|&(major, _, _)| major <= 18);
                                 }
                                 b"GoogleMessages" => set_browser_candidate(
                                     &mut browser_candidate,
@@ -315,10 +314,12 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
             })
         })
         .or_else(|| {
-            trident.filter(|&major| major >= 7).map(|_| Browser {
-                name: BrowserName::MSIE,
-                version: rv.map(|major| (major, 0, 0)),
-            })
+            trident
+                .filter(|&(major, _, _)| major >= 7)
+                .map(|_| Browser {
+                    name: BrowserName::MSIE,
+                    version: rv,
+                })
         });
 
     let engine = if let Some(version) = ladybird {
@@ -331,33 +332,33 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
             name: EngineName::Servo,
             version,
         })
-    } else if let Some(major) = edge_html {
+    } else if let Some(version) = edge_html {
         Some(Engine {
             name: EngineName::EdgeHTML,
-            version: Some((major, 0, 0)),
+            version: Some(version),
         })
     } else if let Some(Browser {
-        version: Some((major, _, _)),
+        version: Some(version),
         ..
     }) = chrome
     {
         Some(Engine {
             name: EngineName::Blink,
-            version: Some((major, 0, 0)),
+            version: Some(version),
         })
     } else if let Some(Browser {
-        version: Some((major, _, _)),
+        version: Some(version),
         ..
     }) = firefox
     {
         Some(Engine {
             name: EngineName::Gecko,
-            version: Some((major, 0, 0)),
+            version: Some(version),
         })
-    } else if has_gecko && let Some(major) = rv {
+    } else if has_gecko && let Some(version) = rv {
         Some(Engine {
             name: EngineName::Gecko,
-            version: Some((major, 0, 0)),
+            version: Some(version),
         })
     } else if has_apple_webkit {
         Some(Engine {
@@ -369,9 +370,9 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
             },
         })
     } else {
-        trident.map(|major| Engine {
+        trident.map(|version| Engine {
             name: EngineName::Trident,
-            version: Some((major, 0, 0)),
+            version: Some(version),
         })
     };
 

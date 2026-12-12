@@ -58,7 +58,7 @@ test("ie outlook comment", () => {
 			is_mobile: false,
 			is_webview: false,
 			is_bot: false,
-			trident: 7,
+			trident: [7, 0, 0],
 			rv: undefined,
 			platform: { name: "Windows", version: null },
 			browser: {
@@ -121,7 +121,7 @@ test("compatible does not swallow next segment", () => {
 			is_mobile: false,
 			is_webview: false,
 			is_bot: true,
-			trident: 7,
+			trident: [7, 0, 0],
 			rv: undefined,
 			platform: { name: "Windows", version: null },
 			browser: {

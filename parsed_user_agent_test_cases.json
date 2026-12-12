@@ -272,7 +272,7 @@
 		"platform": "Android",
 		"platform_version": [6, 0, 1],
 		"engine": "blink",
-		"engine_version": [157, 0, 0],
+		"engine_version": [157, 0, 8103],
 		"browser": "Googlebot",
 		"browser_version": [2, 1, 0]
 	},
@@ -283,7 +283,7 @@
 		"platform": "Android",
 		"platform_version": [6, 0, 1],
 		"engine": "blink",
-		"engine_version": [157, 0, 0],
+		"engine_version": [157, 0, 8103],
 		"browser": "AdsBot-Google-Mobile"
 	},
 	{
@@ -310,7 +310,7 @@
 		"is_bot": true,
 		"platform": null,
 		"engine": "blink",
-		"engine_version": [116, 0, 0],
+		"engine_version": [116, 0, 1938],
 		"browser": "bingbot",
 		"browser_version": [2, 0, 0]
 	},
@@ -514,7 +514,7 @@
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Claude/6.28899.6 Chrome/156.0.8078.100 Safari/537.36 MSIX",
 		"platform": "Windows",
 		"engine": "blink",
-		"engine_version": [156, 0, 0],
+		"engine_version": [156, 0, 8078],
 		"browser": "Claude",
 		"browser_version": [6, 28899, 6]
 	},
@@ -524,7 +524,7 @@
 		"platform": "Android",
 		"platform_version": [16, 0, 0],
 		"engine": "blink",
-		"engine_version": [135, 0, 0],
+		"engine_version": [135, 0, 7049],
 		"browser": "XiaoMi/MiuiBrowser",
 		"browser_version": [14, 67, 2]
 	},
@@ -585,7 +585,7 @@
 		"platform": "Android",
 		"platform_version": [14, 0, 0],
 		"engine": "blink",
-		"engine_version": [157, 0, 0],
+		"engine_version": [157, 0, 8103],
 		"browser": "PayPalMobile"
 	},
 	{
@@ -653,7 +653,7 @@
 		"platform": "Android",
 		"platform_version": [17, 0, 0],
 		"engine": "blink",
-		"engine_version": [157, 0, 0],
+		"engine_version": [157, 0, 8103],
 		"browser": "Facebook",
 		"browser_version": [539, 0, 0]
 	},
@@ -674,7 +674,7 @@
 		"platform": "Android",
 		"platform_version": [10, 0, 0],
 		"engine": "blink",
-		"engine_version": [128, 0, 0],
+		"engine_version": [128, 0, 6613],
 		"browser": "Facebook",
 		"browser_version": [520, 0, 0]
 	},
@@ -818,7 +818,7 @@
 		"user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) SparkDesktop/3.32.5 Chrome/148.0.7778.280 Electron/42.11.18 Safari/537.36",
 		"platform": "Macintosh",
 		"engine": "blink",
-		"engine_version": [148, 0, 0],
+		"engine_version": [148, 0, 7778],
 		"browser": "SparkDesktop",
 		"browser_version": [3, 32, 5]
 	},
@@ -849,7 +849,7 @@
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) BlueMail/1.143.69 Chrome/150.0.7871.212 Electron/43.3.0 Safari/537.36",
 		"platform": "Windows",
 		"engine": "blink",
-		"engine_version": [150, 0, 0],
+		"engine_version": [150, 0, 7871],
 		"browser": "BlueMail",
 		"browser_version": [1, 143, 69]
 	},
@@ -967,7 +967,7 @@
 		"platform": "Android",
 		"platform_version": [6, 0, 1],
 		"engine": "blink",
-		"engine_version": [120, 0, 0],
+		"engine_version": [120, 0, 6099],
 		"browser": "Google-InspectionTool",
 		"browser_version": [1, 0, 0]
 	},
@@ -1042,7 +1042,7 @@
 		"platform": "Android",
 		"platform_version": [10, 0, 0],
 		"engine": "blink",
-		"engine_version": [75, 0, 0],
+		"engine_version": [75, 0, 3770],
 		"browser": "BytedanceWebview"
 	},
 	{
@@ -1052,7 +1052,7 @@
 		"platform": "Android",
 		"platform_version": [16, 0, 0],
 		"engine": "blink",
-		"engine_version": [157, 0, 0],
+		"engine_version": [157, 0, 8103],
 		"browser": "musical_ly_2024800040"
 	},
 	{
@@ -1072,7 +1072,7 @@
 		"platform": "Android",
 		"platform_version": [16, 0, 0],
 		"engine": "blink",
-		"engine_version": [157, 0, 0],
+		"engine_version": [157, 0, 8103],
 		"browser": "Barcelona",
 		"browser_version": [457, 0, 0]
 	},
@@ -1083,7 +1083,7 @@
 		"platform": "Android",
 		"platform_version": [15, 0, 0],
 		"engine": "blink",
-		"engine_version": [157, 0, 0],
+		"engine_version": [157, 0, 8103],
 		"browser": "Pinterest"
 	},
 	{
@@ -1110,7 +1110,7 @@
 		"is_bot": true,
 		"platform": null,
 		"engine": "blink",
-		"engine_version": [119, 0, 0],
+		"engine_version": [119, 0, 6045],
 		"browser": "Amazonbot",
 		"browser_version": [0, 1, 0]
 	},
@@ -1121,7 +1121,7 @@
 		"platform": "Android",
 		"platform_version": [6, 0, 1],
 		"engine": "blink",
-		"engine_version": [157, 0, 0],
+		"engine_version": [157, 0, 8103],
 		"browser": "GoogleOther"
 	},
 	{
@@ -1184,7 +1184,7 @@
 		"platform": "Android",
 		"platform_version": [16, 0, 0],
 		"engine": "blink",
-		"engine_version": [154, 0, 0],
+		"engine_version": [154, 0, 8037],
 		"browser": "YaBrowser",
 		"browser_version": [26, 11, 1]
 	},
@@ -1194,7 +1194,7 @@
 		"platform": "Android",
 		"platform_version": [10, 0, 0],
 		"engine": "blink",
-		"engine_version": [132, 0, 0],
+		"engine_version": [132, 0, 6834],
 		"browser": "HuaweiBrowser",
 		"browser_version": [17, 0, 7]
 	},
@@ -1203,7 +1203,7 @@
 		"platform": "Android",
 		"platform_version": [12, 0, 0],
 		"engine": "blink",
-		"engine_version": [132, 0, 0],
+		"engine_version": [132, 0, 6834],
 		"browser": "HuaweiBrowser",
 		"browser_version": [17, 9, 2]
 	},
@@ -1226,7 +1226,7 @@
 		"user_agent": "Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/79.0.3945.79 Safari/537.36 WebAppManager",
 		"platform": "WebOS",
 		"engine": "blink",
-		"engine_version": [79, 0, 0],
+		"engine_version": [79, 0, 3945],
 		"browser": "WebAppManager"
 	},
 	{
@@ -1257,7 +1257,7 @@
 		"user_agent": "Mozilla/5.0 (X11; Linux x86_64; Quest 3) AppleWebKit/537.36 (KHTML, like Gecko) OculusBrowser/157.0.0.22.15.1116689667 Chrome/157.0.8103.38 VR Safari/537.36",
 		"platform": "Linux",
 		"engine": "blink",
-		"engine_version": [157, 0, 0],
+		"engine_version": [157, 0, 8103],
 		"browser": "OculusBrowser",
 		"browser_version": [157, 0, 0]
 	},
@@ -1265,7 +1265,7 @@
 		"user_agent": "Mozilla/5.0 (X11; Linux x86_64; Quest 2) AppleWebKit/537.36 (KHTML, like Gecko) OculusBrowser/157.0.0.22.15.1116689667 Chrome/157.0.8103.38 VR Safari/537.36",
 		"platform": "Linux",
 		"engine": "blink",
-		"engine_version": [157, 0, 0],
+		"engine_version": [157, 0, 8103],
 		"browser": "OculusBrowser",
 		"browser_version": [157, 0, 0]
 	},
@@ -1273,7 +1273,7 @@
 		"user_agent": "Mozilla/5.0 (X11; Linux x86_64; PICO 4 Ultra OS5.15.7 like Quest) AppleWebKit/537.36 (KHTML, like Gecko) PicoBrowser/4.0.38 Chrome/125.0.6422.53 VR Safari/537.36 OculusBrowser/7.0",
 		"platform": "Linux",
 		"engine": "blink",
-		"engine_version": [125, 0, 0],
+		"engine_version": [125, 0, 6422],
 		"browser": "PicoBrowser",
 		"browser_version": [4, 0, 38]
 	},
@@ -1281,7 +1281,7 @@
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.102 Safari/537.36 Edge/18.18362",
 		"platform": "Windows",
 		"engine": "edgehtml",
-		"engine_version": [18, 0, 0],
+		"engine_version": [18, 18362, 0],
 		"browser": "Edge",
 		"browser_version": [18, 18362, 0]
 	},
@@ -1290,7 +1290,7 @@
 		"is_mobile": true,
 		"platform": "Windows",
 		"engine": "edgehtml",
-		"engine_version": [15, 0, 0],
+		"engine_version": [15, 15254, 0],
 		"browser": "Edge",
 		"browser_version": [15, 15254, 0]
 	},
@@ -1324,28 +1324,28 @@
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; Valve Steam GameOverlay/default/1794536281) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6478.183 Safari/537.36",
 		"platform": "Windows",
 		"engine": "blink",
-		"engine_version": [126, 0, 0],
+		"engine_version": [126, 0, 6478],
 		"browser": "Valve Steam GameOverlay"
 	},
 	{
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; Valve Steam Client/default/1794536281) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6478.183 Safari/537.36",
 		"platform": "Windows",
 		"engine": "blink",
-		"engine_version": [126, 0, 0],
+		"engine_version": [126, 0, 6478],
 		"browser": "Valve Steam Client"
 	},
 	{
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; Valve Steam GameOverlay [Steam Beta Update]/default/1795567705) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6478.183 Safari/537.36",
 		"platform": "Windows",
 		"engine": "blink",
-		"engine_version": [126, 0, 0],
+		"engine_version": [126, 0, 6478],
 		"browser": "Valve Steam GameOverlay"
 	},
 	{
 		"user_agent": "Mozilla/5.0 (X11; Linux x86_64; Valve Steam Gamepad [Steam Deck Stable]/default/1788652215) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6478.183 Safari/537.36",
 		"platform": "Linux",
 		"engine": "blink",
-		"engine_version": [126, 0, 0],
+		"engine_version": [126, 0, 6478],
 		"browser": "Valve Steam Gamepad"
 	},
 	{
