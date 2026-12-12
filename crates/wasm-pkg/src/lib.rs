@@ -15,9 +15,8 @@ struct Output {
     browser_kind: u8,
     engine_ver: [u16; 3],
     browser_ver: [u16; 3],
-    _pad: u16,
-    slice_offset: u32,
-    slice_len: u32,
+    slice_offset: u16,
+    slice_len: u16,
 }
 
 impl Output {
@@ -29,7 +28,6 @@ impl Output {
         browser_kind: 0,
         engine_ver: [0; 3],
         browser_ver: [0; 3],
-        _pad: 0,
         slice_offset: 0,
         slice_len: 0,
     };
@@ -109,8 +107,8 @@ fn encode_output<S: UaSlice>(parsed: &Classification<S>, input_base: usize) -> *
 
     let mut browser_kind: u8 = 0;
     let mut browser_ver: Option<(u16, u16, u16)> = None;
-    let mut slice_offset: u32 = 0;
-    let mut slice_len: u32 = 0;
+    let mut slice_offset: u16 = 0;
+    let mut slice_len: u16 = 0;
 
     if let Some(browser) = parsed.browser {
         browser_ver = browser.version;
@@ -125,9 +123,13 @@ fn encode_output<S: UaSlice>(parsed: &Classification<S>, input_base: usize) -> *
             BrowserName::WKWebView => 6,
             BrowserName::Sliced(name) => {
                 let name_bytes = name.as_bytes();
-                slice_offset = (name_bytes.as_ptr() as usize).saturating_sub(input_base) as u32;
-                slice_len = name_bytes.len() as u32;
-                1
+                if name_bytes.is_empty() {
+                    0
+                } else {
+                    slice_offset = (name_bytes.as_ptr() as usize).saturating_sub(input_base) as u16;
+                    slice_len = (name_bytes.len() - 1) as u16;
+                    1
+                }
             }
         };
     }
@@ -143,7 +145,6 @@ fn encode_output<S: UaSlice>(parsed: &Classification<S>, input_base: usize) -> *
             browser_kind,
             engine_ver: to_ver_array(engine_ver),
             browser_ver: to_ver_array(browser_ver),
-            _pad: 0,
             slice_offset,
             slice_len,
         };
