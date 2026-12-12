@@ -2,6 +2,7 @@ import {
 	type Browser,
 	type BrowserCandidate,
 	BrowserPrecedence,
+	parsePrefixedBrowser,
 	setBrowserCandidate,
 	setBrowserCandidateIfHigher,
 } from "./browser.mts";
@@ -381,19 +382,15 @@ function parseMicrosoftOfficeUa(ua: string): Browser | undefined {
 	if (ua === "Microsoft Office Protocol Discovery") {
 		return { name: ua, version: null };
 	}
-	for (const prefix of [
-		"Microsoft Office Outlook",
-		"Microsoft Office PowerPoint",
-		"Microsoft Office Word",
-	]) {
-		if (ua.startsWith(`${prefix} `)) {
-			return {
-				name: prefix,
-				version: parseVersion(ua.slice(prefix.length + 1)) ?? null,
-			};
-		}
-	}
-	return undefined;
+	return parsePrefixedBrowser(
+		ua,
+		[
+			"Microsoft Office Outlook",
+			"Microsoft Office PowerPoint",
+			"Microsoft Office Word",
+		],
+		parseVersion,
+	);
 }
 
 const BOT_SUFFIXES = [

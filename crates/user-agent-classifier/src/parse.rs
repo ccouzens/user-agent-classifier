@@ -425,12 +425,22 @@ fn parse_microsoft_office_ua<S: UaSlice>(ua: S) -> Option<Browser<S>> {
             version: None,
         });
     }
-    for prefix in [
-        "Microsoft Office Outlook",
-        "Microsoft Office PowerPoint",
-        "Microsoft Office Word",
-    ] {
-        if let Some((name, after)) = ua.split_at_checked(prefix.len())
+    parse_prefixed_browser(
+        ua,
+        &[
+            "Microsoft Office Outlook",
+            "Microsoft Office PowerPoint",
+            "Microsoft Office Word",
+        ],
+    )
+}
+
+pub(super) fn parse_prefixed_browser<S: UaSlice>(
+    input: S,
+    prefixes: &[&str],
+) -> Option<Browser<S>> {
+    for prefix in prefixes {
+        if let Some((name, after)) = input.split_at_checked(prefix.len())
             && name.as_bytes() == prefix.as_bytes()
             && let Some(ver) = after.strip_ascii_prefix(" ")
         {
