@@ -75,30 +75,13 @@ pub unsafe extern "C" fn parse(len: usize) -> *const u8 {
 }
 
 fn encode_output<S: UaSlice>(parsed: &Classification<S>, input_base: usize) -> *const u8 {
-    let mut flags: u8 = 0;
-    if parsed.is_mobile {
-        flags |= 1 << 0;
-    }
-    if parsed.is_webview {
-        flags |= 1 << 1;
-    }
-    if parsed.is_bot {
-        flags |= 1 << 2;
-    }
-
     let (platform_id, platform_ver) = parsed.platform.map_or((0, None), |platform| {
         (platform.name as u8, platform.version)
     });
-    if platform_ver.is_some() {
-        flags |= 1 << 3;
-    }
 
     let (engine_id, engine_ver) = parsed
         .engine
         .map_or((0, None), |engine| (engine.name as u8, engine.version));
-    if engine_ver.is_some() {
-        flags |= 1 << 4;
-    }
 
     let mut browser_kind: u8 = 0;
     let mut browser_ver: Option<(u16, u16, u16)> = None;
@@ -107,9 +90,6 @@ fn encode_output<S: UaSlice>(parsed: &Classification<S>, input_base: usize) -> *
 
     if let Some(browser) = parsed.browser {
         browser_ver = browser.version;
-        if browser_ver.is_some() {
-            flags |= 1 << 5;
-        }
         browser_kind = match browser.name {
             BrowserName::BytedanceWebview => 2,
             BrowserName::Facebook => 3,
@@ -124,6 +104,13 @@ fn encode_output<S: UaSlice>(parsed: &Classification<S>, input_base: usize) -> *
             }
         };
     }
+
+    let flags = u8::from(parsed.is_mobile)
+        | (u8::from(parsed.is_webview) << 1)
+        | (u8::from(parsed.is_bot) << 2)
+        | (u8::from(platform_ver.is_some()) << 3)
+        | (u8::from(engine_ver.is_some()) << 4)
+        | (u8::from(browser_ver.is_some()) << 5);
 
     // SAFETY: Single-threaded WASM instance.
     unsafe {
