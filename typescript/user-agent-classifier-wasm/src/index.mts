@@ -70,39 +70,31 @@ const STATIC_BROWSERS = [
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
-function decodePlatform(id: number, ver: PatchVersion | null): Platform | null {
-	if (id === 0) {
-		return null;
-	}
-	const name = PLATFORM_NAMES[id - 1];
-	if (name === undefined) {
-		return null;
-	}
-	return { name, version: ver };
+function decodeVersion(view: DataView, offset: number): PatchVersion {
+	return [
+		view.getUint16(offset, true),
+		view.getUint16(offset + 2, true),
+		view.getUint16(offset + 4, true),
+	];
 }
 
-function decodeEngine(
+function decodeNamedVersion<T extends string>(
+	names: readonly T[],
 	id: number,
 	view: DataView,
-	outPtr: number,
+	verOffset: number,
 	hasVersion: boolean,
-): Engine | null {
+): { name: T; version: PatchVersion | null } | null {
 	if (id === 0) {
 		return null;
 	}
-	const name = ENGINE_NAMES[id - 1];
+	const name = names[id - 1];
 	if (name === undefined) {
 		return null;
 	}
 	return {
 		name,
-		version: hasVersion
-			? [
-					view.getUint16(outPtr + 10, true),
-					view.getUint16(outPtr + 12, true),
-					view.getUint16(outPtr + 14, true),
-				]
-			: null,
+		version: hasVersion ? decodeVersion(view, verOffset) : null,
 	};
 }
 
@@ -154,28 +146,26 @@ export async function init(
 		const hasEngineVer = (flags & 16) !== 0;
 		const hasBrowserVer = (flags & 32) !== 0;
 
-		const platformId = outView.getUint8(outPtr + 1);
-		const platformVer: PatchVersion | null = hasPlatformVer
-			? [
-					outView.getUint16(outPtr + 2, true),
-					outView.getUint16(outPtr + 4, true),
-					outView.getUint16(outPtr + 6, true),
-				]
-			: null;
-		const platform = decodePlatform(platformId, platformVer);
-
-		const engineId = outView.getUint8(outPtr + 8);
-		const engine = decodeEngine(engineId, outView, outPtr, hasEngineVer);
+		const platform = decodeNamedVersion(
+			PLATFORM_NAMES,
+			outView.getUint8(outPtr + 1),
+			outView,
+			outPtr + 2,
+			hasPlatformVer,
+		);
+		const engine = decodeNamedVersion(
+			ENGINE_NAMES,
+			outView.getUint8(outPtr + 8),
+			outView,
+			outPtr + 10,
+			hasEngineVer,
+		);
 
 		const browserKind = outView.getUint8(outPtr + 9);
 		let browser: Browser | null = null;
 		if (browserKind !== 0) {
-			const browserVer: PatchVersion | null = hasBrowserVer
-				? [
-						outView.getUint16(outPtr + 16, true),
-						outView.getUint16(outPtr + 18, true),
-						outView.getUint16(outPtr + 20, true),
-					]
+			const browserVer = hasBrowserVer
+				? decodeVersion(outView, outPtr + 16)
 				: null;
 			let name: string;
 			if (browserKind === 1) {
