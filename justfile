@@ -37,7 +37,7 @@ test-default:
 test-no-default-features:
     cargo test -p user-agent-classifier --no-default-features
 
-test-ts: build-wasm-pkg
+test-ts: _build-wasm-pkg-bin
     node --test typescript/user-agent-classifier*/tests/*.test.mts
 
 [parallel]
@@ -49,7 +49,10 @@ build-ts-pure:
 build-ts-wasm:
     tsc -p typescript/user-agent-classifier-wasm/tsconfig.json
 
-build-wasm-pkg:
+[parallel]
+build-wasm-pkg: build-ts-wasm _build-wasm-pkg-bin
+
+_build-wasm-pkg-bin:
     mkdir -p typescript/user-agent-classifier-wasm/dist
     RUSTFLAGS="-C link-arg=-zstack-size=512" cargo build -p wasm-pkg --target wasm32-unknown-unknown --release
     cp target/wasm32-unknown-unknown/release/wasm_pkg.wasm typescript/user-agent-classifier-wasm/dist/wasm_pkg.wasm
@@ -59,11 +62,11 @@ build-wasm:
     cp target/wasm32-unknown-unknown/release/wasm_site.wasm site/src/rust_site.wasm
 
 [working-directory('site')]
-dev-site: build-ts build-wasm build-wasm-pkg
+dev-site: build-ts-pure build-wasm build-wasm-pkg
     pnpm exec vite
 
 [working-directory('site')]
-build-site: build-ts build-wasm build-wasm-pkg
+build-site: build-ts-pure build-wasm build-wasm-pkg
     pnpm exec vite build
 
 [working-directory('site')]
@@ -90,7 +93,7 @@ bench-rust:
     test -f crates/benchmarks/data/regexes.yaml || curl -fsSL https://raw.githubusercontent.com/ua-parser/uap-core/73e7340c3ed8055051607b296bf46ead7aa5f19e/regexes.yaml -o crates/benchmarks/data/regexes.yaml
     cargo bench -p benchmarks
 
-bench-ts: build-ts build-wasm-pkg
+bench-ts: build-ts-pure build-wasm-pkg
     node typescript/benchmarks/compare.mts
 
 check-biome:
