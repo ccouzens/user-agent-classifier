@@ -44,15 +44,15 @@ and
 
 ### Browsers & WebViews
 
-| Library                 | Modern & Reduced-UA Browsers      | Legacy Browsers (IE 11)   | In-App WebViews (`Instagram`, `Facebook`, `WeChat`)                                |
-| ----------------------- | --------------------------------- | ------------------------- | ---------------------------------------------------------------------------------- |
-| `user-agent-classifier` | High (omits frozen OS versions)   | High (`MSIE` + `trident`) | Names app + `is_webview` boolean                                                   |
-| `user-agent-parser`     | High (reports frozen OS versions) | High                      | Names app (no WebView flag)                                                        |
-| `woothee`               | High (reports frozen OS versions) | High                      | Generic `Webview` (no app name)                                                    |
-| `ua-parser-js` (v1)     | High (reports frozen OS versions) | High                      | Names app (no WebView flag)                                                        |
-| `ua-parser-js` (v2)     | High (reports frozen OS versions) | High                      | Names app + `browser.type: "inapp"`                                                |
-| `bowser`                | High (reports frozen OS versions) | High                      | Reports `Safari`/`Chrome` on `Instagram`/`Facebook`/`wv` (names `WeChat`, no flag) |
-| `device-detector-js`    | High (reports frozen OS versions) | High                      | Names app (`client.type === "mobile app"`)                                         |
+| Library                 | Modern & Reduced-UA Browsers      | In-App WebViews (`Instagram`, `Facebook`, `WeChat`)                                |
+| ----------------------- | --------------------------------- | ---------------------------------------------------------------------------------- |
+| `user-agent-classifier` | High (omits frozen OS versions)   | Names app + `is_webview` boolean                                                   |
+| `user-agent-parser`     | High (reports frozen OS versions) | Names app (no WebView flag)                                                        |
+| `woothee`               | High (reports frozen OS versions) | Generic `Webview` (no app name)                                                    |
+| `ua-parser-js` (v1)     | High (reports frozen OS versions) | Names app (no WebView flag)                                                        |
+| `ua-parser-js` (v2)     | High (reports frozen OS versions) | Names app + `browser.type: "inapp"`                                                |
+| `bowser`                | High (reports frozen OS versions) | Reports `Safari`/`Chrome` on `Instagram`/`Facebook`/`wv` (names `WeChat`, no flag) |
+| `device-detector-js`    | High (reports frozen OS versions) | Names app (`client.type === "mobile app"`)                                         |
 
 ### AI Crawlers & Modern Bots
 
