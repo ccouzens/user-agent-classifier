@@ -32,27 +32,27 @@ and
 
 ### Overview & Output Fields
 
-| Library                                                                      | Language         | License                      | Fields Returned                                                             |
-| ---------------------------------------------------------------------------- | ---------------- | ---------------------------- | --------------------------------------------------------------------------- |
-| [`user-agent-classifier`](https://github.com/ccouzens/user-agent-classifier) | Rust, TypeScript | MIT                          | `platform`, `engine`, `browser`, `is_mobile`, `is_webview`, `is_bot`        |
-| [`user-agent-parser`](https://github.com/magiclen/user-agent-parser)         | Rust             | MIT (`uap-core`: Apache-2.0) | `product`, `os`, `device` (requires `regexes.yaml` at runtime)              |
-| [`woothee`](https://github.com/woothee/woothee-rust)                         | Rust             | Apache-2.0                   | `name`, `category`, `os`, `os_version`, `browser_type`, `version`, `vendor` |
-| [`ua-parser-js`](https://github.com/faisalman/ua-parser-js) (v1)             | TypeScript / JS  | MIT                          | `browser`, `engine`, `os`, `device`, `cpu`                                  |
-| [`ua-parser-js`](https://github.com/faisalman/ua-parser-js) (v2)             | TypeScript / JS  | AGPL-3.0                     | `browser` (`+type`), `engine`, `os`, `device`, `cpu`                        |
-| [`bowser`](https://github.com/bowser-js/bowser)                              | TypeScript / JS  | MIT                          | `browser`, `os`, `platform`, `engine`                                       |
-| [`device-detector-js`](https://github.com/etienne-martin/device-detector-js) | TypeScript / JS  | LGPL-3.0                     | `client`, `os`, `device`, `bot`                                             |
+| Library                                                                      | Language                      | License                      | Fields Returned                                                             |
+| ---------------------------------------------------------------------------- | ----------------------------- | ---------------------------- | --------------------------------------------------------------------------- |
+| [`user-agent-classifier`](https://github.com/ccouzens/user-agent-classifier) | Rust, TypeScript, WebAssembly | MIT                          | `platform`, `engine`, `browser`, `is_mobile`, `is_webview`, `is_bot`        |
+| [`user-agent-parser`](https://github.com/magiclen/user-agent-parser)         | Rust                          | MIT (`uap-core`: Apache-2.0) | `product`, `os`, `device` (requires `regexes.yaml` at runtime)              |
+| [`woothee`](https://github.com/woothee/woothee-rust)                         | Rust                          | Apache-2.0                   | `name`, `category`, `os`, `os_version`, `browser_type`, `version`, `vendor` |
+| [`ua-parser-js`](https://github.com/faisalman/ua-parser-js) (v1)             | TypeScript / JS               | MIT                          | `browser`, `engine`, `os`, `device`, `cpu`                                  |
+| [`ua-parser-js`](https://github.com/faisalman/ua-parser-js) (v2)             | TypeScript / JS               | AGPL-3.0                     | `browser` (`+type`), `engine`, `os`, `device`, `cpu`                        |
+| [`bowser`](https://github.com/bowser-js/bowser)                              | TypeScript / JS               | MIT                          | `browser`, `os`, `platform`, `engine`                                       |
+| [`device-detector-js`](https://github.com/etienne-martin/device-detector-js) | TypeScript / JS               | LGPL-3.0                     | `client`, `os`, `device`, `bot`                                             |
 
 ### Browsers & WebViews
 
-| Library                 | Modern & Reduced-UA Browsers      | Legacy Browsers (IE 11)        | In-App WebViews (`Instagram`, `Facebook`, `WeChat`)                                |
-| ----------------------- | --------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------- |
-| `user-agent-classifier` | High (omits frozen OS versions)   | Misses IE 11 (`browser: null`) | Names app + `is_webview` boolean                                                   |
-| `user-agent-parser`     | High (reports frozen OS versions) | High                           | Names app (no WebView flag)                                                        |
-| `woothee`               | High (reports frozen OS versions) | High                           | Generic `Webview` (no app name)                                                    |
-| `ua-parser-js` (v1)     | High (reports frozen OS versions) | High                           | Names app (no WebView flag)                                                        |
-| `ua-parser-js` (v2)     | High (reports frozen OS versions) | High                           | Names app + `browser.type: "inapp"`                                                |
-| `bowser`                | High (reports frozen OS versions) | High                           | Reports `Safari`/`Chrome` on `Instagram`/`Facebook`/`wv` (names `WeChat`, no flag) |
-| `device-detector-js`    | High (reports frozen OS versions) | High                           | Names app (`client.type === "mobile app"`)                                         |
+| Library                 | Modern & Reduced-UA Browsers      | Legacy Browsers (IE 11)   | In-App WebViews (`Instagram`, `Facebook`, `WeChat`)                                |
+| ----------------------- | --------------------------------- | ------------------------- | ---------------------------------------------------------------------------------- |
+| `user-agent-classifier` | High (omits frozen OS versions)   | High (`MSIE` + `trident`) | Names app + `is_webview` boolean                                                   |
+| `user-agent-parser`     | High (reports frozen OS versions) | High                      | Names app (no WebView flag)                                                        |
+| `woothee`               | High (reports frozen OS versions) | High                      | Generic `Webview` (no app name)                                                    |
+| `ua-parser-js` (v1)     | High (reports frozen OS versions) | High                      | Names app (no WebView flag)                                                        |
+| `ua-parser-js` (v2)     | High (reports frozen OS versions) | High                      | Names app + `browser.type: "inapp"`                                                |
+| `bowser`                | High (reports frozen OS versions) | High                      | Reports `Safari`/`Chrome` on `Instagram`/`Facebook`/`wv` (names `WeChat`, no flag) |
+| `device-detector-js`    | High (reports frozen OS versions) | High                      | Names app (`client.type === "mobile app"`)                                         |
 
 ### AI Crawlers & Modern Bots
 
@@ -102,12 +102,12 @@ pages, or inspect the CLI benchmark results in
 [typescript/user-agent-classifier/README.md#benchmarks](typescript/user-agent-classifier/README.md#benchmarks)
 (`mitata`).
 
-| Library                 | Relative Throughput & Startup                                                                                                    |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `user-agent-classifier` | Highest throughput in both Rust and TypeScript; zero startup initialization                                                      |
-| `woothee`               | Fast (within ~2.7x of `user-agent-classifier` in native Rust `divan` runs); minimal startup                                      |
-| `bowser`                | Moderate in JS (~5x slower than `user-agent-classifier` in `mitata` runs); fast startup                                          |
-| `ua-parser-js` (v1)     | Moderate in JS (~12x slower than `user-agent-classifier` in `mitata` runs)                                                       |
-| `ua-parser-js` (v2)     | Moderate in JS (~26x slower than `user-agent-classifier` in `mitata` runs)                                                       |
-| `user-agent-parser`     | Slower (~320x slower than `user-agent-classifier` in native Rust `divan` runs); noticeable startup cost compiling `regexes.yaml` |
-| `device-detector-js`    | Slowest (~460x slower than `user-agent-classifier` in `mitata` runs) due to its large device/bot catalog                         |
+| Library                 | Relative Throughput & Startup                                                                                                                                                           |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `user-agent-classifier` | Highest throughput in both Rust and TypeScript (`user-agent-classifier-wasm` is ~3–4× faster than pure TypeScript with async `init()`; pure TypeScript has zero startup initialization) |
+| `woothee`               | Fast (within ~2.7x of `user-agent-classifier` in native Rust `divan` runs); minimal startup                                                                                             |
+| `bowser`                | Moderate in JS (~5x slower than `user-agent-classifier` in `mitata` runs); fast startup                                                                                                 |
+| `ua-parser-js` (v1)     | Moderate in JS (~12x slower than `user-agent-classifier` in `mitata` runs)                                                                                                              |
+| `ua-parser-js` (v2)     | Moderate in JS (~26x slower than `user-agent-classifier` in `mitata` runs)                                                                                                              |
+| `user-agent-parser`     | Slower (~320x slower than `user-agent-classifier` in native Rust `divan` runs); noticeable startup cost compiling `regexes.yaml`                                                        |
+| `device-detector-js`    | Slowest (~460x slower than `user-agent-classifier` in `mitata` runs) due to its large device/bot catalog                                                                                |
