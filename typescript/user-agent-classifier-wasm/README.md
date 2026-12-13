@@ -4,6 +4,11 @@ WebAssembly wrapper for the Rust
 [`user-agent-classifier`](https://github.com/ccouzens/user-agent-classifier)
 crate.
 
+Compared to the pure TypeScript
+[`user-agent-classifier`](https://www.npmjs.com/package/user-agent-classifier)
+package, this package is faster (~4× in Node benchmarks), but requires async
+`init()` setup and bundler/runtime attention for loading `wasm_pkg.wasm`.
+
 ## Usage
 
 ```ts
