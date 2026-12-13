@@ -90,7 +90,7 @@ function decodeNamedVersion<T extends string>(
 	}
 	const name = names[id - 1];
 	if (name === undefined) {
-		return null;
+		throw new Error(`Unknown ID: ${id}`);
 	}
 	return {
 		name,
