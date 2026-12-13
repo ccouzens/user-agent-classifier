@@ -1,7 +1,9 @@
 import Bowser from "bowser";
+import { parseUserAgent as parseDetectBrowser } from "detect-browser";
 import UAParserV1 from "ua-parser-js";
 import { parse } from "user-agent-classifier";
 import { init as initWasm } from "user-agent-classifier-wasm";
+import woothee from "woothee";
 import { loadDeviceDetector, loadUaParserV2 } from "./cdn-parsers.mts";
 
 export type LibraryId =
@@ -10,6 +12,8 @@ export type LibraryId =
 	| "ua-parser-js (v1)"
 	| "ua-parser-js (v2)"
 	| "bowser"
+	| "detect-browser"
+	| "woothee"
 	| "device-detector-js";
 
 export interface LibraryResult {
@@ -78,6 +82,14 @@ const RUNNERS: readonly Runner[] = [
 	{
 		id: "bowser",
 		createBatchRunner: async () => makeBatchFn((ua) => Bowser.parse(ua)),
+	},
+	{
+		id: "detect-browser",
+		createBatchRunner: async () => makeBatchFn(parseDetectBrowser),
+	},
+	{
+		id: "woothee",
+		createBatchRunner: async () => makeBatchFn((ua) => woothee.parse(ua)),
 	},
 	{
 		id: "device-detector-js",

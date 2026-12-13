@@ -4,12 +4,15 @@
 	"type": "module",
 	"dependencies": {
 		"bowser": "^2.15.1",
+		"detect-browser": "^5.3.0",
 		"ua-parser-js": "^1.0.41",
 		"user-agent-classifier": "workspace:*",
-		"user-agent-classifier-wasm": "workspace:*"
+		"user-agent-classifier-wasm": "workspace:*",
+		"woothee": "^1.11.1"
 	},
 	"devDependencies": {
 		"@types/ua-parser-js": "^0.7.39",
+		"@types/woothee": "^1.11.3",
 		"vite": "^8.3.8"
 	}
 }

@@ -88,6 +88,14 @@ const LIBRARIES: readonly ClassifierLibraryMeta<TsLibraryId>[] = [
 		license: "MIT",
 	},
 	{
+		id: "detect-browser",
+		license: "MIT",
+	},
+	{
+		id: "woothee",
+		license: "Apache-2.0",
+	},
+	{
 		id: "device-detector-js",
 		license: "LGPL-3.0",
 	},

@@ -11,6 +11,9 @@ importers:
       bowser:
         specifier: ^2.15.1
         version: 2.15.1
+      detect-browser:
+        specifier: ^5.3.0
+        version: 5.3.0
       ua-parser-js:
         specifier: ^1.0.41
         version: 1.0.41
@@ -20,10 +23,16 @@ importers:
       user-agent-classifier-wasm:
         specifier: workspace:*
         version: link:../typescript/user-agent-classifier-wasm
+      woothee:
+        specifier: ^1.11.1
+        version: 1.11.1
     devDependencies:
       '@types/ua-parser-js':
         specifier: ^0.7.39
         version: 0.7.39
+      '@types/woothee':
+        specifier: ^1.11.3
+        version: 1.11.3
       vite:
         specifier: ^8.3.8
         version: 8.3.8(@types/node@26.6.6)
@@ -33,6 +42,9 @@ importers:
       bowser:
         specifier: ^2.11.0
         version: 2.15.1
+      detect-browser:
+        specifier: ^5.3.0
+        version: 5.3.0
       device-detector-js:
         specifier: ^3.0.3
         version: 3.0.3
@@ -51,10 +63,16 @@ importers:
       user-agent-classifier-wasm:
         specifier: workspace:*
         version: link:../user-agent-classifier-wasm
+      woothee:
+        specifier: ^1.11.1
+        version: 1.11.1
     devDependencies:
       '@types/node':
         specifier: ^24.0.0
         version: 24.19.2
+      '@types/woothee':
+        specifier: ^1.11.3
+        version: 1.11.3
 
   typescript/user-agent-classifier:
     devDependencies:
@@ -205,8 +223,14 @@ packages:
   '@types/ua-parser-js@0.7.39':
     resolution: {integrity: sha512-P/oDfpofrdtF5xw433SPALpdSchtJmY7nsJItf8h3KXqOslkbySh8zq4dSWXH2oTjRvJ5PczVEoCZPow6GicLg==}
 
+  '@types/woothee@1.11.3':
+    resolution: {integrity: sha512-aWPyDLbLVLF+BGYL+SdhB9E5fNilSBNnX5thyCJeOJac/FeDVsmj5ynYiFoocMI9GyJua5Kwr4/zkdqwIMfYFg==}
+
   bowser@2.15.1:
     resolution: {integrity: sha512-ma47ABeUiTsmG4McKDtGCgQSiTCatM97Mlbn13K42N1kPSFE14oN3WFMjtyL4KubhGvQTqYheKl4Qx2bJtMXLQ==}
+
+  detect-browser@5.3.0:
+    resolution: {integrity: sha512-53rsFbGdwMwlF7qvCt0ypLM5V5/Mbl0szB7GPN8y9NCcbknYOeVVXdrXEq+90IwAfrrzt6Hd+u2E2ntakICU8w==}
 
   detect-europe-js@0.1.2:
     resolution: {integrity: sha512-lgdERlL3u0aUdHocoouzT10d9I89VVhk0qNRmll7mXdGfJT1/wqZ2ZLA4oJAjeACPY5fT1wsbq2AT+GkuInsow==}
@@ -405,6 +429,9 @@ packages:
       yaml:
         optional: true
 
+  woothee@1.11.1:
+    resolution: {integrity: sha512-KdArM3MsNa5tlSBSL29w9ouy9MXZoFPeUdPVnL4QZH3iyV8HsqnwbWw2YLiXEx2wAh0bM55dnl0+qDE6KHBlhQ==}
+
 snapshots:
 
   '@emnapi/core@2.0.0-beta.2':
@@ -501,7 +528,11 @@ snapshots:
 
   '@types/ua-parser-js@0.7.39': {}
 
+  '@types/woothee@1.11.3': {}
+
   bowser@2.15.1: {}
+
+  detect-browser@5.3.0: {}
 
   detect-europe-js@0.1.2: {}
 
@@ -637,3 +668,5 @@ snapshots:
     optionalDependencies:
       '@types/node': 26.6.6
       fsevents: 2.3.3
+
+  woothee@1.11.1: {}
