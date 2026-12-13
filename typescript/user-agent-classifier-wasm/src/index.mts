@@ -131,7 +131,9 @@ export async function init(
 
 	const exports = instance.exports as unknown as WasmExports;
 	const buf = exports.memory.buffer;
-	const inView = new Uint8Array(buf, exports.input_ptr(), 64_998);
+	// Must match `MAX_INPUT_LEN` in `src/lib.rs` (remaining space in a single 64 KiB WASM page).
+	const MAX_INPUT_LEN = 64_998;
+	const inView = new Uint8Array(buf, exports.input_ptr(), MAX_INPUT_LEN);
 	const outView = new DataView(buf);
 
 	return function parse(ua: string): Classification {

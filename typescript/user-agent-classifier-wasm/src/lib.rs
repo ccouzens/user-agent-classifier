@@ -4,6 +4,8 @@ use core::cell::UnsafeCell;
 
 use user_agent_classifier::{BrowserName, Classification, UaSlice};
 
+// 65_536 (1 WASM page) - 512 (shadow stack via `-zstack-size=512`) - 26 (`Output` struct) - 0 (`.rodata` eliminated by LTO).
+// Must stay in sync with `src/index.mts`; `tests/classifier.test.mts` enforces the 1-page total.
 const MAX_INPUT_LEN: usize = 64_998;
 
 #[repr(C)]
