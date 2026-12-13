@@ -36,10 +36,11 @@ and
 | ---------------------------------------------------------------------------- | ----------------------------- | ---------------------------- | --------------------------------------------------------------------------- |
 | [`user-agent-classifier`](https://github.com/ccouzens/user-agent-classifier) | Rust, TypeScript, WebAssembly | MIT                          | `platform`, `engine`, `browser`, `is_mobile`, `is_webview`, `is_bot`        |
 | [`user-agent-parser`](https://github.com/magiclen/user-agent-parser)         | Rust                          | MIT (`uap-core`: Apache-2.0) | `product`, `os`, `device` (requires `regexes.yaml` at runtime)              |
-| [`woothee`](https://github.com/woothee/woothee-rust)                         | Rust                          | Apache-2.0                   | `name`, `category`, `os`, `os_version`, `browser_type`, `version`, `vendor` |
+| [`woothee`](https://github.com/woothee/woothee-rust)                         | Rust, TypeScript / JS         | Apache-2.0                   | `name`, `category`, `os`, `os_version`, `browser_type`, `version`, `vendor` |
 | [`ua-parser-js`](https://github.com/faisalman/ua-parser-js) (v1)             | TypeScript / JS               | MIT                          | `browser`, `engine`, `os`, `device`, `cpu`                                  |
 | [`ua-parser-js`](https://github.com/faisalman/ua-parser-js) (v2)             | TypeScript / JS               | AGPL-3.0                     | `browser` (`+type`), `engine`, `os`, `device`, `cpu`                        |
 | [`bowser`](https://github.com/bowser-js/bowser)                              | TypeScript / JS               | MIT                          | `browser`, `os`, `platform`, `engine`                                       |
+| [`detect-browser`](https://github.com/DamonOehlman/detect-browser)           | TypeScript / JS               | MIT                          | `name`, `version`, `os`, `type`                                             |
 | [`device-detector-js`](https://github.com/etienne-martin/device-detector-js) | TypeScript / JS               | LGPL-3.0                     | `client`, `os`, `device`, `bot`                                             |
 
 ### Browsers & WebViews
@@ -52,6 +53,7 @@ and
 | `ua-parser-js` (v1)     | High (reports frozen OS versions) | Names app (no WebView flag)                                                        |
 | `ua-parser-js` (v2)     | High (reports frozen OS versions) | Names app + `browser.type: "inapp"`                                                |
 | `bowser`                | High (reports frozen OS versions) | Reports `Safari`/`Chrome` on `Instagram`/`Facebook`/`wv` (names `WeChat`, no flag) |
+| `detect-browser`        | High (reports frozen OS versions) | Names some apps (`instagram`); `type: "browser"` (no WebView flag)                 |
 | `device-detector-js`    | High (reports frozen OS versions) | Names app (`client.type === "mobile app"`)                                         |
 
 ### AI Crawlers & Modern Bots
@@ -64,6 +66,7 @@ and
 | `ua-parser-js` (v1)     | Lacks a dedicated bot flag (`WebKit`/`Chrome` on many bots)                                                                                                                                  |
 | `ua-parser-js` (v2)     | `browser.type: "crawler"`; moderate coverage (`HeadlessChrome` yes; some AI bots missed)                                                                                                     |
 | `bowser`                | `platform.type === "bot"`; detects `GPTBot`, `ClaudeBot`, `PerplexityBot`, `OAI-SearchBot`, `Meta-*`; misses `HeadlessChrome` and `OAI-AdsBot`                                               |
+| `detect-browser`        | `type === "bot"` (`bot: true`); matches generic bot patterns (`GPTBot`), misses `HeadlessChrome`                                                                                             |
 | `device-detector-js`    | `bot` object (`name`, `category`, `url`, `producer`); high coverage across modern crawlers and bots                                                                                          |
 
 ### Email Clients & Image Proxies
@@ -76,6 +79,7 @@ and
 | `ua-parser-js` (v1)     | Low (misses `OneOutlook`, `Thunderbird`, and image proxies)                                             |
 | `ua-parser-js` (v2)     | Adds `browser.type: "email"` / `"fetcher"`                                                              |
 | `bowser`                | Detects `YahooMailProxy`; misses `OneOutlook`, `Thunderbird`, `GoogleImageProxy`, and `SuperhumanProxy` |
+| `detect-browser`        | Low (returns `null` on `Thunderbird`, misclassifies `YahooMailProxy` as `edge`)                         |
 | `device-detector-js`    | Moderate (`client.type === "mobile app"` / `"browser"` for email apps; partial proxy coverage)          |
 
 ### Hardware Device Brand & Model
@@ -88,6 +92,7 @@ and
 | `ua-parser-js` (v1)     | Good (`device.vendor`, `device.model`, plus `cpu.architecture`) |
 | `ua-parser-js` (v2)     | Good (`device.vendor`, `device.model`, plus `cpu.architecture`) |
 | `bowser`                | Partial (`platform.vendor`, `platform.model`)                   |
+| `detect-browser`        | Not extracted                                                   |
 | `device-detector-js`    | Highest (largest `device.brand` / `device.model` catalog)       |
 
 ### Performance
@@ -102,12 +107,13 @@ pages, or inspect the CLI benchmark results in
 [typescript/user-agent-classifier/README.md#benchmarks](typescript/user-agent-classifier/README.md#benchmarks)
 (`mitata`).
 
-| Library                 | Relative Throughput & Startup                                                                                                                                                           |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `user-agent-classifier` | Highest throughput in both Rust and TypeScript (`user-agent-classifier-wasm` is ~3–4× faster than pure TypeScript with async `init()`; pure TypeScript has zero startup initialization) |
-| `woothee`               | Fast (within ~2.7x of `user-agent-classifier` in native Rust `divan` runs); minimal startup                                                                                             |
-| `bowser`                | Moderate in JS (~5x slower than `user-agent-classifier` in `mitata` runs); fast startup                                                                                                 |
-| `ua-parser-js` (v1)     | Moderate in JS (~12x slower than `user-agent-classifier` in `mitata` runs)                                                                                                              |
-| `ua-parser-js` (v2)     | Moderate in JS (~26x slower than `user-agent-classifier` in `mitata` runs)                                                                                                              |
-| `user-agent-parser`     | Slower (~320x slower than `user-agent-classifier` in native Rust `divan` runs); noticeable startup cost compiling `regexes.yaml`                                                        |
-| `device-detector-js`    | Slowest (~460x slower than `user-agent-classifier` in `mitata` runs) due to its large device/bot catalog                                                                                |
+| Library                 | Relative Throughput & Startup                                                                                                                                             |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `user-agent-classifier` | Highest throughput in Rust and WASM (`user-agent-classifier-wasm` is ~2.5× faster than `woothee` and ~4.5× faster than pure TypeScript); pure TypeScript has zero startup |
+| `woothee`               | Very fast (~2.7× slower than `user-agent-classifier` in native Rust `divan`; `829 µs` vs `335 µs` WASM / `1.50 ms` pure TS in `mitata`); minimal startup                  |
+| `detect-browser`        | Very fast in JS (`1.04 ms` in `mitata` — faster than pure TypeScript, ~3.1× slower than `user-agent-classifier-wasm`); minimal startup                                    |
+| `bowser`                | Moderate in JS (~5.05 ms in `mitata` — ~3.4× slower than pure TypeScript, ~15× slower than WASM); fast startup                                                            |
+| `ua-parser-js` (v1)     | Moderate in JS (~11.55 ms in `mitata` — ~7.7× slower than pure TypeScript, ~34× slower than WASM)                                                                         |
+| `ua-parser-js` (v2)     | Slow in JS (~36.38 ms in `mitata` — ~24× slower than pure TypeScript, ~109× slower than WASM)                                                                             |
+| `user-agent-parser`     | Slower (~320× slower than `user-agent-classifier` in native Rust `divan` runs); noticeable startup cost compiling `regexes.yaml`                                          |
+| `device-detector-js`    | Slowest (~520 ms in `mitata` — ~347× slower than pure TypeScript, ~1550× slower than WASM) due to its large device/bot catalog                                            |

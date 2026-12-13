@@ -10,6 +10,8 @@ const LIBRARIES: readonly LibraryId[] = [
 	"ua-parser-js (v1)",
 	"ua-parser-js (v2)",
 	"bowser",
+	"detect-browser",
+	"woothee",
 	"device-detector-js",
 ];
 

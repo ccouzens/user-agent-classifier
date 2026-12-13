@@ -1,6 +1,8 @@
 import Bowser from "bowser";
+import { parseUserAgent as parseDetectBrowser } from "detect-browser";
 import UAParserV1 from "ua-parser-js";
 import { parse } from "user-agent-classifier";
+import woothee from "woothee";
 import {
 	loadDeviceDetector,
 	loadUaParserV2,
@@ -13,6 +15,8 @@ export type TsLibraryId =
 	| "ua-parser-js (v1)"
 	| "ua-parser-js (v2)"
 	| "bowser"
+	| "detect-browser"
+	| "woothee"
 	| "device-detector-js";
 
 export type TsClassifierRequest = {
@@ -39,6 +43,8 @@ const slots: Record<TsLibraryId, SlotState> = {
 	"ua-parser-js (v1)": { status: "ready", fn: UAParserV1 },
 	"ua-parser-js (v2)": { status: "loading" },
 	bowser: { status: "ready", fn: (ua) => Bowser.parse(ua) },
+	"detect-browser": { status: "ready", fn: parseDetectBrowser },
+	woothee: { status: "ready", fn: (ua) => woothee.parse(ua) },
 	"device-detector-js": { status: "loading" },
 };
 

@@ -2,12 +2,14 @@
 
 import { readFile } from "node:fs/promises";
 import Bowser from "bowser";
+import { parseUserAgent as parseDetectBrowser } from "detect-browser";
 import DeviceDetector from "device-detector-js";
 import { bench, do_not_optimize, run } from "mitata";
 import { UAParser } from "ua-parser-js";
 import UAParserV1 from "ua-parser-js-v1";
 import { parse } from "user-agent-classifier";
 import { init as initWasm } from "user-agent-classifier-wasm";
+import woothee from "woothee";
 import cases from "../../parsed_user_agent_test_cases.json" with {
 	type: "json",
 };
@@ -49,6 +51,18 @@ bench(`ua-parser-js (v2) (${corpus.length} UAs)`, () => {
 bench(`bowser (${corpus.length} UAs)`, () => {
 	for (const ua of corpus) {
 		do_not_optimize(Bowser.parse(ua));
+	}
+});
+
+bench(`detect-browser (${corpus.length} UAs)`, () => {
+	for (const ua of corpus) {
+		do_not_optimize(parseDetectBrowser(ua));
+	}
+});
+
+bench(`woothee (${corpus.length} UAs)`, () => {
+	for (const ua of corpus) {
+		do_not_optimize(woothee.parse(ua));
 	}
 });
 
