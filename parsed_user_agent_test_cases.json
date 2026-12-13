@@ -1464,5 +1464,37 @@
 		"platform": null,
 		"engine": null,
 		"browser": "LibreOffice"
+	},
+	{
+		"user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 YaBrowser/26.12.0.3299.10 SA/3 Mobile/15E148 Safari/604.1",
+		"is_mobile": true,
+		"is_webview": true,
+		"platform": "iPhone",
+		"platform_version": [27, 2, 1],
+		"engine": "webkit",
+		"engine_version": [27, 0, 0],
+		"browser": "YaBrowser",
+		"browser_version": [26, 12, 0]
+	},
+	{
+		"user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 CriOS/156.0.8078.3299 YaBrowser/26.12.0.3299.10 SA/3 TA/6.1 Mobile/15E148 Safari/604.1",
+		"is_mobile": true,
+		"is_webview": true,
+		"platform": "iPhone",
+		"platform_version": [27, 2, 1],
+		"engine": "webkit",
+		"engine_version": [27, 0, 0],
+		"browser": "YaBrowser",
+		"browser_version": [26, 12, 0]
+	},
+	{
+		"user_agent": "Mozilla/5.0 (Linux; x86_64; Android 17; Acer Googlebook 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.118 YaBrowser/26.12.1.118.00 SAPublic/0 Mobile Safari/537.36",
+		"is_mobile": true,
+		"platform": "Android",
+		"platform_version": [17, 0, 0],
+		"engine": "blink",
+		"engine_version": [156, 0, 8078],
+		"browser": "YaBrowser",
+		"browser_version": [26, 12, 1]
 	}
 ]

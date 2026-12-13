@@ -58,6 +58,12 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 			"Mozilla/5.0 (Linux; Android 16; POCO C75 Build/BP2A.250605.031.A3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.7049.79 Mobile Safari/537.36 XiaoMi/MiuiBrowser/14.67.2-gn",
 		"Yandex Browser (Android)":
 			"Mozilla/5.0 (Linux; arm_64; Android 16; 2406APNFAG) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.8037.130 YaBrowser/26.11.1.130.00 Mobile Safari/537.36",
+		"Yandex Browser (Android, SAPublic)":
+			"Mozilla/5.0 (Linux; x86_64; Android 17; Acer Googlebook 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.118 YaBrowser/26.12.1.118.00 SAPublic/0 Mobile Safari/537.36",
+		"Yandex Browser (iPhone)":
+			"Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 YaBrowser/26.12.0.3299.10 SA/3 Mobile/15E148 Safari/604.1",
+		"Yandex Browser (iPhone, CriOS)":
+			"Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 CriOS/156.0.8078.3299 YaBrowser/26.12.0.3299.10 SA/3 TA/6.1 Mobile/15E148 Safari/604.1",
 		"Huawei Browser (Android)":
 			"Mozilla/5.0 (Linux; Android 10; JNY-LX1; HMSCore 6.16.4.372) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.6834.79 HuaweiBrowser/17.0.7.302 Mobile Safari/537.36",
 		"Huawei Browser (HarmonyOS)":
