@@ -33,9 +33,8 @@ const parse = await init(
 
 ## How It Works
 
-- **Single 64 KiB page:** Zero heap allocations inside WASM (`#![no_std]`), a
-  512-byte shadow stack, a 26-byte `#[repr(C)]` output struct, and a 64,998-byte
-  static input buffer all fit in a single WebAssembly memory page.
+- **Single 64 KiB page:** Zero heap allocations inside WASM (`#![no_std]`),
+  fitting in a single WebAssembly memory page.
 - **Full UTF-8 support via ASCII byte operations:** JavaScript encodes the
   `User-Agent` string to UTF-8 with `TextEncoder.encodeInto`, and the Rust WASM
   core parses `&[u8]` directly. Because every delimiter, whitespace, and digit
