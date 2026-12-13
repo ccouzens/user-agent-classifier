@@ -41,16 +41,16 @@ test-ts: _build-wasm-pkg-bin
     node --test typescript/user-agent-classifier*/tests/*.test.mts
 
 [parallel]
-build-ts: build-ts-pure build-ts-wasm
+build-ts: build-ts-pure _build-ts-wasm
 
 build-ts-pure:
     tsc -p typescript/user-agent-classifier/tsconfig.json
 
-build-ts-wasm:
+_build-ts-wasm:
     tsc -p typescript/user-agent-classifier-wasm/tsconfig.json
 
 [parallel]
-build-wasm-pkg: build-ts-wasm _build-wasm-pkg-bin
+build-wasm-pkg: _build-ts-wasm _build-wasm-pkg-bin
 
 _build-wasm-pkg-bin:
     mkdir -p typescript/user-agent-classifier-wasm/dist
