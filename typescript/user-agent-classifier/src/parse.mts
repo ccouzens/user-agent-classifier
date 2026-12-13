@@ -95,6 +95,9 @@ export function parse(ua: string): Classification {
 					case "Darwin":
 					case "WebView":
 					case "denylistedbackend":
+					case "SA":
+					case "TA":
+					case "SAPublic":
 						break;
 					case "Gecko":
 						hasGecko = true;

@@ -107,7 +107,8 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                 let mut set_specific = false;
                 match name.as_bytes() {
                     b"Mozilla" | b"FBNV" | b"NW" | b"NV" | b"Electron" | b"CFNetwork"
-                    | b"Darwin" | b"WebView" | b"denylistedbackend" => {}
+                    | b"Darwin" | b"WebView" | b"denylistedbackend" | b"SA" | b"TA"
+                    | b"SAPublic" => {}
                     b"Gecko" => has_gecko = true,
                     b"AppleWebKit" => has_apple_webkit = true,
                     b"Mobile" => is_mobile = true,
