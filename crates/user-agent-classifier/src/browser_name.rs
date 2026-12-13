@@ -15,10 +15,10 @@ borrowing from the input slice.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[allow(clippy::upper_case_acronyms)]
 pub enum BrowserName<S> {
-    MSIE,
-    Facebook,
     BytedanceWebview,
+    Facebook,
     LinkPresentation,
+    MSIE,
     WKWebView,
     Sliced(S),
 }
@@ -26,10 +26,10 @@ pub enum BrowserName<S> {
 impl<S> BrowserName<S> {
     const fn as_known_str(&self) -> Option<&'static str> {
         match self {
-            Self::MSIE => Some("MSIE"),
-            Self::Facebook => Some("Facebook"),
             Self::BytedanceWebview => Some("BytedanceWebview"),
+            Self::Facebook => Some("Facebook"),
             Self::LinkPresentation => Some("LinkPresentation"),
+            Self::MSIE => Some("MSIE"),
             Self::WKWebView => Some("WKWebView"),
             Self::Sliced(_) => None,
         }

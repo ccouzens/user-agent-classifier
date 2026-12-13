@@ -1,10 +1,12 @@
 import Bowser from "bowser";
 import UAParserV1 from "ua-parser-js";
 import { parse } from "user-agent-classifier";
+import { init as initWasm } from "user-agent-classifier-wasm";
 import { loadDeviceDetector, loadUaParserV2 } from "./cdn-parsers.mts";
 
 export type LibraryId =
 	| "user-agent-classifier"
+	| "user-agent-classifier-wasm"
 	| "ua-parser-js (v1)"
 	| "ua-parser-js (v2)"
 	| "bowser"
@@ -60,6 +62,10 @@ const RUNNERS: readonly Runner[] = [
 	{
 		id: "user-agent-classifier",
 		createBatchRunner: async () => makeBatchFn(parse),
+	},
+	{
+		id: "user-agent-classifier-wasm",
+		createBatchRunner: async () => makeBatchFn(await initWasm()),
 	},
 	{
 		id: "ua-parser-js (v1)",

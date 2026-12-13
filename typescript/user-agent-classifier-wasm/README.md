@@ -1,0 +1,49 @@
+# user-agent-classifier-wasm
+
+WebAssembly wrapper for the Rust
+[`user-agent-classifier`](https://github.com/ccouzens/user-agent-classifier)
+crate.
+
+Compared to the pure TypeScript
+[`user-agent-classifier`](https://www.npmjs.com/package/user-agent-classifier)
+package, this package is faster (~4× in Node benchmarks), but requires async
+`init()` setup and bundler/runtime attention for loading `wasm_pkg.wasm`.
+
+## Usage
+
+```ts
+import { init } from "user-agent-classifier-wasm";
+
+const parse = await init();
+
+const result = parse(
+	"Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+);
+```
+
+In Node.js or environments without
+`fetch(new URL("./wasm_pkg.wasm", import.meta.url))` support, pass the WASM
+bytes or compiled module to `init(...)`:
+
+```ts
+import { readFile } from "node:fs/promises";
+import { init } from "user-agent-classifier-wasm";
+
+const parse = await init(
+	await readFile(
+		new URL(import.meta.resolve("user-agent-classifier-wasm/wasm_pkg.wasm")),
+	),
+);
+```
+
+## How It Works
+
+- **Single 64 KiB page:** Zero heap allocations inside WASM (`#![no_std]`),
+  fitting in a single WebAssembly memory page.
+- **Full UTF-8 support via ASCII byte operations:** JavaScript encodes the
+  `User-Agent` string to UTF-8 with `TextEncoder.encodeInto`, and the Rust WASM
+  core parses `&[u8]` directly. Because every delimiter, whitespace, and digit
+  check in `user-agent-classifier` is ASCII (`<= 0x7F`), and ASCII bytes never
+  appear inside multi-byte UTF-8 sequences (`0x80..=0xFF`), byte-level splitting
+  always lands on valid UTF-8 character boundaries. This produces identical
+  results to `&str` while avoiding redundant UTF-8 boundary checks.

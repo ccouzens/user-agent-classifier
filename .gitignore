@@ -2,5 +2,6 @@
 /crates/benchmarks/data/
 /site/src/rust_site.wasm
 /typescript/user-agent-classifier/dist
+/typescript/user-agent-classifier-wasm/dist
 /site/dist
 node_modules/
