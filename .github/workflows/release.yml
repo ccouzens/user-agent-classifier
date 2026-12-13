@@ -44,8 +44,11 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Run checks
         run: just check
-      - name: Build TypeScript package
-        run: just build-ts
-      - name: Publish to npm
+      - name: Build TypeScript packages
+        run: just build-ts-pure build-wasm-pkg
+      - name: Publish user-agent-classifier to npm
         working-directory: typescript/user-agent-classifier
+        run: npm stage publish --provenance --access public
+      - name: Publish user-agent-classifier-wasm to npm
+        working-directory: typescript/user-agent-classifier-wasm
         run: npm stage publish --provenance --access public
