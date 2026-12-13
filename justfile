@@ -40,8 +40,13 @@ test-no-default-features:
 test-ts: build-wasm-pkg
     node --test typescript/user-agent-classifier*/tests/*.test.mts
 
-build-ts:
+[parallel]
+build-ts: build-ts-pure build-ts-wasm
+
+build-ts-pure:
     tsc -p typescript/user-agent-classifier/tsconfig.json
+
+build-ts-wasm:
     tsc -p typescript/user-agent-classifier-wasm/tsconfig.json
 
 build-wasm-pkg:
