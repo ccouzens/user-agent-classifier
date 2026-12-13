@@ -1,7 +1,6 @@
 {
 	"name": "user-agent-classifier-wasm",
 	"version": "0.1.19",
-	"private": true,
 	"description": "WebAssembly wrapper for the Rust User-Agent classifier.",
 	"license": "MIT",
 	"type": "module",
@@ -13,9 +12,21 @@
 		"./wasm_pkg.wasm": "./dist/wasm_pkg.wasm"
 	},
 	"files": [
-		"dist"
+		"dist",
+		"README.md"
 	],
 	"devDependencies": {
 		"@types/node": "^26.6.6"
+	},
+	"keywords": [
+		"browser",
+		"observability",
+		"parser",
+		"user-agent"
+	],
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/ccouzens/user-agent-classifier.git",
+		"directory": "typescript/user-agent-classifier-wasm"
 	}
 }
