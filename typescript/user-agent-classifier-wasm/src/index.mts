@@ -51,7 +51,17 @@ export interface Browser {
 }
 
 export interface Classification {
+	/**
+	 * `true` when a `Mobile` token is present in the `User-Agent` (platform
+	 * tokens alone such as `Android` on tablets or `iPad` do not set `is_mobile`).
+	 */
 	readonly is_mobile: boolean;
+	/**
+	 * `true` when `!is_bot` and the `User-Agent` indicates an embedded WebView,
+	 * in-app browser, or `WKWebView`-based browser (including non-Safari iOS
+	 * browsers such as `CriOS`, `FxiOS`, and `EdgiOS`, which run on `WKWebView`
+	 * and inject custom JavaScript).
+	 */
 	readonly is_webview: boolean;
 	readonly is_bot: boolean;
 	readonly platform: Platform | null;
