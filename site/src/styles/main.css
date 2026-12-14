@@ -49,7 +49,6 @@ textarea,
 }
 
 header,
-main,
 footer {
 	padding-inline: max(
 			1.25rem,
@@ -103,7 +102,13 @@ header nav a[aria-current="page"] {
 main {
 	flex: 1;
 	background: var(--bg);
-	padding-block: 2rem 3rem;
+	padding: 2rem max(1.25rem, env(safe-area-inset-right)) 3rem
+		max(1.25rem, env(safe-area-inset-left));
+}
+
+main > :not(.comparison-grid) {
+	max-width: var(--max-w);
+	margin-inline: auto;
 }
 
 h1 {
@@ -122,7 +127,7 @@ p {
 }
 
 main > p:first-of-type {
-	margin: 0 0 1.5rem;
+	margin-block: 0 1.5rem;
 	font-size: 1.05rem;
 }
 
@@ -131,7 +136,7 @@ main > p:first-of-type {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(16.25rem, 100%), 1fr));
 	gap: 1rem;
-	margin: 1.5rem 0;
+	margin-block: 1.5rem;
 }
 
 .card,
@@ -164,17 +169,6 @@ main > p:first-of-type {
 
 .panel > :first-child {
 	margin-top: 0;
-}
-
-main:has(> .comparison-grid) {
-	padding-inline: max(1.25rem, env(safe-area-inset-left))
-		max(1.25rem, env(safe-area-inset-right));
-}
-
-main:has(> .comparison-grid) > :not(.comparison-grid) {
-	width: 100%;
-	max-width: var(--max-w);
-	margin-inline: auto;
 }
 
 .comparison-grid {
