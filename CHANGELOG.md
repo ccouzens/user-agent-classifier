@@ -13,7 +13,8 @@ and this project adheres to
 - Declared Rust MSRV `1.88` (`rust-version = "1.88"`) in `Cargo.toml` and
   inherited it across all workspace crates.
 - Documented minimum supported browsers and runtimes in the
-  `user-agent-classifier` and `user-agent-classifier-wasm` package READMEs.
+  `user-agent-classifier` and `user-agent-classifier-wasm` package READMEs and
+  declared `engines.node` (`>=15` and `>=18`) in their `package.json` files.
 
 ## [0.1.25] - 2026-12-14
 
