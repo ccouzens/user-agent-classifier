@@ -1,3 +1,5 @@
+import { formatYamlFromJson } from "./format-yaml.mts";
+
 export interface PanelBadge {
 	readonly text: string;
 	readonly className: "badge-true" | "badge-false";
@@ -38,7 +40,7 @@ export function createPanel(options: PanelOptions): HTMLElement {
 	if (options.json !== undefined) {
 		const pre = document.createElement("pre");
 		pre.className = "json-output";
-		pre.textContent = options.json;
+		pre.textContent = formatYamlFromJson(options.json);
 		section.appendChild(pre);
 	}
 
