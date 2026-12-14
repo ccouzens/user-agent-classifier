@@ -12,3 +12,4 @@ license = "MIT"
 [profile.release]
 lto = true
 panic = "abort"
+strip = "symbols"
