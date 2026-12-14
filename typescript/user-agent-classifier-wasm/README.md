@@ -47,3 +47,17 @@ const parse = await init(
   appear inside multi-byte UTF-8 sequences (`0x80..=0xFF`), byte-level splitting
   always lands on valid UTF-8 character boundaries. This produces identical
   results to `&str` while avoiding redundant UTF-8 boundary checks.
+
+## Compatibility
+
+The WASM binary uses only WASM MVP instructions; minimum supported environments
+are determined by the JavaScript wrapper:
+
+| Environment         | Minimum Version                                     | Limiting Feature                                  |
+| ------------------- | --------------------------------------------------- | ------------------------------------------------- |
+| Chrome              | **74+**                                             | `TextEncoder.prototype.encodeInto()`              |
+| Edge                | **79+**                                             | `TextEncoder.prototype.encodeInto()`              |
+| Firefox             | **66+**                                             | `TextEncoder.prototype.encodeInto()`              |
+| Safari / iOS Safari | **15.0+**                                           | `WebAssembly.instantiateStreaming()`              |
+| Node.js             | **14.0+** (`BufferSource`) / **18.0+** (`Response`) | `??` + ESM `"exports"` / `instantiateStreaming()` |
+| Deno / Bun          | **1.0+ / 0.1+**                                     | `encodeInto()` / `instantiateStreaming()`         |
