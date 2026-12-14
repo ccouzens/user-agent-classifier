@@ -18,7 +18,7 @@ export interface Classification {
 	 * `true` when `!is_bot` and the `User-Agent` indicates an embedded WebView,
 	 * in-app browser, or `WKWebView`-based browser:
 	 *
-	 * - On `Android`: `; wv`, `WebView/...`, Facebook in-app tokens (`FBAN`/`FB_IAB`/`FBAV`), or `Blink` with `Version/4.0`.
+	 * - On `Android`: `; wv`, Facebook in-app tokens (`FBAN`/`FB_IAB`/`FBAV`), or `Blink` with `Version/4.0`.
 	 * - On `iPhone`, `iPad`, or `Macintosh`: `WebKit` with any browser other than `Safari` (deliberately including standalone iOS browsers like `CriOS`, `FxiOS`, and `EdgiOS`, which run on `WKWebView` and inject custom JavaScript).
 	 */
 	readonly is_webview: boolean;

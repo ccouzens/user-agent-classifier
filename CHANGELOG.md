@@ -8,6 +8,8 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.1.26] - 2026-12-14
+
 ### Added
 
 - Declared Rust MSRV `1.95` (`rust-version = "1.95"`) in `Cargo.toml` and
@@ -15,6 +17,11 @@ and this project adheres to
 - Documented minimum supported browsers and runtimes in the
   `user-agent-classifier` and `user-agent-classifier-wasm` package READMEs and
   declared `engines.node` (`>=15` and `>=18.1`) in their `package.json` files.
+
+### Changed
+
+- Removed unimplemented `WebView/...` Android trigger from `is_webview`
+  documentation in Rust and TypeScript.
 
 ## [0.1.25] - 2026-12-14
 
@@ -185,7 +192,9 @@ and this project adheres to
 - Initial tagged release in git history.
 
 [Unreleased]:
-	https://github.com/ccouzens/user-agent-classifier/compare/v0.1.25...HEAD
+	https://github.com/ccouzens/user-agent-classifier/compare/v0.1.26...HEAD
+[0.1.26]:
+	https://github.com/ccouzens/user-agent-classifier/compare/v0.1.25...v0.1.26
 [0.1.25]:
 	https://github.com/ccouzens/user-agent-classifier/compare/v0.1.24...v0.1.25
 [0.1.24]:
