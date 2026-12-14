@@ -13,13 +13,12 @@ export type ClassifierLibraryState =
 export interface ClassifierPageOptions<TId extends string> {
 	readonly libraries: readonly ClassifierLibraryMeta<TId>[];
 	readonly createWorker: () => Worker;
-	readonly loadExtraPanels?: () => Promise<readonly HTMLElement[]>;
 }
 
 export function initClassifierPage<TId extends string>(
 	options: ClassifierPageOptions<TId>,
 ): void {
-	const { libraries, createWorker, loadExtraPanels } = options;
+	const { libraries, createWorker } = options;
 
 	const uaInput = getElement("ua-input", HTMLTextAreaElement);
 	const presetSelect = getElement("ua-preset", HTMLSelectElement);
@@ -31,7 +30,6 @@ export function initClassifierPage<TId extends string>(
 		states.set(lib.id, { status: "loading" });
 	}
 
-	let extraPanels: readonly HTMLElement[] = [];
 	let latestRequestId = 0;
 
 	const worker = createWorker();
@@ -44,10 +42,6 @@ export function initClassifierPage<TId extends string>(
 		presetSelect.value = hasMatchingPreset ? ua : "";
 
 		const panels: HTMLElement[] = [];
-
-		if (ua === navigator.userAgent) {
-			panels.push(...extraPanels);
-		}
 
 		for (const lib of libraries) {
 			const badges: PanelBadge[] = [
@@ -127,13 +121,6 @@ export function initClassifierPage<TId extends string>(
 	uaInput.value = navigator.userAgent;
 	render();
 	requestClassify();
-
-	if (loadExtraPanels !== undefined) {
-		void loadExtraPanels().then((panels) => {
-			extraPanels = panels;
-			render();
-		});
-	}
 
 	uaInput.addEventListener("input", () => {
 		render();
