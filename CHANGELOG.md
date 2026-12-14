@@ -84,8 +84,97 @@ and this project adheres to
 
 - Renamed `reported_platform` to `platform` and flattened JSON output.
 - Unified `Engine` as `Option<Engine>` with `EngineName` and 3-tuple version.
-- Added support for Valve Steam user agents and IE 11 (`Trident >= 7` as
-  `MSIE`).
+
+## [0.1.18] - 2026-12-11
+
+### Added
+
+- Support for Valve Steam user agents (`SteamClient`, `SteamOverlay`,
+  `SteamChatURLLookup`).
+- Classified IE 11 (`Trident >= 7`) as `MSIE`.
+
+### Changed
+
+- Introduced `BrowserName` enum for static browser names and returned `Firefox`,
+  `Chrome`, and `Safari` as `BrowserName::Sliced`.
+
+## [0.1.17] - 2026-12-09
+
+### Changed
+
+- Made `parse` generic over `&str` and `&[u8]` (`UaSlice`) without panicking
+  methods.
+
+## [0.1.16] - 2026-11-30
+
+### Added
+
+- Support for `EdgeHTML` engine, Windows Phone 10, and VR headsets
+  (`PicoBrowser`, `OculusBrowser`).
+- Added `user-agent-accuracy.md` and `out-of-scope-user-agents.md`.
+
+## [0.1.15] - 2026-11-29
+
+### Added
+
+- Added Rust/WASM classifier and benchmark pages to the GitHub Pages site.
+- Added bot test cases (`WhatsApp`, `bot-`, `GoogleMessages` fix).
+
+## [0.1.14] - 2026-11-29
+
+### Fixed
+
+- Fixed `no_std` `serde::Serialize` build.
+
+## [0.1.13] - 2026-11-29
+
+### Added
+
+- Added email client presets and test cases, plus User-Agent reduction docs.
+
+## [0.1.12] - 2026-11-29
+
+### Added
+
+- Extracted reported platform versions.
+
+## [0.1.11] - 2026-11-29
+
+### Added
+
+- Added Trident/IE support, comment parser module, TypeScript benchmarks, and
+  the interactive GitHub Pages site.
+
+## [0.1.10] - 2026-11-24
+
+### Added
+
+- Support for `Ladybird` and `Servo` engines and browsers, and patch versions in
+  `Browser::version`.
+
+## [0.1.9] - 2026-11-23
+
+### Changed
+
+- Version bump.
+
+## [0.1.8] - 2026-11-23
+
+### Added
+
+- Added the TypeScript implementation (`user-agent-classifier` npm package).
+
+## [0.1.7] - 2026-11-22
+
+### Changed
+
+- Documented crate root, `parse`, and `Classification` flags.
+
+## [0.1.6] - 2026-11-22
+
+### Changed
+
+- Initial tagged release in git history.
 
 [Unreleased]:
 	https://github.com/ccouzens/user-agent-classifier/compare/v0.1.25...HEAD
@@ -103,3 +192,28 @@ and this project adheres to
 	https://github.com/ccouzens/user-agent-classifier/compare/v0.1.19...v0.1.20
 [0.1.19]:
 	https://github.com/ccouzens/user-agent-classifier/compare/v0.1.18...v0.1.19
+[0.1.18]:
+	https://github.com/ccouzens/user-agent-classifier/compare/v0.1.17...v0.1.18
+[0.1.17]:
+	https://github.com/ccouzens/user-agent-classifier/compare/v0.1.16...v0.1.17
+[0.1.16]:
+	https://github.com/ccouzens/user-agent-classifier/compare/v0.1.15...v0.1.16
+[0.1.15]:
+	https://github.com/ccouzens/user-agent-classifier/compare/v0.1.14...v0.1.15
+[0.1.14]:
+	https://github.com/ccouzens/user-agent-classifier/compare/v0.1.13...v0.1.14
+[0.1.13]:
+	https://github.com/ccouzens/user-agent-classifier/compare/v0.1.12...v0.1.13
+[0.1.12]:
+	https://github.com/ccouzens/user-agent-classifier/compare/v0.1.11...v0.1.12
+[0.1.11]:
+	https://github.com/ccouzens/user-agent-classifier/compare/v0.1.10...v0.1.11
+[0.1.10]:
+	https://github.com/ccouzens/user-agent-classifier/compare/v0.1.9...v0.1.10
+[0.1.9]:
+	https://github.com/ccouzens/user-agent-classifier/compare/v0.1.8...v0.1.9
+[0.1.8]:
+	https://github.com/ccouzens/user-agent-classifier/compare/v0.1.7...v0.1.8
+[0.1.7]:
+	https://github.com/ccouzens/user-agent-classifier/compare/v0.1.6...v0.1.7
+[0.1.6]: https://github.com/ccouzens/user-agent-classifier/releases/tag/v0.1.6
