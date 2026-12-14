@@ -457,12 +457,21 @@ pub(super) fn parse_prefixed_browser<S: UaSlice>(
 fn is_bot_name(name: &[u8]) -> bool {
     matches!(
         name,
-        b"Chrome-Lighthouse"
-            | b"WhatsApp"
-            | b"curl"
+        b"Apache-HttpClient"
+            | b"Chrome-Lighthouse"
             | b"GoogleOther"
             | b"Go-http-client"
+            | b"Java"
+            | b"PostmanRuntime"
+            | b"Scrapy"
+            | b"Wget"
+            | b"WhatsApp"
+            | b"axios"
+            | b"curl"
             | b"node-fetch"
+            | b"okhttp"
+            | b"outbrain"
+            | b"undici"
     ) || name.starts_with(b"meta-")
         || name.starts_with(b"python-")
         || name.windows(4).any(|w| matches!(w, b"bot-" | b"Bot-"))

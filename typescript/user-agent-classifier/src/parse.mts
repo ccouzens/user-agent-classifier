@@ -409,12 +409,21 @@ const BOT_SUFFIXES = [
 
 function isBotName(name: string): boolean {
 	if (
+		name === "Apache-HttpClient" ||
 		name === "Chrome-Lighthouse" ||
-		name === "WhatsApp" ||
-		name === "curl" ||
 		name === "GoogleOther" ||
 		name === "Go-http-client" ||
+		name === "Java" ||
+		name === "PostmanRuntime" ||
+		name === "Scrapy" ||
+		name === "Wget" ||
+		name === "WhatsApp" ||
+		name === "axios" ||
+		name === "curl" ||
 		name === "node-fetch" ||
+		name === "okhttp" ||
+		name === "outbrain" ||
+		name === "undici" ||
 		name.startsWith("meta-") ||
 		name.startsWith("python-") ||
 		name.includes("bot-") ||
