@@ -16,6 +16,11 @@ and this project adheres to
   `user-agent-classifier` and `user-agent-classifier-wasm` package READMEs and
   declared `engines.node` (`>=15` and `>=18.1`) in their `package.json` files.
 
+### Changed
+
+- Removed unimplemented `WebView/...` Android trigger from `is_webview`
+  documentation in Rust and TypeScript.
+
 ## [0.1.25] - 2026-12-14
 
 ### Added

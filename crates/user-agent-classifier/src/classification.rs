@@ -20,7 +20,7 @@ pub struct Classification<S> {
     `true` when `!is_bot` and the `User-Agent` indicates an embedded WebView,
     in-app browser, or `WKWebView`-based browser:
 
-    - On `Android`: `; wv` in a parenthesized comment, `WebView/...`, Facebook
+    - On `Android`: `; wv` in a parenthesized comment, Facebook
       in-app tokens (`FBAN`/`FB_IAB`/`FBAV`), or `Blink` with `Version/4.0`
     - On `iPhone`, `iPad`, or `Macintosh`: `WebKit` engine with any browser
       other than `Safari` (deliberately including standalone iOS browsers such
