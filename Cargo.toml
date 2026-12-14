@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/*", "typescript/user-agent-classifier-wasm"]
 
 [workspace.package]
-version = "0.1.22"
+version = "0.1.23"
 edition = "2024"
 documentation = "https://docs.rs/user-agent-classifier"
 repository = "https://github.com/ccouzens/user-agent-classifier"
@@ -11,3 +11,4 @@ license = "MIT"
 
 [profile.release]
 lto = true
+panic = "abort"

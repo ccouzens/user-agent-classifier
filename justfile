@@ -55,11 +55,11 @@ build-wasm-pkg: _build-ts-wasm _build-wasm-pkg-bin
 _build-wasm-pkg-bin:
     mkdir -p typescript/user-agent-classifier-wasm/dist
     RUSTFLAGS="-C link-arg=-zstack-size=512" cargo build -p wasm-pkg --target wasm32-unknown-unknown --release
-    cp target/wasm32-unknown-unknown/release/wasm_pkg.wasm typescript/user-agent-classifier-wasm/dist/wasm_pkg.wasm
+    wasm-opt --strip-debug --strip-dwarf -o typescript/user-agent-classifier-wasm/dist/wasm_pkg.wasm target/wasm32-unknown-unknown/release/wasm_pkg.wasm
 
 build-wasm:
     cargo build -p wasm-site --target wasm32-unknown-unknown --release
-    cp target/wasm32-unknown-unknown/release/wasm_site.wasm site/src/rust_site.wasm
+    wasm-opt -O3 -o site/src/rust_site.wasm target/wasm32-unknown-unknown/release/wasm_site.wasm
 
 [working-directory('site')]
 dev-site: build-ts-pure build-wasm build-wasm-pkg

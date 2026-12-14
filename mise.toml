@@ -1,6 +1,7 @@
 [tools]
 biome = "latest"
 cloudflared = "latest"
+"github:WebAssembly/binaryen" = "latest"
 just = "latest"
 node = "latest"
 "npm:typescript" = "latest"
