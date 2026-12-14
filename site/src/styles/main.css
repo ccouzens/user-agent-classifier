@@ -166,6 +166,17 @@ main > p:first-of-type {
 	margin-top: 0;
 }
 
+main:has(> .comparison-grid) {
+	padding-inline: max(1.25rem, env(safe-area-inset-left))
+		max(1.25rem, env(safe-area-inset-right));
+}
+
+main:has(> .comparison-grid) > :not(.comparison-grid) {
+	width: 100%;
+	max-width: var(--max-w);
+	margin-inline: auto;
+}
+
 .comparison-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
