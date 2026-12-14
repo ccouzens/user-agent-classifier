@@ -183,11 +183,18 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 			"Mozilla/5.0 (X11; Linux x86_64; PICO 4 Ultra OS5.15.7 like Quest) AppleWebKit/537.36 (KHTML, like Gecko) PicoBrowser/4.0.38 Chrome/125.0.6422.53 VR Safari/537.36 OculusBrowser/7.0",
 	},
 	"HTTP Clients": {
+		"Apache-HttpClient": "Apache-HttpClient/4.5.14 (Java/21.0.10)",
+		axios: "axios/1.13.6",
 		curl: "curl/8.7.1",
 		"Go-http-client": "Go-http-client/2.0",
+		Java: "Java/25.0.2",
 		"node-fetch": "node-fetch",
+		okhttp: "okhttp/5.5.1",
+		PostmanRuntime: "PostmanRuntime/7.43.3",
 		"python-requests": "python-requests/2.32.3",
 		"python-urllib3": "python-urllib3/2.8.0",
+		undici: "undici",
+		Wget: "Wget/1.20.3 (linux-gnu)",
 	},
 	"Bots & Crawlers": {
 		adidxbot:
@@ -260,10 +267,12 @@ const PRESET_GROUPS: Record<string, Record<string, string>> = {
 			"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 (compatible; OAI-AdsBot/1.0; +https://openai.com/adsbot)",
 		"OAI-SearchBot":
 			"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot",
+		outbrain: "Mozilla/5.0 (Java) outbrain",
 		PerplexityBot:
 			"Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
 		Pinterestbot:
 			"Mozilla/5.0 (compatible; Pinterestbot/1.0; +http://www.pinterest.com/bot.html)",
+		Scrapy: "Scrapy/2.20.0 (+https://scrapy.org)",
 		SemrushBot:
 			"Mozilla/5.0 (compatible; SemrushBot/7~bl; +http://www.semrush.com/bot.html)",
 		"Slackbot-LinkExpanding":

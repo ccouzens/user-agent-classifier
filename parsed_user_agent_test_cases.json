@@ -360,6 +360,7 @@
 	},
 	{
 		"user_agent": "Mozilla/5.0 (compatible; MSIE 10.0; Windows NT 6.1; Trident/6.0)",
+		"is_bot": true,
 		"platform": "Windows",
 		"platform_version": [6, 1, 0],
 		"engine": "trident",
@@ -746,6 +747,7 @@
 	},
 	{
 		"user_agent": "Mozilla/5.0 (Windows NT 10.0; Trident/7.0; rv:11.0) like Gecko",
+		"is_bot": true,
 		"platform": "Windows",
 		"platform_version": [10, 0, 0],
 		"is_platform_version_frozen": true,
@@ -756,6 +758,7 @@
 	},
 	{
 		"user_agent": "Mozilla/5.0 (Windows NT 6.3; Trident/7.0; rv:11.0) like Gecko",
+		"is_bot": true,
 		"platform": "Windows",
 		"platform_version": [6, 3, 0],
 		"engine": "trident",
@@ -765,6 +768,7 @@
 	},
 	{
 		"user_agent": "Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1; WOW64; Trident/4.0; SLCC2; .NET CLR 2.0.50727; .NET CLR 3.5.30729; .NET CLR 3.0.30729; Media Center PC 6.0; .NET4.0C; .NET4.0E)",
+		"is_bot": true,
 		"platform": "Windows",
 		"platform_version": [6, 1, 0],
 		"engine": "trident",
@@ -794,6 +798,7 @@
 	},
 	{
 		"user_agent": "Mozilla/4.0 (compatible; MSIE 5.01; Windows NT 5.0)",
+		"is_bot": true,
 		"platform": "Windows",
 		"platform_version": [5, 0, 0],
 		"engine": null,
@@ -1306,6 +1311,76 @@
 		"browser_version": [2, 8, 0]
 	},
 	{
+		"user_agent": "Wget/1.20.3 (linux-gnu)",
+		"is_bot": true,
+		"platform": null,
+		"engine": null,
+		"browser": "Wget",
+		"browser_version": [1, 20, 3]
+	},
+	{
+		"user_agent": "axios/1.13.6",
+		"is_bot": true,
+		"platform": null,
+		"engine": null,
+		"browser": "axios",
+		"browser_version": [1, 13, 6]
+	},
+	{
+		"user_agent": "okhttp/5.5.1",
+		"is_bot": true,
+		"platform": null,
+		"engine": null,
+		"browser": "okhttp",
+		"browser_version": [5, 5, 1]
+	},
+	{
+		"user_agent": "PostmanRuntime/7.43.3",
+		"is_bot": true,
+		"platform": null,
+		"engine": null,
+		"browser": "PostmanRuntime",
+		"browser_version": [7, 43, 3]
+	},
+	{
+		"user_agent": "Scrapy/2.20.0 (+https://scrapy.org)",
+		"is_bot": true,
+		"platform": null,
+		"engine": null,
+		"browser": "Scrapy",
+		"browser_version": [2, 20, 0]
+	},
+	{
+		"user_agent": "undici",
+		"is_bot": true,
+		"platform": null,
+		"engine": null,
+		"browser": "undici"
+	},
+	{
+		"user_agent": "Java/25.0.2",
+		"is_bot": true,
+		"platform": null,
+		"engine": null,
+		"browser": "Java",
+		"browser_version": [25, 0, 2]
+	},
+	{
+		"user_agent": "Mozilla/5.0 (Java) outbrain",
+		"is_bot": true,
+		"platform": null,
+		"engine": null,
+		"browser": "outbrain"
+	},
+	{
+		"user_agent": "Apache-HttpClient/4.5.14 (Java/21.0.10)",
+		"is_bot": true,
+		"platform": null,
+		"engine": null,
+		"browser": "Apache-HttpClient",
+		"browser_version": [4, 5, 14]
+	},
+	{
 		"user_agent": "Mozilla/5.0 (SMART-TV; LINUX; Tizen 4.0) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 TV Safari/537.36, _TV_KantM/T-KTM2DEUC-0000.0 (Samsung, UE49NU7100, Wireless)",
 		"platform": "Tizen",
 		"platform_version": [4, 0, 0],
@@ -1388,6 +1463,7 @@
 	},
 	{
 		"user_agent": "Mozilla/5.0 (compatible; MSIE 10.0; Windows NT 6.2; WOW64; Trident/6.0)",
+		"is_bot": true,
 		"platform": "Windows",
 		"platform_version": [6, 2, 0],
 		"engine": "trident",
@@ -1397,6 +1473,7 @@
 	},
 	{
 		"user_agent": "Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 5.2; Win64; x64; Trident/4.0; .NET4.0C; .NET4.0E)",
+		"is_bot": true,
 		"platform": "Windows",
 		"platform_version": [5, 2, 0],
 		"engine": "trident",
@@ -1406,6 +1483,7 @@
 	},
 	{
 		"user_agent": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 5.2; Win64; x64; .NET4.0C; .NET4.0E)",
+		"is_bot": true,
 		"platform": "Windows",
 		"platform_version": [5, 2, 0],
 		"engine": null,
