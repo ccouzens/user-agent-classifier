@@ -66,7 +66,7 @@ function postLibrary(
 			type: "library-result",
 			requestId,
 			id: lib.id,
-			json: client.classify(lib.libId, ua),
+			data: client.classify(lib.libId, ua),
 		} satisfies ClassifierWorkerMessage<RustLibraryId>);
 	} catch (err) {
 		self.postMessage({

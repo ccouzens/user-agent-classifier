@@ -64,7 +64,7 @@ async function loadUserAgentDataPanel(): Promise<readonly HTMLElement[]> {
 			...(highEntropyError !== null
 				? { error: `High-entropy values error: ${highEntropyError}` }
 				: {}),
-			json: JSON.stringify(payload, null, 2),
+			data: payload,
 		}),
 	];
 }

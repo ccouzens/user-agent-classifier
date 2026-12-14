@@ -1,3 +1,5 @@
+import { formatYaml } from "./format-yaml.mts";
+
 export interface PanelBadge {
 	readonly text: string;
 	readonly className: "badge-true" | "badge-false";
@@ -7,7 +9,7 @@ export interface PanelOptions {
 	readonly title: string;
 	readonly badges: readonly PanelBadge[];
 	readonly error?: string;
-	readonly json?: string;
+	readonly data?: unknown;
 }
 
 export function createPanel(options: PanelOptions): HTMLElement {
@@ -35,10 +37,10 @@ export function createPanel(options: PanelOptions): HTMLElement {
 		section.appendChild(errEl);
 	}
 
-	if (options.json !== undefined) {
+	if (options.data !== undefined) {
 		const pre = document.createElement("pre");
 		pre.className = "json-output";
-		pre.textContent = options.json;
+		pre.textContent = formatYaml(options.data);
 		section.appendChild(pre);
 	}
 

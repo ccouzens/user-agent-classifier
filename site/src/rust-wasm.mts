@@ -154,11 +154,11 @@ export class RustWasmClient {
 		return this.#regexesPromise;
 	}
 
-	classify(libId: number, ua: string): string {
+	classify(libId: number, ua: string): unknown {
 		const [ptr, len] = this.#writeString(ua);
 		try {
 			const packed = this.#exports.classify(libId, ptr, len);
-			return this.#readPackedString(packed);
+			return JSON.parse(this.#readPackedString(packed)) as unknown;
 		} finally {
 			this.#exports.dealloc(ptr, len);
 		}
