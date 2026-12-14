@@ -160,6 +160,28 @@ impl Platform {
                         });
                     }
                 }
+                b"iOS"
+                    if matches!(
+                        current,
+                        Some(Self {
+                            name: PlatformName::IPhone | PlatformName::IPad,
+                            version: None,
+                            ..
+                        })
+                    ) =>
+                {
+                    if let Some(current) = current
+                        && let Some(version) = words
+                            .next()
+                            .and_then(|w| parse_platform_version(w.as_bytes()))
+                    {
+                        return Some(Self {
+                            name: current.name,
+                            version: Some(version),
+                            is_version_frozen: false,
+                        });
+                    }
+                }
                 b"Mac"
                     if matches!(
                         current,

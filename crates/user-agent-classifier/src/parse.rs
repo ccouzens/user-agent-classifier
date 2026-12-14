@@ -108,7 +108,8 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                 match name.as_bytes() {
                     b"Mozilla" | b"FBNV" | b"NW" | b"NV" | b"Electron" | b"CFNetwork"
                     | b"Darwin" | b"WebView" | b"denylistedbackend" | b"SA" | b"TA"
-                    | b"SAPublic" | b"JsSdk" | b"NetType" | b"app_version" | b"isDarkMode" => {}
+                    | b"SAPublic" | b"JsSdk" | b"NetType" | b"app_version" | b"AppId"
+                    | b"AppVersion" | b"Spark" | b"isDarkMode" => {}
                     b"Gecko" => has_gecko = true,
                     b"AppleWebKit" => has_apple_webkit = true,
                     b"Mobile" => is_mobile = true,
@@ -263,7 +264,10 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                         saw_facebot = true;
                     } else if word.as_bytes().starts_with(b"BytedanceWebview/") {
                         if browser_candidate.as_ref().is_none_or(|c| {
-                            !matches!(c.browser.name.as_bytes(), b"musical_ly" | b"aweme")
+                            !matches!(
+                                c.browser.name.as_bytes(),
+                                b"musical_ly" | b"aweme" | b"trill"
+                            )
                         }) {
                             set_browser_candidate(
                                 &mut browser_candidate,
@@ -283,6 +287,11 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                         .or_else(|| {
                             word.strip_ascii_prefix("aweme_").and_then(|rest| {
                                 word.split_at_checked("aweme".len()).map(|(n, _)| (n, rest))
+                            })
+                        })
+                        .or_else(|| {
+                            word.strip_ascii_prefix("trill_").and_then(|rest| {
+                                word.split_at_checked("trill".len()).map(|(n, _)| (n, rest))
                             })
                         })
                     {
