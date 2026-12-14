@@ -106,9 +106,10 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                 };
                 let mut set_specific = false;
                 match name.as_bytes() {
-                    b"Mozilla" | b"FBNV" | b"NW" | b"NV" | b"Electron" | b"CFNetwork"
-                    | b"Darwin" | b"WebView" | b"denylistedbackend" | b"SA" | b"TA"
-                    | b"SAPublic" => {}
+                    b"AppId" | b"AppVersion" | b"CFNetwork" | b"Darwin" | b"Electron" | b"FBNV"
+                    | b"JsSdk" | b"Mozilla" | b"NV" | b"NW" | b"NetType" | b"SA" | b"SAPublic"
+                    | b"Spark" | b"TA" | b"WebView" | b"app_version" | b"denylistedbackend"
+                    | b"isDarkMode" => {}
                     b"Gecko" => has_gecko = true,
                     b"AppleWebKit" => has_apple_webkit = true,
                     b"Mobile" => is_mobile = true,
@@ -262,11 +263,44 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                     if word.as_bytes() == b"Facebot" {
                         saw_facebot = true;
                     } else if word.as_bytes().starts_with(b"BytedanceWebview/") {
+                        if browser_candidate.as_ref().is_none_or(|c| {
+                            !matches!(
+                                c.browser.name.as_bytes(),
+                                b"musical_ly" | b"aweme" | b"trill"
+                            )
+                        }) {
+                            set_browser_candidate(
+                                &mut browser_candidate,
+                                Browser {
+                                    name: BrowserName::BytedanceWebview,
+                                    version: None,
+                                },
+                                BrowserPrecedence::Specific,
+                            );
+                        }
+                    } else if let Some((name, ver_str)) = word
+                        .strip_ascii_prefix("musical_ly_")
+                        .and_then(|rest| {
+                            word.split_at_checked("musical_ly".len())
+                                .map(|(n, _)| (n, rest))
+                        })
+                        .or_else(|| {
+                            word.strip_ascii_prefix("aweme_").and_then(|rest| {
+                                word.split_at_checked("aweme".len()).map(|(n, _)| (n, rest))
+                            })
+                        })
+                        .or_else(|| {
+                            word.strip_ascii_prefix("trill_").and_then(|rest| {
+                                word.split_at_checked("trill".len()).map(|(n, _)| (n, rest))
+                            })
+                        })
+                    {
+                        let ver = parse_version(ver_str.as_bytes());
                         set_browser_candidate(
                             &mut browser_candidate,
                             Browser {
-                                name: BrowserName::BytedanceWebview,
-                                version: None,
+                                name: BrowserName::Sliced(name),
+                                version: ver,
                             },
                             BrowserPrecedence::Specific,
                         );

@@ -111,6 +111,20 @@ export function parsePlatformSegment(
 			}
 		}
 		if (
+			word === "iOS" &&
+			(current?.name === "iPhone" || current?.name === "iPad") &&
+			current.version === null
+		) {
+			const verWord = words[i + 1];
+			const version =
+				verWord !== undefined
+					? parsePlatformVersion(verWord, parseLeadingU16)
+					: undefined;
+			if (version !== undefined) {
+				return { name: current.name, version, is_version_frozen: false };
+			}
+		}
+		if (
 			word === "Mac" &&
 			current?.name === "Macintosh" &&
 			current.version === null

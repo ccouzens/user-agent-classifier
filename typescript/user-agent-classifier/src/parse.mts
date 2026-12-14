@@ -86,18 +86,25 @@ export function parse(ua: string): Classification {
 			case "name_sep_number": {
 				const { name, number } = token;
 				switch (name) {
-					case "Mozilla":
-					case "FBNV":
-					case "NW":
-					case "NV":
-					case "Electron":
+					case "AppId":
+					case "AppVersion":
 					case "CFNetwork":
 					case "Darwin":
-					case "WebView":
-					case "denylistedbackend":
+					case "Electron":
+					case "FBNV":
+					case "JsSdk":
+					case "Mozilla":
+					case "NV":
+					case "NW":
+					case "NetType":
 					case "SA":
-					case "TA":
 					case "SAPublic":
+					case "Spark":
+					case "TA":
+					case "WebView":
+					case "app_version":
+					case "denylistedbackend":
+					case "isDarkMode":
 						break;
 					case "Gecko":
 						hasGecko = true;
@@ -267,9 +274,38 @@ export function parse(ua: string): Classification {
 						if (word === "Facebot") {
 							sawFacebot = true;
 						} else if (word.startsWith("BytedanceWebview/")) {
+							const currentName = browserCandidate?.browser.name;
+							if (
+								currentName !== "musical_ly" &&
+								currentName !== "aweme" &&
+								currentName !== "trill"
+							) {
+								browserCandidate = setBrowserCandidate(
+									browserCandidate,
+									{ name: "BytedanceWebview", version: null },
+									BrowserPrecedence.Specific,
+								);
+							}
+						} else if (word.startsWith("musical_ly_")) {
+							const ver =
+								parseVersion(word.slice("musical_ly_".length)) ?? null;
 							browserCandidate = setBrowserCandidate(
 								browserCandidate,
-								{ name: "BytedanceWebview", version: null },
+								{ name: "musical_ly", version: ver },
+								BrowserPrecedence.Specific,
+							);
+						} else if (word.startsWith("aweme_")) {
+							const ver = parseVersion(word.slice("aweme_".length)) ?? null;
+							browserCandidate = setBrowserCandidate(
+								browserCandidate,
+								{ name: "aweme", version: ver },
+								BrowserPrecedence.Specific,
+							);
+						} else if (word.startsWith("trill_")) {
+							const ver = parseVersion(word.slice("trill_".length)) ?? null;
+							browserCandidate = setBrowserCandidate(
+								browserCandidate,
+								{ name: "trill", version: ver },
 								BrowserPrecedence.Specific,
 							);
 						}
