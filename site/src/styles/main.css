@@ -105,7 +105,7 @@ main {
 	padding-block: 2rem 3rem;
 }
 
-main > * {
+main > :not(.comparison-grid) {
 	margin-inline: max(
 			1.25rem,
 			calc((100% - var(--max-w)) / 2),
@@ -179,7 +179,6 @@ main > p:first-of-type {
 	grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
 	gap: 1rem;
 	margin-top: 1.25rem;
-	margin-inline: 0;
 	padding-inline: max(1.25rem, env(safe-area-inset-left))
 		max(1.25rem, env(safe-area-inset-right));
 	align-items: start;
