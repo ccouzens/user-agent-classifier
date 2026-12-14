@@ -45,6 +45,12 @@ often differs from the actual underlying device:
   browser or other bot tokens (for example, `Googlebot` using `Android 6.0.1`,
   `Bytespider` using `Android 5.0`, and Apple's `LinkPresentation` spoofing
   `facebookexternalhit` and `Twitterbot`).
+- **Internet Explorer (`MSIE`) marked as `is_bot`:** Marking Internet Explorer
+  5–11 as `is_bot: true` in 2026 is deliberate. Internet Explorer is
+  end-of-life, so `MSIE` / `Trident` tokens in modern traffic overwhelmingly
+  come from bots, scrapers, and legacy-spoofing clients rather than real users
+  (embedded Office clients such as `Microsoft Outlook` that still include
+  `MSIE 7.0` are classified under their own browser name with `is_bot: false`).
 
 If you control the HTTP server and need higher-fidelity OS version, model, or
 architecture data on Chromium-based browsers, use

@@ -23,14 +23,20 @@ pub struct Classification<S> {
     pub is_webview: bool,
     /**
     `true` when the `User-Agent` matches automated crawler, link-previewer,
-    headless browser, or proxy indicators:
+    headless browser, HTTP client, or proxy indicators (as well as Internet
+    Explorer `MSIE`, which is deliberately treated as bot/spoofed traffic in
+    2026):
 
     - `compatible`, `+http://`/`+https://` URLs, or `via …` in parenthesized
       comments
     - `HeadlessChrome`
-    - Product or token names equal to `"Chrome-Lighthouse"`, starting with
-      `"meta-"`, or ending with `bot`/`Bot`, `spider`/`Spider`,
-      `crawler`/`Crawler`, or `proxy`/`Proxy`
+    - `MSIE` (Internet Explorer 5–11)
+    - Common HTTP clients/runtimes (`curl`, `Wget`, `axios`, `okhttp`,
+      `undici`, `PostmanRuntime`, `Go-http-client`, `node-fetch`, `python-*`,
+      `Java`, `Apache-HttpClient`) and crawlers (`Scrapy`, `outbrain`)
+    - Product or token names equal to `"Chrome-Lighthouse"`, `"GoogleOther"`,
+      `"WhatsApp"`, starting with `"meta-"`, or ending with `bot`/`Bot`,
+      `spider`/`Spider`, `crawler`/`Crawler`, or `proxy`/`Proxy`
     */
     pub is_bot: bool,
     /**
