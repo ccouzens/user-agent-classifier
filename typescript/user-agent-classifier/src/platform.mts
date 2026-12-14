@@ -123,8 +123,9 @@ export function parsePlatformSegment(
 						: undefined;
 				if (parsed !== undefined) {
 					const is_version_frozen =
-						(parsed[0] === 10 && parsed[1] === 15 && parsed[2] === 7) ||
-						(parsed[0] === 10 && parsed[1] === 15 && parsed[2] === 0);
+						parsed[0] === 10 &&
+						parsed[1] === 15 &&
+						(parsed[2] === 7 || parsed[2] === 0);
 					return { name: "Macintosh", version: parsed, is_version_frozen };
 				}
 			}
