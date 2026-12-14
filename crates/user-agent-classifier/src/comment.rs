@@ -113,69 +113,77 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
                     }
                 }
             }
-            _ => {
-                if let Some(browser) = parse_prefixed_browser(
-                    segment,
-                    &[
-                        "Microsoft Outlook",
-                        "Microsoft Excel",
-                        "Microsoft Word",
-                        "Microsoft PowerPoint",
-                    ],
-                ) {
-                    set_browser_candidate(&mut info.browser, browser, BrowserPrecedence::Specific);
-                } else if let Some((name, after)) = segment.split_at_checked("MSOffice".len())
-                    && name.as_bytes() == b"MSOffice"
-                    && let Some(ver) = after.strip_ascii_prefix(" ")
+            _ if let Some(browser) = parse_prefixed_browser(
+                segment,
+                &[
+                    "Microsoft Outlook",
+                    "Microsoft Excel",
+                    "Microsoft Word",
+                    "Microsoft PowerPoint",
+                ],
+            ) =>
+            {
+                set_browser_candidate(&mut info.browser, browser, BrowserPrecedence::Specific);
+            }
+            _ if let Some((name, after)) = segment.split_at_checked("MSOffice".len())
+                && name.as_bytes() == b"MSOffice"
+                && let Some(ver) = after.strip_ascii_prefix(" ") =>
+            {
+                set_browser_candidate(
+                    &mut info.browser,
+                    Browser {
+                        name: BrowserName::Sliced(name),
+                        version: parse_version(ver.as_bytes()),
+                    },
+                    BrowserPrecedence::Fallback,
+                );
+            }
+            _ if let Some(ver) = segment.strip_ascii_prefix("Trident/") => {
+                if let Some(parsed) = parse_version(ver.as_bytes()) {
+                    info.trident = Some(parsed);
+                }
+            }
+            _ if let Some(ver) = segment.strip_ascii_prefix("rv:") => {
+                if let Some(parsed) = parse_version(ver.as_bytes()) {
+                    info.rv = Some(parsed);
+                }
+            }
+            _ if segment.as_bytes().starts_with(b"+http://")
+                || segment.as_bytes().starts_with(b"+https://") =>
+            {
+                info.is_bot = true;
+                if let Some(first) = first_segment
+                    && !first.as_bytes().starts_with(b"+http://")
+                    && !first.as_bytes().starts_with(b"+https://")
+                    && !first.as_bytes().starts_with(b"http://")
+                    && !first.as_bytes().starts_with(b"https://")
+                    && let Some(browser) = parse_comment_browser(first)
                 {
+                    set_browser_candidate_if_higher(
+                        &mut info.browser,
+                        browser,
+                        BrowserPrecedence::Bot,
+                    );
+                }
+            }
+            _ if let Some(via) = segment.strip_ascii_prefix("via ") => {
+                info.is_bot = true;
+                if let Some(name) = SplitWhitespace::new(via).last() {
                     set_browser_candidate(
                         &mut info.browser,
                         Browser {
                             name: BrowserName::Sliced(name),
-                            version: parse_version(ver.as_bytes()),
+                            version: None,
                         },
-                        BrowserPrecedence::Fallback,
+                        BrowserPrecedence::Bot,
                     );
-                } else if let Some(ver) = segment.strip_ascii_prefix("Trident/") {
-                    if let Some(parsed) = parse_version(ver.as_bytes()) {
-                        info.trident = Some(parsed);
-                    }
-                } else if let Some(ver) = segment.strip_ascii_prefix("rv:") {
-                    if let Some(parsed) = parse_version(ver.as_bytes()) {
-                        info.rv = Some(parsed);
-                    }
-                } else if segment.as_bytes().starts_with(b"+http://")
-                    || segment.as_bytes().starts_with(b"+https://")
-                {
-                    info.is_bot = true;
-                    if let Some(first) = first_segment
-                        && !first.as_bytes().starts_with(b"+http://")
-                        && !first.as_bytes().starts_with(b"+https://")
-                        && !first.as_bytes().starts_with(b"http://")
-                        && !first.as_bytes().starts_with(b"https://")
-                        && let Some(browser) = parse_comment_browser(first)
-                    {
-                        set_browser_candidate_if_higher(
-                            &mut info.browser,
-                            browser,
-                            BrowserPrecedence::Bot,
-                        );
-                    }
-                } else if let Some(via) = segment.strip_ascii_prefix("via ") {
-                    info.is_bot = true;
-                    if let Some(name) = SplitWhitespace::new(via).last() {
-                        set_browser_candidate(
-                            &mut info.browser,
-                            Browser {
-                                name: BrowserName::Sliced(name),
-                                version: None,
-                            },
-                            BrowserPrecedence::Bot,
-                        );
-                    }
-                } else if let Some(browser) = parse_comment_at_browser(segment) {
-                    set_browser_candidate(&mut info.browser, browser, BrowserPrecedence::Specific);
-                } else if let Some(platform) = Platform::parse_segment(segment, info.platform) {
+                }
+            }
+            _ if let Some(browser) = parse_comment_at_browser(segment) => {
+                set_browser_candidate(&mut info.browser, browser, BrowserPrecedence::Specific);
+            }
+            _ => {
+                if let Some(platform) = Platform::parse_segment(segment, info.platform) {
                     info.platform = Some(platform);
                 }
             }

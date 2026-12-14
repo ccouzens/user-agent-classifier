@@ -5,7 +5,7 @@ members = ["crates/*", "typescript/user-agent-classifier-wasm"]
 [workspace.package]
 version = "0.1.25"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.95"
 documentation = "https://docs.rs/user-agent-classifier"
 repository = "https://github.com/ccouzens/user-agent-classifier"
 license = "MIT"
