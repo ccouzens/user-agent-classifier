@@ -11,3 +11,4 @@ license = "MIT"
 
 [profile.release]
 lto = true
+panic = "abort"
