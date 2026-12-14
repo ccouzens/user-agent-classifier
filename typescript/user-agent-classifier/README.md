@@ -65,13 +65,13 @@ assert.deepEqual(parse(ua), {
 Compiled with `"target": "ES2024"` as ESM. Minimum supported environments are
 determined by logical OR assignment (`||=`) and private class fields (`#rest`):
 
-| Environment         | Minimum Version         | Limiting Feature   |
-| ------------------- | ----------------------- | ------------------ |
-| Chrome / Edge       | **85+**                 | `\|\|=`            |
-| Firefox             | **90+**                 | `#field`           |
-| Safari / iOS Safari | **14.1+ / 14.5+**       | `#field`           |
-| Node.js             | **15.0+** (**16+** LTS) | `\|\|=`            |
-| Deno / Bun          | **1.5+ / 0.1+**         | `\|\|=` / `#field` |
+| Environment         | Minimum Version         | Limiting Feature                                                                                                                                            |
+| ------------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chrome / Edge       | **85+**                 | [`\|\|=`](https://caniuse.com/mdn-javascript_operators_logical_or_assignment)                                                                               |
+| Firefox             | **90+**                 | [`#field`](https://caniuse.com/mdn-javascript_classes_private_class_fields)                                                                                 |
+| Safari / iOS Safari | **14.1+ / 14.5+**       | [`#field`](https://caniuse.com/mdn-javascript_classes_private_class_fields)                                                                                 |
+| Node.js             | **15.0+** (**16+** LTS) | [`\|\|=`](https://caniuse.com/mdn-javascript_operators_logical_or_assignment)                                                                               |
+| Deno / Bun          | **1.5+ / 0.1+**         | [`\|\|=`](https://caniuse.com/mdn-javascript_operators_logical_or_assignment) / [`#field`](https://caniuse.com/mdn-javascript_classes_private_class_fields) |
 
 ## Benchmarks
 

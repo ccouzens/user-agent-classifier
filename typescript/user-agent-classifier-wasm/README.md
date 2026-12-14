@@ -53,11 +53,11 @@ const parse = await init(
 The WASM binary uses only WASM MVP instructions; minimum supported environments
 are determined by the JavaScript wrapper:
 
-| Environment         | Minimum Version                                     | Limiting Feature                                  |
-| ------------------- | --------------------------------------------------- | ------------------------------------------------- |
-| Chrome              | **74+**                                             | `TextEncoder.prototype.encodeInto()`              |
-| Edge                | **79+**                                             | `TextEncoder.prototype.encodeInto()`              |
-| Firefox             | **66+**                                             | `TextEncoder.prototype.encodeInto()`              |
-| Safari / iOS Safari | **15.0+**                                           | `WebAssembly.instantiateStreaming()`              |
-| Node.js             | **14.0+** (`BufferSource`) / **18.0+** (`Response`) | `??` + ESM `"exports"` / `instantiateStreaming()` |
-| Deno / Bun          | **1.0+ / 0.1+**                                     | `encodeInto()` / `instantiateStreaming()`         |
+| Environment         | Minimum Version                                     | Limiting Feature                                                                                                                                                                                                                        |
+| ------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chrome              | **74+**                                             | [`TextEncoder.prototype.encodeInto()`](https://caniuse.com/mdn-api_textencoder_encodeinto)                                                                                                                                              |
+| Edge                | **79+**                                             | [`TextEncoder.prototype.encodeInto()`](https://caniuse.com/mdn-api_textencoder_encodeinto)                                                                                                                                              |
+| Firefox             | **66+**                                             | [`TextEncoder.prototype.encodeInto()`](https://caniuse.com/mdn-api_textencoder_encodeinto)                                                                                                                                              |
+| Safari / iOS Safari | **15.0+**                                           | [`WebAssembly.instantiateStreaming()`](https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiateStreaming_static)                                                                                 |
+| Node.js             | **14.0+** (`BufferSource`) / **18.0+** (`Response`) | [`??`](https://caniuse.com/mdn-javascript_operators_nullish_coalescing) + ESM `"exports"` / [`instantiateStreaming()`](https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiateStreaming_static) |
+| Deno / Bun          | **1.0+ / 0.1+**                                     | [`encodeInto()`](https://caniuse.com/mdn-api_textencoder_encodeinto) / [`instantiateStreaming()`](https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiateStreaming_static)                      |
