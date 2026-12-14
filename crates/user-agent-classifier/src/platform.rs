@@ -25,6 +25,13 @@ pub struct Platform {
     pub name: PlatformName,
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub version: Option<(u16, u16, u16)>,
+    /**
+    `true` when `version` is a frozen or reduced placeholder that browsers no
+    longer update to reflect the actual OS version (for example `Android 10; K`,
+    `Mac OS X 10_15_7` / `10.15`, `Windows NT 10.0`, or `CrOS ... 14541.0.0`).
+    */
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "core::ops::Not::not"))]
+    pub is_version_frozen: bool,
 }
 
 impl Platform {
@@ -50,6 +57,7 @@ impl Platform {
                     return Some(Self {
                         name: PlatformName::Android,
                         version,
+                        is_version_frozen: false,
                     });
                 }
                 b"CrOS"
@@ -64,11 +72,12 @@ impl Platform {
                     let _arch = words.next();
                     let version = words
                         .next()
-                        .and_then(|w| parse_platform_version(w.as_bytes()))
-                        .filter(|&v| v != (14541, 0, 0));
+                        .and_then(|w| parse_platform_version(w.as_bytes()));
+                    let is_version_frozen = version == Some((14541, 0, 0));
                     return Some(Self {
                         name: PlatformName::CrOS,
                         version,
+                        is_version_frozen,
                     });
                 }
                 b"iPhone"
@@ -81,6 +90,7 @@ impl Platform {
                             } | Self {
                                 name: PlatformName::IPhone,
                                 version: None,
+                                ..
                             }
                         )
                     ) =>
@@ -96,6 +106,7 @@ impl Platform {
                     return Some(Self {
                         name: PlatformName::IPhone,
                         version,
+                        is_version_frozen: false,
                     });
                 }
                 b"iPad"
@@ -108,6 +119,7 @@ impl Platform {
                             } | Self {
                                 name: PlatformName::IPad,
                                 version: None,
+                                ..
                             }
                         )
                     ) =>
@@ -123,6 +135,7 @@ impl Platform {
                     return Some(Self {
                         name: PlatformName::IPad,
                         version,
+                        is_version_frozen: false,
                     });
                 }
                 b"CPU"
@@ -131,6 +144,7 @@ impl Platform {
                         Some(Self {
                             name: PlatformName::IPad,
                             version: None,
+                            ..
                         })
                     ) =>
                 {
@@ -142,6 +156,7 @@ impl Platform {
                         return Some(Self {
                             name: PlatformName::IPad,
                             version: Some(version),
+                            is_version_frozen: false,
                         });
                     }
                 }
@@ -151,6 +166,7 @@ impl Platform {
                         Some(Self {
                             name: PlatformName::Macintosh,
                             version: None,
+                            ..
                         })
                     ) =>
                 {
@@ -159,11 +175,12 @@ impl Platform {
                         && let Some(version) = words
                             .next()
                             .and_then(|w| parse_platform_version(w.as_bytes()))
-                            .filter(|&v| v != (10, 15, 7) && v != (10, 15, 0))
                     {
+                        let is_version_frozen = matches!(version, (10, 15, 7 | 0));
                         return Some(Self {
                             name: PlatformName::Macintosh,
                             version: Some(version),
+                            is_version_frozen,
                         });
                     }
                 }
@@ -181,13 +198,14 @@ impl Platform {
                         words
                             .next()
                             .and_then(|w| parse_platform_version(w.as_bytes()))
-                            .filter(|&v| v != (10, 0, 0))
                     } else {
                         None
                     };
+                    let is_version_frozen = version == Some((10, 0, 0));
                     return Some(Self {
                         name: PlatformName::Windows,
                         version,
+                        is_version_frozen,
                     });
                 }
                 b"Macintosh"
@@ -202,12 +220,14 @@ impl Platform {
                     return Some(Self {
                         name: PlatformName::Macintosh,
                         version: None,
+                        is_version_frozen: false,
                     });
                 }
                 b"Linux" if current.is_none() => {
                     return Some(Self {
                         name: PlatformName::Linux,
                         version: None,
+                        is_version_frozen: false,
                     });
                 }
                 b"PlayStation" if current.is_none() => {
@@ -216,12 +236,14 @@ impl Platform {
                             return Some(Self {
                                 name: PlatformName::PlayStation4,
                                 version: parse_platform_version(ver.as_bytes()),
+                                is_version_frozen: false,
                             });
                         }
                         if let Some(ver) = next.strip_ascii_prefix("5/") {
                             return Some(Self {
                                 name: PlatformName::PlayStation5,
                                 version: parse_platform_version(ver.as_bytes()),
+                                is_version_frozen: false,
                             });
                         }
                     }
@@ -239,6 +261,7 @@ impl Platform {
                         return Some(Self {
                             name: PlatformName::XboxOne,
                             version: None,
+                            is_version_frozen: false,
                         });
                     }
                 }
@@ -257,6 +280,7 @@ impl Platform {
                     return Some(Self {
                         name: PlatformName::Tizen,
                         version,
+                        is_version_frozen: false,
                     });
                 }
                 b"Web0S"
@@ -271,6 +295,7 @@ impl Platform {
                     return Some(Self {
                         name: PlatformName::WebOS,
                         version: None,
+                        is_version_frozen: false,
                     });
                 }
                 _ => {}

@@ -47,7 +47,7 @@ let parsed = parse(ua);
 assert!(parsed.is_mobile);
 assert!(!parsed.is_webview);
 assert!(!parsed.is_bot);
-assert_eq!(parsed.platform, Some(Platform { name: PlatformName::IPhone, version: Some((27, 2, 0)) }));
+assert_eq!(parsed.platform, Some(Platform { name: PlatformName::IPhone, version: Some((27, 2, 0)), is_version_frozen: false }));
 assert_eq!(parsed.engine, Some(Engine { name: EngineName::WebKit, version: Some((27, 2, 0)) }));
 assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some((BrowserName::Sliced("Safari"), Some((27, 2, 0)))));
 ```
@@ -56,8 +56,9 @@ See
 [parsed_user_agent_test_cases.json](https://github.com/ccouzens/user-agent-classifier/blob/main/parsed_user_agent_test_cases.json)
 for a set of examples illustrating how various browser, WebView, and bot
 `User-Agent` strings are parsed. In the JSON output, `is_mobile`, `is_webview`,
-and `is_bot` are omitted when `false`, and `platform_version`, `engine_version`,
-and `browser_version` are omitted when `None`.
+`is_bot`, and `is_platform_version_frozen` are omitted when `false`, and
+`platform_version`, `engine_version`, and `browser_version` are omitted when
+`None`.
 
 ### Cargo features
 

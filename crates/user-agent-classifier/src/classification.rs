@@ -46,6 +46,7 @@ pub struct Classification<S> {
 impl<S: Serialize> Serialize for Classification<S> {
     fn serialize<Ser: serde::Serializer>(&self, serializer: Ser) -> Result<Ser::Ok, Ser::Error> {
         let platform_version = self.platform.and_then(|p| p.version);
+        let is_platform_version_frozen = self.platform.is_some_and(|p| p.is_version_frozen);
         let engine_version = self.engine.and_then(|e| e.version);
         let browser_version = self.browser.as_ref().and_then(|b| b.version);
         let len = 3usize
@@ -53,6 +54,7 @@ impl<S: Serialize> Serialize for Classification<S> {
             .saturating_add(usize::from(self.is_webview))
             .saturating_add(usize::from(self.is_bot))
             .saturating_add(usize::from(platform_version.is_some()))
+            .saturating_add(usize::from(is_platform_version_frozen))
             .saturating_add(usize::from(engine_version.is_some()))
             .saturating_add(usize::from(browser_version.is_some()));
         let mut state = serializer.serialize_struct("Classification", len)?;
@@ -68,6 +70,9 @@ impl<S: Serialize> Serialize for Classification<S> {
         state.serialize_field("platform", &self.platform.map(|p| p.name))?;
         if let Some(version) = platform_version {
             state.serialize_field("platform_version", &version)?;
+        }
+        if is_platform_version_frozen {
+            state.serialize_field("is_platform_version_frozen", &true)?;
         }
         state.serialize_field("engine", &self.engine.map(|e| e.name))?;
         if let Some(version) = engine_version {

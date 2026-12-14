@@ -75,9 +75,14 @@ pub unsafe extern "C" fn parse(len: usize) -> *const u8 {
 }
 
 fn encode_output<S: UaSlice>(parsed: &Classification<S>, input_base: usize) -> *const u8 {
-    let (platform_id, platform_ver) = parsed.platform.map_or((0, None), |platform| {
-        (platform.name as u8, platform.version)
-    });
+    let (platform_id, platform_ver, is_platform_version_frozen) =
+        parsed.platform.map_or((0, None, false), |platform| {
+            (
+                platform.name as u8,
+                platform.version,
+                platform.is_version_frozen,
+            )
+        });
 
     let (engine_id, engine_ver) = parsed
         .engine
@@ -110,7 +115,8 @@ fn encode_output<S: UaSlice>(parsed: &Classification<S>, input_base: usize) -> *
         | (u8::from(parsed.is_bot) << 2)
         | (u8::from(platform_ver.is_some()) << 3)
         | (u8::from(engine_ver.is_some()) << 4)
-        | (u8::from(browser_ver.is_some()) << 5);
+        | (u8::from(browser_ver.is_some()) << 5)
+        | (u8::from(is_platform_version_frozen) << 6);
 
     // SAFETY: Single-threaded WASM instance.
     unsafe {

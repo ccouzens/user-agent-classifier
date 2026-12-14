@@ -15,6 +15,7 @@ interface TestCase {
 	is_bot?: boolean;
 	platform: string | null;
 	platform_version?: number[];
+	is_platform_version_frozen?: boolean;
 	engine: string | null;
 	engine_version?: number[];
 	browser: string | null;
@@ -37,7 +38,14 @@ test("parsed_user_agent_test_cases.json", () => {
 			is_mobile: c.is_mobile ?? false,
 			is_webview: c.is_webview ?? false,
 			is_bot: c.is_bot ?? false,
-			platform: toNamedVersion(c.platform, c.platform_version),
+			platform:
+				c.platform === null
+					? null
+					: {
+							name: c.platform,
+							version: c.platform_version ?? null,
+							is_version_frozen: c.is_platform_version_frozen ?? false,
+						},
 			engine: toNamedVersion(c.engine, c.engine_version),
 			browser: toNamedVersion(c.browser, c.browser_version),
 		} as Classification;

@@ -21,7 +21,11 @@ test("android webview comment", () => {
 			is_bot: false,
 			trident: undefined,
 			rv: undefined,
-			platform: { name: "Android", version: [11, 0, 0] },
+			platform: {
+				name: "Android",
+				version: [11, 0, 0],
+				is_version_frozen: false,
+			},
 			browser: undefined,
 		},
 	);
@@ -60,7 +64,11 @@ test("ie outlook comment", () => {
 			is_bot: false,
 			trident: [7, 0, 0],
 			rv: undefined,
-			platform: { name: "Windows", version: null },
+			platform: {
+				name: "Windows",
+				version: [10, 0, 0],
+				is_version_frozen: true,
+			},
 			browser: {
 				browser: {
 					name: "Microsoft Outlook",
@@ -84,7 +92,11 @@ test("via proxy comment", () => {
 			is_bot: true,
 			trident: undefined,
 			rv: undefined,
-			platform: { name: "Macintosh", version: null },
+			platform: {
+				name: "Macintosh",
+				version: [10, 15, 7],
+				is_version_frozen: true,
+			},
 			browser: {
 				browser: { name: "ExampleProxy", version: null },
 				precedence: BrowserPrecedence.Bot,
@@ -105,7 +117,11 @@ test("comment at browser", () => {
 			is_bot: false,
 			trident: undefined,
 			rv: undefined,
-			platform: { name: "iPhone", version: [18, 0, 0] },
+			platform: {
+				name: "iPhone",
+				version: [18, 0, 0],
+				is_version_frozen: false,
+			},
 			browser: {
 				browser: { name: "MyApp", version: [1, 2, 3] },
 				precedence: BrowserPrecedence.Specific,
@@ -123,7 +139,11 @@ test("compatible does not swallow next segment", () => {
 			is_bot: true,
 			trident: [7, 0, 0],
 			rv: undefined,
-			platform: { name: "Windows", version: null },
+			platform: {
+				name: "Windows",
+				version: [10, 0, 0],
+				is_version_frozen: true,
+			},
 			browser: {
 				browser: { name: "Windows", version: null },
 				precedence: BrowserPrecedence.Bot,

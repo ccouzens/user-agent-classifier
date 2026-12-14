@@ -67,13 +67,15 @@ pub(super) fn parse_comment<S: UaSlice>(comment: S) -> CommentInfo<S> {
                 info.platform,
                 Some(Platform {
                     name: PlatformName::Android,
-                    version: Some((10, 0, 0))
+                    version: Some((10, 0, 0)),
+                    ..
                 })
             ) =>
             {
                 info.platform = Some(Platform {
                     name: PlatformName::Android,
-                    version: None,
+                    version: Some((10, 0, 0)),
+                    is_version_frozen: true,
                 });
             }
             b"compatible" => {
@@ -231,6 +233,7 @@ mod tests {
                 platform: Some(Platform {
                     name: PlatformName::Android,
                     version: Some((11, 0, 0)),
+                    is_version_frozen: false,
                 }),
                 ..Default::default()
             }
@@ -265,7 +268,8 @@ mod tests {
                 trident: Some((7, 0, 0)),
                 platform: Some(Platform {
                     name: PlatformName::Windows,
-                    version: None,
+                    version: Some((10, 0, 0)),
+                    is_version_frozen: true,
                 }),
                 browser: Some(BrowserCandidate::new(
                     Browser {
@@ -287,7 +291,8 @@ mod tests {
                 is_bot: true,
                 platform: Some(Platform {
                     name: PlatformName::Macintosh,
-                    version: None,
+                    version: Some((10, 15, 7)),
+                    is_version_frozen: true,
                 }),
                 browser: Some(BrowserCandidate::new(
                     Browser {
@@ -310,6 +315,7 @@ mod tests {
                 platform: Some(Platform {
                     name: PlatformName::IPhone,
                     version: Some((18, 0, 0)),
+                    is_version_frozen: false,
                 }),
                 browser: Some(BrowserCandidate::new(
                     Browser {
@@ -332,7 +338,8 @@ mod tests {
                 trident: Some((7, 0, 0)),
                 platform: Some(Platform {
                     name: PlatformName::Windows,
-                    version: None,
+                    version: Some((10, 0, 0)),
+                    is_version_frozen: true,
                 }),
                 browser: Some(BrowserCandidate::new(
                     Browser {

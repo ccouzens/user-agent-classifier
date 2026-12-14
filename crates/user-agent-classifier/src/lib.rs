@@ -18,7 +18,7 @@ let parsed = parse(ua);
 assert!(parsed.is_mobile);
 assert!(!parsed.is_webview);
 assert!(!parsed.is_bot);
-assert_eq!(parsed.platform, Some(Platform { name: PlatformName::IPhone, version: Some((27, 2, 0)) }));
+assert_eq!(parsed.platform, Some(Platform { name: PlatformName::IPhone, version: Some((27, 2, 0)), is_version_frozen: false }));
 assert_eq!(parsed.engine, Some(Engine { name: EngineName::WebKit, version: Some((27, 2, 0)) }));
 assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some((BrowserName::Sliced("Safari"), Some((27, 2, 0)))));
 ```

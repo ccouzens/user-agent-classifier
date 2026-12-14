@@ -20,6 +20,12 @@ export type PlatformName = (typeof PLATFORM_NAMES)[number];
 export interface Platform {
 	readonly name: PlatformName;
 	readonly version: PatchVersion | null;
+	/**
+	 * `true` when `version` is a frozen or reduced placeholder that browsers no
+	 * longer update to reflect the actual OS version (for example `Android 10; K`,
+	 * `Mac OS X 10_15_7` / `10.15`, `Windows NT 10.0`, or `CrOS ... 14541.0.0`).
+	 */
+	readonly is_version_frozen: boolean;
 }
 
 const ENGINE_NAMES = [
@@ -147,14 +153,22 @@ export async function init(
 		const hasPlatformVer = (flags & 8) !== 0;
 		const hasEngineVer = (flags & 16) !== 0;
 		const hasBrowserVer = (flags & 32) !== 0;
+		const isPlatformVersionFrozen = (flags & 64) !== 0;
 
-		const platform = decodeNamedVersion(
+		const decodedPlatform = decodeNamedVersion(
 			PLATFORM_NAMES,
 			outView.getUint8(outPtr + 1),
 			outView,
 			outPtr + 2,
 			hasPlatformVer,
 		);
+		const platform: Platform | null =
+			decodedPlatform === null
+				? null
+				: {
+						...decodedPlatform,
+						is_version_frozen: isPlatformVersionFrozen,
+					};
 		const engine = decodeNamedVersion(
 			ENGINE_NAMES,
 			outView.getUint8(outPtr + 8),
