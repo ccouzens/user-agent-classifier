@@ -59,5 +59,5 @@ are determined by the JavaScript wrapper:
 | Edge                | **79+**         | [`TextEncoder.prototype.encodeInto()`](https://caniuse.com/mdn-api_textencoder_encodeinto)                                                                             |
 | Firefox             | **66+**         | [`TextEncoder.prototype.encodeInto()`](https://caniuse.com/mdn-api_textencoder_encodeinto)                                                                             |
 | Safari / iOS Safari | **15.0+**       | [`WebAssembly.instantiateStreaming()`](https://caniuse.com/mdn-webassembly_api_instantiatestreaming_static)                                                            |
-| Node.js             | **18.0+**       | [`WebAssembly.instantiateStreaming()`](https://caniuse.com/mdn-webassembly_api_instantiatestreaming_static)                                                            |
+| Node.js             | **18.1+**       | [`WebAssembly.instantiateStreaming()`](https://caniuse.com/mdn-webassembly_api_instantiatestreaming_static)                                                            |
 | Deno / Bun          | **1.0+ / 0.1+** | [`encodeInto()`](https://caniuse.com/mdn-api_textencoder_encodeinto) / [`instantiateStreaming()`](https://caniuse.com/mdn-webassembly_api_instantiatestreaming_static) |
