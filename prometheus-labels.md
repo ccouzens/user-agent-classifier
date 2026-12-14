@@ -53,11 +53,11 @@ directly as Prometheus labels) from **unbounded** fields (`browser.name`,
 
 Each boolean classification has **2** possible values (`"true"` or `"false"`):
 
-| Field        | Values              | Description                                                                                                                                            |
-| :----------- | :------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `is_bot`     | `"true"`, `"false"` | Automated crawlers, link expanders, monitoring agents, and image/mail proxies (`bingbot`, `Twitterbot`, `Chrome-Lighthouse`, `GoogleImageProxy`, etc.) |
-| `is_webview` | `"true"`, `"false"` | Embedded in-app browsers and WebViews (Android `wv` / `Version/4.0`, iOS/macOS `WKWebView`, Facebook, Instagram, Snapchat, GMA SDK, etc.)              |
-| `is_mobile`  | `"true"`, `"false"` | Mobile device indicator (`Mobile` token, `Android`, `iPhone`, `iPad`, etc.)                                                                            |
+| Field        | Values              | Description                                                                                                                                                                                           |
+| :----------- | :------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `is_bot`     | `"true"`, `"false"` | Automated crawlers, link expanders, monitoring agents, and image/mail proxies (`bingbot`, `Twitterbot`, `Chrome-Lighthouse`, `GoogleImageProxy`, etc.)                                                |
+| `is_webview` | `"true"`, `"false"` | Embedded in-app browsers and WebViews (Android `wv` / `Version/4.0`, iOS/macOS `WKWebView` including non-Safari iOS browsers such as `CriOS`, `FxiOS`, `EdgiOS`, Facebook, Instagram, Snapchat, etc.) |
+| `is_mobile`  | `"true"`, `"false"` | `Mobile` token indicator (`Mobile/15E148`, `Mobile Safari`, etc.; platform tokens alone such as `Android` on tablets or `iPad` do not set `is_mobile`)                                                |
 
 ---
 
