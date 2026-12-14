@@ -262,24 +262,29 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                     if word.as_bytes() == b"Facebot" {
                         saw_facebot = true;
                     } else if word.as_bytes().starts_with(b"BytedanceWebview/") {
-                        set_browser_candidate(
-                            &mut browser_candidate,
-                            Browser {
-                                name: BrowserName::BytedanceWebview,
-                                version: None,
-                            },
-                            BrowserPrecedence::Specific,
-                        );
+                        if browser_candidate
+                            .as_ref()
+                            .is_none_or(|c| c.browser.name.as_bytes() != b"musical_ly")
+                        {
+                            set_browser_candidate(
+                                &mut browser_candidate,
+                                Browser {
+                                    name: BrowserName::BytedanceWebview,
+                                    version: None,
+                                },
+                                BrowserPrecedence::Specific,
+                            );
+                        }
                     } else if word.as_bytes().starts_with(b"musical_ly_")
                         && let Some((name, rest)) = word.split_at_checked("musical_ly".len())
                         && let Some(ver_str) = rest.strip_ascii_prefix("_")
-                        && let Some(ver) = parse_version(ver_str.as_bytes())
                     {
+                        let ver = parse_version(ver_str.as_bytes());
                         set_browser_candidate(
                             &mut browser_candidate,
                             Browser {
                                 name: BrowserName::Sliced(name),
-                                version: Some(ver),
+                                version: ver,
                             },
                             BrowserPrecedence::Specific,
                         );

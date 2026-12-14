@@ -270,20 +270,21 @@ export function parse(ua: string): Classification {
 						if (word === "Facebot") {
 							sawFacebot = true;
 						} else if (word.startsWith("BytedanceWebview/")) {
-							browserCandidate = setBrowserCandidate(
-								browserCandidate,
-								{ name: "BytedanceWebview", version: null },
-								BrowserPrecedence.Specific,
-							);
-						} else if (word.startsWith("musical_ly_")) {
-							const ver = parseVersion(word.slice("musical_ly_".length));
-							if (ver !== undefined) {
+							if (browserCandidate?.browser.name !== "musical_ly") {
 								browserCandidate = setBrowserCandidate(
 									browserCandidate,
-									{ name: "musical_ly", version: ver },
+									{ name: "BytedanceWebview", version: null },
 									BrowserPrecedence.Specific,
 								);
 							}
+						} else if (word.startsWith("musical_ly_")) {
+							const ver =
+								parseVersion(word.slice("musical_ly_".length)) ?? null;
+							browserCandidate = setBrowserCandidate(
+								browserCandidate,
+								{ name: "musical_ly", version: ver },
+								BrowserPrecedence.Specific,
+							);
 						}
 						if (isAsciiAlnumDashUnderscore(word)) {
 							if (isBotName(word)) {
