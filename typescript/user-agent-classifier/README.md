@@ -60,6 +60,19 @@ assert.deepEqual(parse(ua), {
   [parsed_user_agent_test_cases.json](https://github.com/ccouzens/user-agent-classifier/blob/main/parsed_user_agent_test_cases.json)
   fixture as the Rust crate.
 
+## Compatibility
+
+Compiled with `"target": "ES2024"` as ESM. Minimum supported environments are
+determined by logical OR assignment (`||=`) and private class fields (`#rest`):
+
+| Environment         | Minimum Version         | Limiting Feature                                                                                                                                            |
+| ------------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chrome / Edge       | **85+**                 | [`\|\|=`](https://caniuse.com/mdn-javascript_operators_logical_or_assignment)                                                                               |
+| Firefox             | **90+**                 | [`#field`](https://caniuse.com/mdn-javascript_classes_private_class_fields)                                                                                 |
+| Safari / iOS Safari | **14.1+ / 14.5+**       | [`#field`](https://caniuse.com/mdn-javascript_classes_private_class_fields)                                                                                 |
+| Node.js             | **15.0+** (**16+** LTS) | [`\|\|=`](https://caniuse.com/mdn-javascript_operators_logical_or_assignment)                                                                               |
+| Deno / Bun          | **1.5+ / 0.1+**         | [`\|\|=`](https://caniuse.com/mdn-javascript_operators_logical_or_assignment) / [`#field`](https://caniuse.com/mdn-javascript_classes_private_class_fields) |
+
 ## Benchmarks
 
 `typescript/benchmarks` compares `user-agent-classifier` and

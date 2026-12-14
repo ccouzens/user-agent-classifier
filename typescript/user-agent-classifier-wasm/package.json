@@ -4,6 +4,9 @@
 	"description": "WebAssembly wrapper for the Rust User-Agent classifier.",
 	"license": "MIT",
 	"type": "module",
+	"engines": {
+		"node": ">=18.1"
+	},
 	"exports": {
 		".": {
 			"types": "./dist/index.d.mts",

@@ -9,6 +9,9 @@
 		"directory": "typescript/user-agent-classifier"
 	},
 	"type": "module",
+	"engines": {
+		"node": ">=15"
+	},
 	"exports": {
 		".": {
 			"types": "./dist/index.d.mts",
