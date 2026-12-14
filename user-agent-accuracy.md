@@ -13,10 +13,11 @@ often differs from the actual underlying device:
 - **[User-Agent reduction](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/User-agent_reduction):**
   Browsers freeze OS version tokens to reduce fingerprinting (`Android 10; K`,
   `Macintosh; Intel Mac OS X 10_15_7` / `10.15`, `Windows NT 10.0; Win64; x64`,
-  and `X11; CrOS x86_64 14541.0.0`). `user-agent-classifier` omits the platform
-  version for these frozen tokens rather than reporting stale constants, while
-  still extracting un-frozen versions (such as in 3rd-party iOS/Android in-app
-  browsers).
+  and `X11; CrOS x86_64 14541.0.0`). `user-agent-classifier` still reports the
+  parsed `version` for these tokens, and marks `platform.is_version_frozen`
+  (`is_platform_version_frozen: true` in JSON) as `true` so callers can
+  distinguish stale constants from un-frozen versions (such as in 3rd-party
+  iOS/Android in-app browsers).
 - **Windows 10 and 11:** Both report `Windows NT 10.0`.
 - **iPads & Apple Vision Pro as `Macintosh`:** iPadOS and visionOS browsers
   default to desktop mode, reporting `Macintosh; Intel Mac OS X 10_15_7`, which

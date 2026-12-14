@@ -45,7 +45,7 @@ assert.deepEqual(parse(ua), {
 	is_mobile: true,
 	is_webview: false,
 	is_bot: false,
-	platform: { name: "iPhone", version: [27, 2, 0] },
+	platform: { name: "iPhone", version: [27, 2, 0], is_version_frozen: false },
 	engine: { name: "webkit", version: [27, 2, 0] },
 	browser: { name: "Safari", version: [27, 2, 0] },
 });

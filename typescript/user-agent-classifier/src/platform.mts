@@ -18,6 +18,12 @@ export interface Platform {
 		| "Tizen"
 		| "WebOS";
 	readonly version: PatchVersion | null;
+	/**
+	 * `true` when `version` is a frozen or reduced placeholder that browsers no
+	 * longer update to reflect the actual OS version (for example `Android 10; K`,
+	 * `Mac OS X 10_15_7` / `10.15`, `Windows NT 10.0`, or `CrOS ... 14541.0.0`).
+	 */
+	readonly is_version_frozen: boolean;
 }
 
 export function parsePlatformSegment(
@@ -40,23 +46,23 @@ export function parsePlatformSegment(
 				next !== undefined
 					? (parsePlatformVersion(next, parseLeadingU16) ?? null)
 					: null;
-			return { name: "Android", version };
+			return { name: "Android", version, is_version_frozen: false };
 		}
 		if (
 			word === "CrOS" &&
 			(current === undefined || current.name === "Linux")
 		) {
 			const verWord = words[i + 2];
-			const parsed =
-				verWord !== undefined
-					? parsePlatformVersion(verWord, parseLeadingU16)
-					: undefined;
 			const version =
-				parsed !== undefined &&
-				!(parsed[0] === 14541 && parsed[1] === 0 && parsed[2] === 0)
-					? parsed
+				verWord !== undefined
+					? (parsePlatformVersion(verWord, parseLeadingU16) ?? null)
 					: null;
-			return { name: "CrOS", version };
+			const is_version_frozen =
+				version !== null &&
+				version[0] === 14541 &&
+				version[1] === 0 &&
+				version[2] === 0;
+			return { name: "CrOS", version, is_version_frozen };
 		}
 		if (
 			word === "iPhone" &&
@@ -71,7 +77,7 @@ export function parsePlatformSegment(
 					version = parsePlatformVersion(verWord, parseLeadingU16) ?? null;
 				}
 			}
-			return { name: "iPhone", version };
+			return { name: "iPhone", version, is_version_frozen: false };
 		}
 		if (
 			word === "iPad" &&
@@ -86,7 +92,7 @@ export function parsePlatformSegment(
 					version = parsePlatformVersion(verWord, parseLeadingU16) ?? null;
 				}
 			}
-			return { name: "iPad", version };
+			return { name: "iPad", version, is_version_frozen: false };
 		}
 		if (
 			word === "CPU" &&
@@ -100,7 +106,7 @@ export function parsePlatformSegment(
 						? parsePlatformVersion(verWord, parseLeadingU16)
 						: undefined;
 				if (version !== undefined) {
-					return { name: "iPad", version };
+					return { name: "iPad", version, is_version_frozen: false };
 				}
 			}
 		}
@@ -115,12 +121,11 @@ export function parsePlatformSegment(
 					verWord !== undefined
 						? parsePlatformVersion(verWord, parseLeadingU16)
 						: undefined;
-				if (
-					parsed !== undefined &&
-					!(parsed[0] === 10 && parsed[1] === 15 && parsed[2] === 7) &&
-					!(parsed[0] === 10 && parsed[1] === 15 && parsed[2] === 0)
-				) {
-					return { name: "Macintosh", version: parsed };
+				if (parsed !== undefined) {
+					const is_version_frozen =
+						(parsed[0] === 10 && parsed[1] === 15 && parsed[2] === 7) ||
+						(parsed[0] === 10 && parsed[1] === 15 && parsed[2] === 0);
+					return { name: "Macintosh", version: parsed, is_version_frozen };
 				}
 			}
 		}
@@ -135,23 +140,25 @@ export function parsePlatformSegment(
 					verWord !== undefined
 						? parsePlatformVersion(verWord, parseLeadingU16)
 						: undefined;
-				if (
-					parsed !== undefined &&
-					!(parsed[0] === 10 && parsed[1] === 0 && parsed[2] === 0)
-				) {
+				if (parsed !== undefined) {
 					version = parsed;
 				}
 			}
-			return { name: "Windows", version };
+			const is_version_frozen =
+				version !== null &&
+				version[0] === 10 &&
+				version[1] === 0 &&
+				version[2] === 0;
+			return { name: "Windows", version, is_version_frozen };
 		}
 		if (
 			word === "Macintosh" &&
 			(current === undefined || current.name === "Linux")
 		) {
-			return { name: "Macintosh", version: null };
+			return { name: "Macintosh", version: null, is_version_frozen: false };
 		}
 		if (word === "Linux" && current === undefined) {
-			return { name: "Linux", version: null };
+			return { name: "Linux", version: null, is_version_frozen: false };
 		}
 		if (word === "PlayStation" && current === undefined) {
 			const next = words[i + 1];
@@ -159,12 +166,14 @@ export function parsePlatformSegment(
 				return {
 					name: "PlayStation4",
 					version: parsePlatformVersion(next.slice(2), parseLeadingU16) ?? null,
+					is_version_frozen: false,
 				};
 			}
 			if (next?.startsWith("5/")) {
 				return {
 					name: "PlayStation5",
 					version: parsePlatformVersion(next.slice(2), parseLeadingU16) ?? null,
+					is_version_frozen: false,
 				};
 			}
 		}
@@ -173,7 +182,7 @@ export function parsePlatformSegment(
 			(current === undefined || current.name === "Windows") &&
 			words[i + 1] === "One"
 		) {
-			return { name: "XboxOne", version: null };
+			return { name: "XboxOne", version: null, is_version_frozen: false };
 		}
 		if (
 			word === "Tizen" &&
@@ -186,13 +195,14 @@ export function parsePlatformSegment(
 					next !== undefined
 						? (parsePlatformVersion(next, parseLeadingU16) ?? null)
 						: null,
+				is_version_frozen: false,
 			};
 		}
 		if (
 			word === "Web0S" &&
 			(current === undefined || current.name === "Linux")
 		) {
-			return { name: "WebOS", version: null };
+			return { name: "WebOS", version: null, is_version_frozen: false };
 		}
 	}
 	return undefined;

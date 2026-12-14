@@ -79,7 +79,11 @@ export function parseComment(
 			platform.version[1] === 0 &&
 			platform.version[2] === 0
 		) {
-			platform = { name: "Android", version: null };
+			platform = {
+				name: "Android",
+				version: [10, 0, 0],
+				is_version_frozen: true,
+			};
 		} else if (segment === "compatible") {
 			const next = segments[i + 1];
 			if (next !== undefined) {
