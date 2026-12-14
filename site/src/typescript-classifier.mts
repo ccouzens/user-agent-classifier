@@ -1,73 +1,6 @@
 import { initClassifierPage } from "./classifier-page.mts";
 import type { ClassifierLibraryMeta } from "./classifier-types.mts";
-import { createPanel } from "./dom/create-panel.mts";
 import type { TsLibraryId } from "./typescript-classifier.worker.mts";
-
-interface NavigatorUABrandVersion {
-	readonly brand: string;
-	readonly version: string;
-}
-
-interface NavigatorUAData {
-	readonly brands: readonly NavigatorUABrandVersion[];
-	readonly mobile: boolean;
-	readonly platform: string;
-	getHighEntropyValues(
-		hints: readonly string[],
-	): Promise<Record<string, unknown>>;
-}
-
-function getUserAgentData(): NavigatorUAData | undefined {
-	if ("userAgentData" in navigator) {
-		return (
-			(navigator as Navigator & { userAgentData?: NavigatorUAData | null })
-				.userAgentData ?? undefined
-		);
-	}
-	return undefined;
-}
-
-async function loadUserAgentDataPanel(): Promise<readonly HTMLElement[]> {
-	const uaData = getUserAgentData();
-	if (uaData === undefined) {
-		return [];
-	}
-
-	let highEntropyData: Record<string, unknown> | null = null;
-	let highEntropyError: string | null = null;
-	try {
-		highEntropyData = await uaData.getHighEntropyValues([
-			"architecture",
-			"bitness",
-			"formFactors",
-			"fullVersionList",
-			"model",
-			"platformVersion",
-			"wow64",
-		]);
-	} catch (err) {
-		highEntropyError =
-			err instanceof Error ? err.message : "Failed to read high-entropy values";
-	}
-
-	const payload: Record<string, unknown> = {
-		brands: uaData.brands,
-		mobile: uaData.mobile,
-		platform: uaData.platform,
-		...(highEntropyData ?? {}),
-	};
-
-	return [
-		createPanel({
-			title: "navigator.userAgentData",
-			badges: [{ text: "Browser Client Hints", className: "badge-false" }],
-			...(highEntropyError !== null
-				? { error: `High-entropy values error: ${highEntropyError}` }
-				: {}),
-			data: payload,
-		}),
-	];
-}
 
 const LIBRARIES: readonly ClassifierLibraryMeta<TsLibraryId>[] = [
 	{
@@ -107,5 +40,4 @@ initClassifierPage<TsLibraryId>({
 		new Worker(new URL("./typescript-classifier.worker.mts", import.meta.url), {
 			type: "module",
 		}),
-	loadExtraPanels: loadUserAgentDataPanel,
 });
