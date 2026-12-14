@@ -98,6 +98,9 @@ export function parse(ua: string): Classification {
 					case "SA":
 					case "TA":
 					case "SAPublic":
+					case "JsSdk":
+					case "NetType":
+					case "isDarkMode":
 						break;
 					case "Gecko":
 						hasGecko = true;
@@ -272,6 +275,15 @@ export function parse(ua: string): Classification {
 								{ name: "BytedanceWebview", version: null },
 								BrowserPrecedence.Specific,
 							);
+						} else if (word.startsWith("musical_ly_")) {
+							const ver = parseVersion(word.slice("musical_ly_".length));
+							if (ver !== undefined) {
+								browserCandidate = setBrowserCandidate(
+									browserCandidate,
+									{ name: "musical_ly", version: ver },
+									BrowserPrecedence.Specific,
+								);
+							}
 						}
 						if (isAsciiAlnumDashUnderscore(word)) {
 							if (isBotName(word)) {

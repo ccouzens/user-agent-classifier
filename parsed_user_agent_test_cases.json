@@ -1134,6 +1134,17 @@
 		"browser": "musical_ly_2024800040"
 	},
 	{
+		"user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2.1 Mobile/15E148 Safari/604.1 musical_ly_48.1.0 JsSdk/2.0 NetType/4G Channel/App Store ByteLocale/en Region/GB isDarkMode/0 RevealType/Dialog",
+		"is_mobile": true,
+		"is_webview": true,
+		"platform": "iPhone",
+		"platform_version": [27, 2, 1],
+		"engine": "webkit",
+		"engine_version": [27, 2, 1],
+		"browser": "musical_ly",
+		"browser_version": [48, 1, 0]
+	},
+	{
 		"user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 26_5_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/23F84 Barcelona 457.0.0.35.70 (iPhone12,1; iOS 26_5_2; en_US; en-US; scale=2.00; 828x1792; IABMV/1; 1120612652)",
 		"is_mobile": true,
 		"is_webview": true,

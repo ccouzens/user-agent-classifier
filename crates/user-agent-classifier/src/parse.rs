@@ -108,7 +108,7 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                 match name.as_bytes() {
                     b"Mozilla" | b"FBNV" | b"NW" | b"NV" | b"Electron" | b"CFNetwork"
                     | b"Darwin" | b"WebView" | b"denylistedbackend" | b"SA" | b"TA"
-                    | b"SAPublic" => {}
+                    | b"SAPublic" | b"JsSdk" | b"NetType" | b"isDarkMode" => {}
                     b"Gecko" => has_gecko = true,
                     b"AppleWebKit" => has_apple_webkit = true,
                     b"Mobile" => is_mobile = true,
@@ -267,6 +267,19 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                             Browser {
                                 name: BrowserName::BytedanceWebview,
                                 version: None,
+                            },
+                            BrowserPrecedence::Specific,
+                        );
+                    } else if word.as_bytes().starts_with(b"musical_ly_")
+                        && let Some((name, rest)) = word.split_at_checked("musical_ly".len())
+                        && let Some(ver_str) = rest.strip_ascii_prefix("_")
+                        && let Some(ver) = parse_version(ver_str.as_bytes())
+                    {
+                        set_browser_candidate(
+                            &mut browser_candidate,
+                            Browser {
+                                name: BrowserName::Sliced(name),
+                                version: Some(ver),
                             },
                             BrowserPrecedence::Specific,
                         );
