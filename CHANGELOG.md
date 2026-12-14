@@ -10,7 +10,7 @@ and this project adheres to
 
 ### Added
 
-- Declared Rust MSRV `1.88` (`rust-version = "1.88"`) in `Cargo.toml` and
+- Declared Rust MSRV `1.95` (`rust-version = "1.95"`) in `Cargo.toml` and
   inherited it across all workspace crates.
 - Documented minimum supported browsers and runtimes in the
   `user-agent-classifier` and `user-agent-classifier-wasm` package READMEs and
