@@ -86,24 +86,24 @@ export function parse(ua: string): Classification {
 			case "name_sep_number": {
 				const { name, number } = token;
 				switch (name) {
-					case "Mozilla":
-					case "FBNV":
-					case "NW":
-					case "NV":
-					case "Electron":
-					case "CFNetwork":
-					case "Darwin":
-					case "WebView":
-					case "denylistedbackend":
-					case "SA":
-					case "TA":
-					case "SAPublic":
-					case "JsSdk":
-					case "NetType":
-					case "app_version":
 					case "AppId":
 					case "AppVersion":
+					case "CFNetwork":
+					case "Darwin":
+					case "Electron":
+					case "FBNV":
+					case "JsSdk":
+					case "Mozilla":
+					case "NV":
+					case "NW":
+					case "NetType":
+					case "SA":
+					case "SAPublic":
 					case "Spark":
+					case "TA":
+					case "WebView":
+					case "app_version":
+					case "denylistedbackend":
 					case "isDarkMode":
 						break;
 					case "Gecko":

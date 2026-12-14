@@ -106,10 +106,10 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                 };
                 let mut set_specific = false;
                 match name.as_bytes() {
-                    b"Mozilla" | b"FBNV" | b"NW" | b"NV" | b"Electron" | b"CFNetwork"
-                    | b"Darwin" | b"WebView" | b"denylistedbackend" | b"SA" | b"TA"
-                    | b"SAPublic" | b"JsSdk" | b"NetType" | b"app_version" | b"AppId"
-                    | b"AppVersion" | b"Spark" | b"isDarkMode" => {}
+                    b"AppId" | b"AppVersion" | b"CFNetwork" | b"Darwin" | b"Electron" | b"FBNV"
+                    | b"JsSdk" | b"Mozilla" | b"NV" | b"NW" | b"NetType" | b"SA" | b"SAPublic"
+                    | b"Spark" | b"TA" | b"WebView" | b"app_version" | b"denylistedbackend"
+                    | b"isDarkMode" => {}
                     b"Gecko" => has_gecko = true,
                     b"AppleWebKit" => has_apple_webkit = true,
                     b"Mobile" => is_mobile = true,
