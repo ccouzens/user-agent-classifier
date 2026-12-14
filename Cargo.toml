@@ -10,5 +10,6 @@ repository = "https://github.com/ccouzens/user-agent-classifier"
 license = "MIT"
 
 [profile.release]
+strip = "symbols"
 lto = true
 panic = "abort"
