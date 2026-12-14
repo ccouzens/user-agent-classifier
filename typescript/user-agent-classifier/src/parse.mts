@@ -127,6 +127,13 @@ export function parse(ua: string): Classification {
 					case "Firefox":
 						firefox = parseVersion(number);
 						break;
+					case "GoogleMessages":
+						browserCandidate = setBrowserCandidate(
+							browserCandidate,
+							{ name, version: parseVersion(number) ?? null },
+							BrowserPrecedence.Bot,
+						);
+						break;
 					default: {
 						const parsed = parseVersion(number) ?? null;
 						const browser: Browser = { name, version: parsed };
@@ -145,13 +152,6 @@ export function parse(ua: string): Classification {
 								if (parsed !== null && parsed[0] <= 18) {
 									explicitEngine = { name: "edgehtml", version: parsed };
 								}
-								break;
-							case "GoogleMessages":
-								browserCandidate = setBrowserCandidate(
-									browserCandidate,
-									browser,
-									BrowserPrecedence.Bot,
-								);
 								break;
 							case "facebookexternalhit":
 								sawFacebookexternalhit = true;
