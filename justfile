@@ -59,7 +59,7 @@ _build-wasm-pkg-bin:
 
 build-wasm:
     cargo build -p wasm-site --target wasm32-unknown-unknown --release
-    wasm-opt -O3 -o site/src/rust_site.wasm target/wasm32-unknown-unknown/release/wasm_site.wasm
+    wasm-opt -O3 --enable-bulk-memory-opt -o site/src/rust_site.wasm target/wasm32-unknown-unknown/release/wasm_site.wasm
 
 [working-directory('site')]
 dev-site: build-ts-pure build-wasm build-wasm-pkg
