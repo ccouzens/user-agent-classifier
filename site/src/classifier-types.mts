@@ -9,7 +9,7 @@ export type ClassifierWorkerMessage<TId extends string> =
 			readonly type: "library-result";
 			readonly requestId: number;
 			readonly id: TId;
-			readonly json: string;
+			readonly data: unknown;
 	  }
 	| {
 			readonly type: "library-error";

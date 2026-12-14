@@ -30,12 +30,12 @@ type SlotState =
 	| { readonly status: "ready"; readonly fn: ParserFn<unknown> }
 	| { readonly status: "error"; readonly message: string };
 
-function formatOutputJson(value: unknown): string {
+function stripUa(value: unknown): unknown {
 	if (typeof value === "object" && value !== null && !Array.isArray(value)) {
 		const { ua: _ua, ...rest } = value as Record<string, unknown>;
-		return JSON.stringify(rest, null, 2);
+		return rest;
 	}
-	return JSON.stringify(value, null, 2);
+	return value;
 }
 
 const slots: Record<TsLibraryId, SlotState> = {
@@ -59,7 +59,7 @@ function postSlotResult(id: TsLibraryId, requestId: number, ua: string): void {
 				type: "library-result",
 				requestId,
 				id,
-				json: formatOutputJson(state.fn(ua)),
+				data: stripUa(state.fn(ua)),
 			} satisfies ClassifierWorkerMessage<TsLibraryId>);
 		} catch (err) {
 			self.postMessage({

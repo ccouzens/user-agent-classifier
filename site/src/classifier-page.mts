@@ -7,7 +7,7 @@ import { getElement } from "./dom.mts";
 
 export type ClassifierLibraryState =
 	| { readonly status: "loading" }
-	| { readonly status: "done"; readonly json: string }
+	| { readonly status: "done"; readonly data: unknown }
 	| { readonly status: "error"; readonly message: string };
 
 export interface ClassifierPageOptions<TId extends string> {
@@ -79,7 +79,7 @@ export function initClassifierPage<TId extends string>(
 					createPanel({
 						title: lib.id,
 						badges,
-						json: state.json,
+						data: state.data,
 					}),
 				);
 			}
@@ -105,7 +105,7 @@ export function initClassifierPage<TId extends string>(
 				return;
 			}
 			if (msg.type === "library-result") {
-				states.set(msg.id, { status: "done", json: msg.json });
+				states.set(msg.id, { status: "done", data: msg.data });
 			} else {
 				states.set(msg.id, { status: "error", message: msg.message });
 			}

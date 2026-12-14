@@ -144,10 +144,6 @@ function formatObjectEntries(
 	});
 }
 
-export function formatYamlFromJson(json: string): string {
-	try {
-		return formatValue(JSON.parse(json) as unknown, 0);
-	} catch {
-		return json;
-	}
+export function formatYaml(value: unknown): string {
+	return formatValue(value, 0);
 }
