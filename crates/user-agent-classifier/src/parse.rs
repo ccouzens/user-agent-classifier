@@ -342,6 +342,16 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                 })
         });
 
+    if matches!(
+        browser,
+        Some(Browser {
+            name: BrowserName::MSIE,
+            ..
+        })
+    ) {
+        is_bot = true;
+    }
+
     let engine = if let Some(engine) = explicit_engine {
         Some(engine)
     } else if let Some(Browser {

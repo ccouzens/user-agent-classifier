@@ -330,6 +330,9 @@ export function parse(ua: string): Classification {
 			version: rv ?? null,
 		};
 	}
+	if (browser?.name === "MSIE") {
+		isBot = true;
+	}
 
 	let engine: Engine | null;
 	if (explicitEngine !== undefined) {
