@@ -100,6 +100,7 @@ export function parse(ua: string): Classification {
 					case "SAPublic":
 					case "JsSdk":
 					case "NetType":
+					case "app_version":
 					case "isDarkMode":
 						break;
 					case "Gecko":
@@ -270,7 +271,8 @@ export function parse(ua: string): Classification {
 						if (word === "Facebot") {
 							sawFacebot = true;
 						} else if (word.startsWith("BytedanceWebview/")) {
-							if (browserCandidate?.browser.name !== "musical_ly") {
+							const currentName = browserCandidate?.browser.name;
+							if (currentName !== "musical_ly" && currentName !== "aweme") {
 								browserCandidate = setBrowserCandidate(
 									browserCandidate,
 									{ name: "BytedanceWebview", version: null },
@@ -283,6 +285,13 @@ export function parse(ua: string): Classification {
 							browserCandidate = setBrowserCandidate(
 								browserCandidate,
 								{ name: "musical_ly", version: ver },
+								BrowserPrecedence.Specific,
+							);
+						} else if (word.startsWith("aweme_")) {
+							const ver = parseVersion(word.slice("aweme_".length)) ?? null;
+							browserCandidate = setBrowserCandidate(
+								browserCandidate,
+								{ name: "aweme", version: ver },
 								BrowserPrecedence.Specific,
 							);
 						}

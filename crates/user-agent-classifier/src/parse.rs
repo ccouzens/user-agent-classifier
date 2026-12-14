@@ -108,7 +108,7 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                 match name.as_bytes() {
                     b"Mozilla" | b"FBNV" | b"NW" | b"NV" | b"Electron" | b"CFNetwork"
                     | b"Darwin" | b"WebView" | b"denylistedbackend" | b"SA" | b"TA"
-                    | b"SAPublic" | b"JsSdk" | b"NetType" | b"isDarkMode" => {}
+                    | b"SAPublic" | b"JsSdk" | b"NetType" | b"app_version" | b"isDarkMode" => {}
                     b"Gecko" => has_gecko = true,
                     b"AppleWebKit" => has_apple_webkit = true,
                     b"Mobile" => is_mobile = true,
@@ -262,10 +262,9 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                     if word.as_bytes() == b"Facebot" {
                         saw_facebot = true;
                     } else if word.as_bytes().starts_with(b"BytedanceWebview/") {
-                        if browser_candidate
-                            .as_ref()
-                            .is_none_or(|c| c.browser.name.as_bytes() != b"musical_ly")
-                        {
+                        if browser_candidate.as_ref().is_none_or(|c| {
+                            !matches!(c.browser.name.as_bytes(), b"musical_ly" | b"aweme")
+                        }) {
                             set_browser_candidate(
                                 &mut browser_candidate,
                                 Browser {
@@ -275,9 +274,17 @@ pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
                                 BrowserPrecedence::Specific,
                             );
                         }
-                    } else if word.as_bytes().starts_with(b"musical_ly_")
-                        && let Some((name, rest)) = word.split_at_checked("musical_ly".len())
-                        && let Some(ver_str) = rest.strip_ascii_prefix("_")
+                    } else if let Some((name, ver_str)) = word
+                        .strip_ascii_prefix("musical_ly_")
+                        .and_then(|rest| {
+                            word.split_at_checked("musical_ly".len())
+                                .map(|(n, _)| (n, rest))
+                        })
+                        .or_else(|| {
+                            word.strip_ascii_prefix("aweme_").and_then(|rest| {
+                                word.split_at_checked("aweme".len()).map(|(n, _)| (n, rest))
+                            })
+                        })
                     {
                         let ver = parse_version(ver_str.as_bytes());
                         set_browser_candidate(
