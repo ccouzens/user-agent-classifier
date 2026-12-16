@@ -9,7 +9,7 @@ use super::{
     },
 };
 
-#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Default, Clone, Copy)]
 pub(super) struct CommentInfo<S> {
     pub is_mobile: bool,
     pub is_webview: bool,
@@ -226,130 +226,149 @@ mod tests {
 
     #[test]
     fn test_parse_android_webview_comment() {
-        assert_eq!(
+        assert!(matches!(
             parse_comment("Linux; Android 11; moto g(7) power Build/QPO30.52-29; wv"),
             CommentInfo {
+                is_mobile: false,
                 is_webview: true,
+                is_bot: false,
+                trident: None,
+                rv: None,
                 platform: Some(Platform {
                     name: PlatformName::Android,
                     version: Some((11, 0, 0)),
                     is_version_frozen: false,
                 }),
-                ..Default::default()
+                browser: None,
             }
-        );
+        ));
     }
 
     #[test]
     fn test_parse_compatible_bot_comment() {
-        assert_eq!(
+        assert!(matches!(
             parse_comment("compatible; Googlebot/2.1; +http://www.google.com/bot.html"),
             CommentInfo {
+                is_mobile: false,
+                is_webview: false,
                 is_bot: true,
-                browser: Some(BrowserCandidate::new(
-                    Browser {
+                trident: None,
+                rv: None,
+                platform: None,
+                browser: Some(BrowserCandidate {
+                    browser: Browser {
                         name: BrowserName::Sliced("Googlebot"),
                         version: Some((2, 1, 0)),
                     },
-                    BrowserPrecedence::Bot,
-                )),
-                ..Default::default()
+                    precedence: BrowserPrecedence::Bot,
+                }),
             }
-        );
+        ));
     }
 
     #[test]
     fn test_parse_ie_outlook_comment() {
-        assert_eq!(
+        assert!(matches!(
             parse_comment(
                 "compatible; MSIE 7.0; Windows NT 10.0; WOW64; Trident/7.0; Microsoft Outlook 16.0.4266"
             ),
             CommentInfo {
+                is_mobile: false,
+                is_webview: false,
+                is_bot: false,
                 trident: Some((7, 0, 0)),
+                rv: None,
                 platform: Some(Platform {
                     name: PlatformName::Windows,
                     version: Some((10, 0, 0)),
                     is_version_frozen: true,
                 }),
-                browser: Some(BrowserCandidate::new(
-                    Browser {
+                browser: Some(BrowserCandidate {
+                    browser: Browser {
                         name: BrowserName::Sliced("Microsoft Outlook"),
                         version: Some((16, 0, 4266)),
                     },
-                    BrowserPrecedence::Specific,
-                )),
-                ..Default::default()
+                    precedence: BrowserPrecedence::Specific,
+                }),
             }
-        );
+        ));
     }
 
     #[test]
     fn test_parse_via_proxy_comment() {
-        assert_eq!(
+        assert!(matches!(
             parse_comment("Macintosh; Intel Mac OS X 10_15_7; via ExampleProxy"),
             CommentInfo {
+                is_mobile: false,
+                is_webview: false,
                 is_bot: true,
+                trident: None,
+                rv: None,
                 platform: Some(Platform {
                     name: PlatformName::Macintosh,
                     version: Some((10, 15, 7)),
                     is_version_frozen: true,
                 }),
-                browser: Some(BrowserCandidate::new(
-                    Browser {
+                browser: Some(BrowserCandidate {
+                    browser: Browser {
                         name: BrowserName::Sliced("ExampleProxy"),
                         version: None,
                     },
-                    BrowserPrecedence::Bot,
-                )),
-                ..Default::default()
+                    precedence: BrowserPrecedence::Bot,
+                }),
             }
-        );
+        ));
     }
 
     #[test]
     fn test_parse_comment_at_browser() {
-        assert_eq!(
+        assert!(matches!(
             parse_comment("iPhone; CPU iPhone OS 18_0 like Mac OS X; Mobile; MyApp build@1.2.3"),
             CommentInfo {
                 is_mobile: true,
+                is_webview: false,
+                is_bot: false,
+                trident: None,
+                rv: None,
                 platform: Some(Platform {
                     name: PlatformName::IPhone,
                     version: Some((18, 0, 0)),
                     is_version_frozen: false,
                 }),
-                browser: Some(BrowserCandidate::new(
-                    Browser {
+                browser: Some(BrowserCandidate {
+                    browser: Browser {
                         name: BrowserName::Sliced("MyApp"),
                         version: Some((1, 2, 3)),
                     },
-                    BrowserPrecedence::Specific,
-                )),
-                ..Default::default()
+                    precedence: BrowserPrecedence::Specific,
+                }),
             }
-        );
+        ));
     }
 
     #[test]
     fn test_parse_compatible_does_not_swallow_next_segment() {
-        assert_eq!(
+        assert!(matches!(
             parse_comment("compatible; Windows NT 10.0; Trident/7.0"),
             CommentInfo {
+                is_mobile: false,
+                is_webview: false,
                 is_bot: true,
                 trident: Some((7, 0, 0)),
+                rv: None,
                 platform: Some(Platform {
                     name: PlatformName::Windows,
                     version: Some((10, 0, 0)),
                     is_version_frozen: true,
                 }),
-                browser: Some(BrowserCandidate::new(
-                    Browser {
+                browser: Some(BrowserCandidate {
+                    browser: Browser {
                         name: BrowserName::Sliced("Windows"),
                         version: None,
                     },
-                    BrowserPrecedence::Bot,
-                )),
-                ..Default::default()
+                    precedence: BrowserPrecedence::Bot,
+                }),
             }
-        );
+        ));
     }
 }

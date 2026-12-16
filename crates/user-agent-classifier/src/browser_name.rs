@@ -12,7 +12,8 @@ all, or requiring additional custom rules rather than being sliced directly from
 a `Name/Version` token. Other browsers are returned as [`Sliced`](Self::Sliced)
 borrowing from the input slice.
 */
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+#[derive(Debug, Clone, Copy)]
 #[allow(clippy::upper_case_acronyms)]
 pub enum BrowserName<S> {
     BytedanceWebview,

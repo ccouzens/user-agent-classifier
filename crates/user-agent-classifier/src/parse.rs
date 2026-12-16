@@ -670,18 +670,22 @@ mod tests {
         let ua_bytes = b"Mozilla/5.0 (iPhone; CPU iPhone OS 27_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1";
         let from_slice = crate::parse(&ua_bytes[..]);
 
-        assert_eq!(
-            from_slice.browser.map(|b| b.name),
-            Some(BrowserName::Sliced(b"Safari".as_slice()))
-        );
-        assert!(from_slice.is_mobile);
-        assert_eq!(
-            from_slice.platform,
-            Some(Platform {
-                name: PlatformName::IPhone,
-                version: Some((27, 2, 0)),
-                is_version_frozen: false,
-            })
-        );
+        assert!(matches!(
+            from_slice,
+            Classification {
+                is_mobile: true,
+                platform: Some(Platform {
+                    name: PlatformName::IPhone,
+                    version: Some((27, 2, 0)),
+                    is_version_frozen: false,
+                    ..
+                }),
+                browser: Some(Browser {
+                    name: BrowserName::Sliced(b"Safari"),
+                    ..
+                }),
+                ..
+            }
+        ));
     }
 }

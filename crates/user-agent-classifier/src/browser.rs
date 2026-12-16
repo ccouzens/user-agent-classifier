@@ -7,7 +7,7 @@ use super::BrowserName;
 Browser name and version parsed from a `User-Agent` string.
 */
 #[non_exhaustive]
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy)]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 pub struct Browser<S> {
     pub name: BrowserName<S>,
@@ -21,20 +21,10 @@ pub(super) enum BrowserPrecedence {
     Bot,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy)]
 pub(super) struct BrowserCandidate<S> {
     pub browser: Browser<S>,
     pub precedence: BrowserPrecedence,
-}
-
-impl<S> BrowserCandidate<S> {
-    #[cfg(test)]
-    pub(super) const fn new(browser: Browser<S>, precedence: BrowserPrecedence) -> Self {
-        Self {
-            browser,
-            precedence,
-        }
-    }
 }
 
 pub(super) fn set_browser_candidate<S>(
