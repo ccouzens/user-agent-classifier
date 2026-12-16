@@ -671,8 +671,8 @@ mod tests {
         let from_slice = crate::parse(&ua_bytes[..]);
 
         assert_eq!(
-            from_slice.browser.map(|b| b.name),
-            Some(BrowserName::Sliced(b"Safari".as_slice()))
+            from_slice.browser.as_ref().map(|b| b.name.as_bytes()),
+            Some(b"Safari".as_slice())
         );
         assert!(from_slice.is_mobile);
         assert_eq!(

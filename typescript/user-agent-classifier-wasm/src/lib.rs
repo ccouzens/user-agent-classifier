@@ -107,6 +107,7 @@ fn encode_output<S: UaSlice>(parsed: &Classification<S>, input_base: usize) -> *
                 slice_len = name_bytes.len() as u16;
                 1
             }
+            _ => 0,
         };
     }
 

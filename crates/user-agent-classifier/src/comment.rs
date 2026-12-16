@@ -9,7 +9,7 @@ use super::{
     },
 };
 
-#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Default, Clone, Copy)]
 pub(super) struct CommentInfo<S> {
     pub is_mobile: bool,
     pub is_webview: bool,
@@ -223,6 +223,25 @@ fn parse_comment_at_browser<S: UaSlice>(segment: S) -> Option<Browser<S>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    impl PartialEq for CommentInfo<&str> {
+        fn eq(&self, other: &Self) -> bool {
+            self.is_mobile == other.is_mobile
+                && self.is_webview == other.is_webview
+                && self.is_bot == other.is_bot
+                && self.trident == other.trident
+                && self.rv == other.rv
+                && self.platform == other.platform
+                && self
+                    .browser
+                    .as_ref()
+                    .map(|b| (b.browser.name.as_bytes(), b.browser.version, b.precedence))
+                    == other
+                        .browser
+                        .as_ref()
+                        .map(|b| (b.browser.name.as_bytes(), b.browser.version, b.precedence))
+        }
+    }
 
     #[test]
     fn test_parse_android_webview_comment() {
