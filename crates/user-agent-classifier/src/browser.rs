@@ -27,16 +27,6 @@ pub(super) struct BrowserCandidate<S> {
     pub precedence: BrowserPrecedence,
 }
 
-impl<S> BrowserCandidate<S> {
-    #[cfg(test)]
-    pub(super) const fn new(browser: Browser<S>, precedence: BrowserPrecedence) -> Self {
-        Self {
-            browser,
-            precedence,
-        }
-    }
-}
-
 pub(super) fn set_browser_candidate<S>(
     slot: &mut Option<BrowserCandidate<S>>,
     browser: Browser<S>,
