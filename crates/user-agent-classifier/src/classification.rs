@@ -6,6 +6,7 @@ use super::{Browser, Engine, Platform};
 /**
 Structured classification parsed from a `User-Agent` string.
 */
+#[non_exhaustive]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 pub struct Classification<S> {

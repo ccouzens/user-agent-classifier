@@ -4,6 +4,7 @@ use serde::Serialize;
 /**
 Bounded platform name as reported in the `User-Agent` string.
 */
+#[non_exhaustive]
 #[repr(u8)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(Serialize))]
