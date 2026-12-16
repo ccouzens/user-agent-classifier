@@ -55,10 +55,9 @@ assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some((BrowserName::Slice
 See
 [parsed_user_agent_test_cases.json](https://github.com/ccouzens/user-agent-classifier/blob/main/parsed_user_agent_test_cases.json)
 for a set of examples illustrating how various browser, WebView, and bot
-`User-Agent` strings are parsed. In the JSON output, `is_mobile`, `is_webview`,
-`is_bot`, and `is_platform_version_frozen` are omitted when `false`, and
-`platform_version`, `engine_version`, and `browser_version` are omitted when
-`None`.
+`User-Agent` strings are parsed (the test corpus file uses a compact flat
+schema, whereas `Classification` serializes with nested `platform`, `engine`,
+and `browser` objects matching the TypeScript package).
 
 ### Cargo features
 

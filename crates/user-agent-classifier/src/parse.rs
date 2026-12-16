@@ -570,8 +570,20 @@ mod tests {
     #[derive(serde::Deserialize)]
     struct TestCase {
         user_agent: String,
-        #[serde(flatten)]
-        expected: serde_json::Value,
+        #[serde(default)]
+        is_mobile: bool,
+        #[serde(default)]
+        is_webview: bool,
+        #[serde(default)]
+        is_bot: bool,
+        platform: Option<String>,
+        platform_version: Option<serde_json::Value>,
+        #[serde(default)]
+        is_platform_version_frozen: bool,
+        engine: Option<String>,
+        engine_version: Option<serde_json::Value>,
+        browser: Option<String>,
+        browser_version: Option<serde_json::Value>,
     }
 
     #[cfg(feature = "serde")]
@@ -584,7 +596,25 @@ mod tests {
 
         for case in cases {
             let actual = serde_json::to_value(parse(case.user_agent.as_str())).unwrap();
-            assert_json_diff::assert_json_eq!(actual, case.expected);
+            let expected = serde_json::json!({
+                "is_mobile": case.is_mobile,
+                "is_webview": case.is_webview,
+                "is_bot": case.is_bot,
+                "platform": case.platform.map(|name| serde_json::json!({
+                    "name": name,
+                    "version": case.platform_version,
+                    "is_version_frozen": case.is_platform_version_frozen,
+                })),
+                "engine": case.engine.map(|name| serde_json::json!({
+                    "name": name,
+                    "version": case.engine_version,
+                })),
+                "browser": case.browser.map(|name| serde_json::json!({
+                    "name": name,
+                    "version": case.browser_version,
+                })),
+            });
+            assert_json_diff::assert_json_eq!(actual, expected);
 
             let bytes_parsed = parse(case.user_agent.as_bytes());
             assert_eq!(
