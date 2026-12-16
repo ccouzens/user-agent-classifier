@@ -21,17 +21,38 @@ high-cardinality metric label without an allowlist or cap.
 # Examples
 
 ```
-use user_agent_classifier::{BrowserName, EngineName, PlatformName, parse};
+use user_agent_classifier::{
+    Browser, BrowserName, Classification, Engine, EngineName, Platform, PlatformName, parse,
+};
 
 let ua = "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1";
 let parsed = parse(ua);
 
-assert!(parsed.is_mobile);
-assert!(!parsed.is_webview);
-assert!(!parsed.is_bot);
-assert_eq!(parsed.platform.map(|p| (p.name, p.version, p.is_version_frozen)), Some((PlatformName::IPhone, Some((27, 2, 0)), false)));
-assert_eq!(parsed.engine.map(|e| (e.name, e.version)), Some((EngineName::WebKit, Some((27, 2, 0)))));
-assert_eq!(parsed.browser.map(|b| (b.name, b.version)), Some((BrowserName::Sliced("Safari"), Some((27, 2, 0)))));
+assert!(matches!(
+    parsed,
+    Classification {
+        is_mobile: true,
+        is_webview: false,
+        is_bot: false,
+        platform: Some(Platform {
+            name: PlatformName::IPhone,
+            version: Some((27, 2, 0)),
+            is_version_frozen: false,
+            ..
+        }),
+        engine: Some(Engine {
+            name: EngineName::WebKit,
+            version: Some((27, 2, 0)),
+            ..
+        }),
+        browser: Some(Browser {
+            name: BrowserName::Sliced("Safari"),
+            version: Some((27, 2, 0)),
+            ..
+        }),
+        ..
+    }
+));
 ```
 */
 pub fn parse<S: UaSlice>(ua: S) -> Classification<S> {
