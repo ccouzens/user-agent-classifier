@@ -23,14 +23,12 @@ Browser Implementations & Documentation:
 #[cfg_attr(feature = "serde", derive(Serialize))]
 pub struct Platform {
     pub name: PlatformName,
-    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub version: Option<(u16, u16, u16)>,
     /**
     `true` when `version` is a frozen or reduced placeholder that browsers no
     longer update to reflect the actual OS version (for example `Android 10; K`,
     `Mac OS X 10_15_7` / `10.15`, `Windows NT 10.0`, or `CrOS ... 14541.0.0`).
     */
-    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "core::ops::Not::not"))]
     pub is_version_frozen: bool,
 }
 

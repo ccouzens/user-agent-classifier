@@ -8,6 +8,12 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Changed
+
+- Changed `Classification`'s `serde::Serialize` output in the Rust crate to
+  serialize nested `platform`, `engine`, and `browser` objects matching the
+  TypeScript package (instead of the flat test-corpus schema).
+
 ## [0.1.26] - 2026-12-14
 
 ### Added
