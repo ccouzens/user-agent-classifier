@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/*", "typescript/user-agent-classifier-wasm"]
 
 [workspace.package]
-version = "0.1.26"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.95"
 documentation = "https://docs.rs/user-agent-classifier"

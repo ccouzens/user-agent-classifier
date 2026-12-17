@@ -8,6 +8,8 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
 ### Changed
 
 - Changed `Classification`'s `serde::Serialize` output in the Rust crate to
@@ -202,7 +204,9 @@ and this project adheres to
 - Initial tagged release in git history.
 
 [Unreleased]:
-	https://github.com/ccouzens/user-agent-classifier/compare/v0.1.26...HEAD
+	https://github.com/ccouzens/user-agent-classifier/compare/v0.2.0...HEAD
+[0.2.0]:
+	https://github.com/ccouzens/user-agent-classifier/compare/v0.1.26...v0.2.0
 [0.1.26]:
 	https://github.com/ccouzens/user-agent-classifier/compare/v0.1.25...v0.1.26
 [0.1.25]:
